@@ -83,7 +83,7 @@ export function Platforms() {
         ◎ Integrates with
       </div>
 
-      <motion.ul
+      {/* <motion.ul
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
@@ -123,7 +123,7 @@ export function Platforms() {
               />
             </div>
 
-            {/* <div
+             <div
               className="font-mono uppercase"
               style={{
                 fontSize: 10.5,
@@ -132,10 +132,10 @@ export function Platforms() {
               }}
             >
               {p.label}
-            </div> */}
+            </div> 
           </motion.li>
         ))}
-      </motion.ul>
+      </motion.ul> */}
     </div>
   );
 }
