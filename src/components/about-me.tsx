@@ -44,7 +44,7 @@ export const AboutMe = () => (
         <Image
           width={480}
           height={600}
-          src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/image/Kostiantyn-coach.webp`}
+          src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/image/Kosta-coach.webp`}
           alt="Kostiantyn — Ventro head coach"
           className="w-full object-cover"
           style={{ filter: "grayscale(20%)" }}

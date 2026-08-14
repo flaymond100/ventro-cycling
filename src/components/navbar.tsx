@@ -37,8 +37,8 @@ function NavItem({ name, href, active, onClick }: NavItemProps) {
       <Link
         href={href}
         onClick={onClick}
-        className="font-mono uppercase text-[11px] tracking-[0.14em] transition-colors"
-        style={{ color: active ? T.lime : T.dim }}
+        className="font-mono uppercase text-[11px]  transition-colors"
+        style={{ color: active ? T.lime : T.bone}}
       >
         {name}
       </Link>

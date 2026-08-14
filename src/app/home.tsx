@@ -40,7 +40,7 @@ const tokens = {
 
 // ── Copy ──────────────────────────────────────────────────────────────────
 const COPY = {
-  eyebrow: "◉ Journey unclocked",
+  eyebrow: "Cycling Journey Unclocked",
   h1a: "Cycling",
   h1b: "coaching",
   h1c: "built to last.",
@@ -49,7 +49,7 @@ const COPY = {
     "Coaching built on data you trust. We analyse power, heart rate, recovery and fatigue so every hour you give the bike comes back to you — as watts, as kilos, as results. No jargon. No guesswork.",
   signoff: "This is Ventro. Built to make you faster.",
   human:
-    "Built by an engineer who races what you race — coached by Kostiantyn Garbar, Gran Fondo World Championship participant.",
+    "Coached by Kostiantyn Garbar, Gran Fondo World Championship participant.",
   cta: "See plans",
   ctaHref: "/plans-and-pricing",
   // Bottom meta strip — quick, quantified trust signals.
@@ -58,9 +58,9 @@ const COPY = {
   // number only if it can be substantiated with a timeframe or athlete-results
   // list, e.g. ["48", "Athletes coached since 2021"].
   meta: [
-    ["Capped", "Limited spots"],
-    ["Top-10", "Intl. races"],
     ["1:1", "Coaching"],
+    ["3 spots available", "Personal approach"],
+    ["50+", "Athletes coached since 2022"],
     ["14d", "Refund window"],
   ],
 };
@@ -316,7 +316,7 @@ function Home() {
 
       <MetaRow />
 
-      <Platforms />
+      {/* <Platforms /> */}
     </section>
   );
 }
