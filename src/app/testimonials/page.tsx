@@ -36,8 +36,8 @@ const TESTIMONIALS = [
     photo:
       "https://firebasestorage.googleapis.com/v0/b/nrc-team.appspot.com/o/files%2Fventro-coaching%2Fjohn.jpg?alt=media&token=c19d91ec-3ce2-4a59-8f01-d01e8225ec6e",
     quotes: [
-      "I started training with Kosta about a year ago, and it's been a game changer. I didn't have much cycling experience as I had just started training on Zwift, and wanted to get better at Zwift racing. With Kosta's training, my Zwift racing score went from 145 to almost 300 in 6 months and was getting on the podium in C division.",
-      "My cycling journey has transformed, with my FTP increasing from 160 to 255 watts. Kosta's dedication to my progress, weekly check-ins, and personalized plans have made a world of difference. I would highly recommend to anyone who is looking for a coach. He's the man!",
+      "I started training with Kostiantyn about a year ago, and it's been a game changer. I didn't have much cycling experience as I had just started training on Zwift, and wanted to get better at Zwift racing. With Kostiantyn's training, my Zwift racing score went from 145 to almost 300 in 6 months and was getting on the podium in C division.",
+      "My cycling journey has transformed, with my FTP increasing from 160 to 255 watts. Kostiantyn's dedication to my progress, weekly check-ins, and personalized plans have made a world of difference. I would highly recommend to anyone who is looking for a coach. He's the man!",
     ],
   },
   {
@@ -45,8 +45,8 @@ const TESTIMONIALS = [
     photo:
       "https://firebasestorage.googleapis.com/v0/b/nrc-team.appspot.com/o/files%2Fventro-coaching%2Folly.jpeg?alt=media&token=b49589fd-d0d4-4f9d-b196-1258da30d361",
     quotes: [
-      "Working with Kosta has been a game-changer for my cycling. His structured training plans gave me the focus and consistency I needed—not only did I increase my FTP, but I also achieved one of my biggest goals: winning a Zwift Racing League race.",
-      "Kosta guided me to become the best version of myself on the bike. He delivered everything he promised and often went above and beyond. I can't recommend him highly enough—if you're serious about improving, Kosta is the coach you want in your corner.",
+      "Working with Kostiantyn has been a game-changer for my cycling. His structured training plans gave me the focus and consistency I needed—not only did I increase my FTP, but I also achieved one of my biggest goals: winning a Zwift Racing League race.",
+      "Kostiantyn guided me to become the best version of myself on the bike. He delivered everything he promised and often went above and beyond. I can't recommend him highly enough—if you're serious about improving, Kostiantyn is the coach you want in your corner.",
     ],
   },
   {
@@ -63,7 +63,7 @@ const TESTIMONIALS = [
     photo:
       "https://firebasestorage.googleapis.com/v0/b/nrc-team.appspot.com/o/files%2Fventro-coaching%2Fphoto_2023-05-03_11-34-01%20(2).jpg?alt=media&token=7c22585c-89a5-4fe9-b7a4-8a2e4a6e49fd",
     quotes: [
-      "When I started working with Kosta, my main goal was to build the strength and endurance to take on long, challenging races like a Gran Fondo. Kosta changed everything. His structured plans gave me clarity and purpose.",
+      "When I started working with Kostiantyn, my main goal was to build the strength and endurance to take on long, challenging races like a Gran Fondo. Kostiantyn changed everything. His structured plans gave me clarity and purpose.",
       "Over time, my FTP jumped by more than 40 watts, and I became smarter with how I train, race, and recover. One of my proudest moments was riding the Gran Fondo in Austria in 2025. I feel fitter, faster, and more confident than ever on the bike.",
     ],
   },

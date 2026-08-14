@@ -13,7 +13,7 @@ const T = {
   hair: "rgba(244,244,242,0.14)",
 };
 
-const KOSTA = [
+const Kostiantyn = [
   "My coaching philosophy focuses on creating personalized training plans according to your specific needs and goals.",
   "With over a 8 years of coaching experience in professional sport, I apply the best practices to make the training process as enjoyable as it might be.",
   "Whether you're a beginner or an experienced athelte, I'm here to help you reach your potential in bike and run disciplines.",
@@ -70,7 +70,7 @@ export function Trainers() {
                 }}
                 src={`${
                   process.env.NEXT_PUBLIC_BASE_URL ?? ""
-                }/image/kosta-avatar.webp`}
+                }/image/Kostiantyn-avatar.webp`}
                 className="w-44 h-44 lg:w-56 lg:h-56 mb-4 mx-auto"
                 alt="Konstantin"
               />
@@ -89,7 +89,7 @@ export function Trainers() {
             </div>
             <div className="p-8">
               <ul className="space-y-3">
-              {KOSTA.map((item, index) => (
+              {Kostiantyn.map((item, index) => (
                   <li key={index} className="text-sm leading-relaxed" style={{ color: T.mist }}>
                   {item}
                 </li>

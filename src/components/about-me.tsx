@@ -44,8 +44,8 @@ export const AboutMe = () => (
         <Image
           width={480}
           height={600}
-          src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/image/kosta-coach.webp`}
-          alt="Kosta — Ventro head coach"
+          src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/image/Kostiantyn-coach.webp`}
+          alt="Kostiantyn — Ventro head coach"
           className="w-full object-cover"
           style={{ filter: "grayscale(20%)" }}
         />
@@ -69,7 +69,7 @@ export const AboutMe = () => (
             color: T.bone,
           }}
         >
-          Kosta
+          Kostiantyn
         </h2>
         <p
           className="font-mono uppercase mb-6"

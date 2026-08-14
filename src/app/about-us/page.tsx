@@ -29,9 +29,9 @@ const BIO = [
 
 // Placeholder slots for race photos — alt text is production-ready.
 const PHOTOS = [
-  { label: "Kosta racing", alt: "Kosta Garbar racing in an international road cycling event" },
-  { label: "On the podium", alt: "Kosta Garbar on the podium at a Gran Fondo race" },
-  { label: "NRC International Team", alt: "Kosta Garbar with the NRC International Team in Leipzig" },
+  { label: "Kostiantyn racing", alt: "Kostiantyn Garbar racing in an international road cycling event" },
+  { label: "On the podium", alt: "Kostiantyn Garbar on the podium at a Gran Fondo race" },
+  { label: "NRC International Team", alt: "Kostiantyn Garbar with the NRC International Team in Leipzig" },
 ];
 
 const FOR = [
@@ -90,7 +90,7 @@ const AboutUs = () => (
         Coached by{" "}
         <br />
         <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
-          Kosta Garbar.
+          Kostiantyn Garbar.
         </span>
       </motion.h1>
 
@@ -140,7 +140,7 @@ const AboutUs = () => (
         className="grid grid-cols-1 gap-4 sm:grid-cols-3 mb-20"
       >
         {PHOTOS.map(({ label, alt }, i) => (
-          // TODO: Kosta to supply photo — replace this placeholder with an
+          // TODO: Kostiantyn to supply photo — replace this placeholder with an
           // <Image src={...} alt={alt} /> using the alt text above.
           <motion.div
             key={i}

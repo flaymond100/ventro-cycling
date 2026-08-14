@@ -157,7 +157,7 @@ const ProApplication = () => {
           >
             <Check size={28} style={{ color: T.lime }} />
             <p className="mt-4 text-lg leading-relaxed" style={{ color: T.bone }}>
-              Application received. If there&apos;s an open PRO slot and we&apos;re a fit, Kosta will reply within 48 hours with next steps and pricing.
+              Application received. If there&apos;s an open PRO slot and we&apos;re a fit, Kostiantyn will reply within 48 hours with next steps and pricing.
             </p>
           </motion.div>
         ) : (

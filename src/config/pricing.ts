@@ -3,7 +3,7 @@
 // Payment happens via Stripe Payment Links (no Stripe JS on the page). The link
 // URLs are injected from the build environment so they are not hardcoded in JSX.
 //
-// TODO: Kosta — create NEW Stripe Price objects (€150 Core, €250 Performance),
+// TODO: Kostiantyn — create NEW Stripe Price objects (€150 Core, €250 Performance),
 // create one recurring Payment Link each with "Allow promotion codes" enabled
 // (for NRC team discount codes), and set the URLs in .env:
 //   NEXT_PUBLIC_STRIPE_LINK_CORE / NEXT_PUBLIC_STRIPE_LINK_PERFORMANCE

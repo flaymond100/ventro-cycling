@@ -11,7 +11,7 @@ const T = {
   hair: "rgba(244,244,242,0.14)",
 };
 
-// TODO: Kosta / legal review — payment terms below were updated to reflect the
+// TODO: Kostiantyn / legal review — payment terms below were updated to reflect the
 // new Stripe monthly-subscription model (previously listed Lite/Premium/Deluxe
 // EUR 100/150/300 packages paid by bank transfer). Please confirm the trial,
 // payment, refund (14-day) and termination wording matches the new tiers.

@@ -29,7 +29,7 @@ const PROGRAMS = [
     id: "cycling",
     title: "Cycling Trainings",
     copy: "Discover cycling with structured plans for beginners and experienced athletes focused on measurable progress.",
-    image: "/image/France_Downhill_Kosta.webp",
+    image: "/image/France_Downhill_Kostiantyn.webp",
     href: "/plans-and-pricing",
   },
   {

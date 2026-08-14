@@ -14,7 +14,7 @@ const T = {
 /*
   Impressum — Angaben gemäß § 5 DDG.
   TODO: legal review before publish (baseline generated for review, not final).
-  TODO: Kosta to supply postal address, phone number, and USt-IdNr /
+  TODO: Kostiantyn to supply postal address, phone number, and USt-IdNr /
         Kleinunternehmer status before this page goes live. Bracketed
         placeholders below MUST be replaced.
 */

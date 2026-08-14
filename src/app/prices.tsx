@@ -314,7 +314,7 @@ export function Prices() {
         </motion.div>
 
         {/* Small print */}
-        {/* TODO: Kosta confirm VAT/Kleinunternehmer wording */}
+        {/* TODO: Kostiantyn confirm VAT/Kleinunternehmer wording */}
         <p className="mt-8 max-w-3xl text-xs leading-relaxed" style={{ color: T.dim }}>
           All prices incl. VAT. Monthly subscription, cancel per Terms &amp; Conditions.
         </p>
