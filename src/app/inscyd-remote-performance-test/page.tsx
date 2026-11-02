@@ -1,24 +1,59 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components";
+import { JsonLd } from "@/components/json-ld";
 import InscydRemotePerformanceTestPage from "@/components/inscyd-remote-performance-test-page";
+import { INSCYD_CURRENCY, INSCYD_FAQ, INSCYD_TEST, formatEuro } from "@/config/inscyd";
+
+const PAGE_URL = "https://www.ventrocycling.com/inscyd-remote-performance-test/";
+const DESCRIPTION = `INSCYD metabolic testing in Leipzig and remotely. Find out your VO2max, VLamax, FatMax and anaerobic threshold. One test, ${formatEuro(INSCYD_TEST.price)}.`;
 
 export const metadata: Metadata = {
-  title: "INSCYD Remote Performance Test for Cyclists",
-  description:
-    "Remote INSCYD performance test for cyclists and triathletes. Go beyond FTP with lab-level metabolic data, custom training zones and clear recommendations.",
+  title: "INSCYD Testing: Price & Booking",
+  description: DESCRIPTION,
   openGraph: {
-    title: "INSCYD Remote Performance Test for Cyclists | Ventro Cycling",
-    description:
-      "Remote INSCYD performance test for cyclists and triathletes. Go beyond FTP with lab-level metabolic data, custom training zones and clear recommendations.",
+    title: "INSCYD Testing: Price & Booking | Ventro Cycling",
+    description: DESCRIPTION,
   },
   alternates: {
-    canonical: "https://www.ventrocycling.com/inscyd-remote-performance-test/",
+    canonical: PAGE_URL,
   },
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${PAGE_URL}#service`,
+  name: "INSCYD Metabolic Testing",
+  serviceType: "Metabolic performance testing",
+  description:
+    "INSCYD metabolic profiling for cyclists and runners: VO2max, VLamax, FatMax, anaerobic threshold, personal training zones and fuelling guidance.",
+  provider: { "@id": "https://www.ventrocycling.com/#organization" },
+  areaServed: "Worldwide",
+  url: PAGE_URL,
+  offers: {
+    "@type": "Offer",
+    name: INSCYD_TEST.name,
+    price: String(INSCYD_TEST.price),
+    priceCurrency: INSCYD_CURRENCY,
+    url: `${PAGE_URL}#pricing`,
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: INSCYD_FAQ.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
 };
 
 export default function InscydRemotePerformanceTestRoute() {
   return (
     <>
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={faqSchema} />
       <InscydRemotePerformanceTestPage />
       <Footer />
     </>

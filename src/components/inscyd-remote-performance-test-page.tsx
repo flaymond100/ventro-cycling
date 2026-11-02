@@ -6,15 +6,15 @@ import Link from "next/link";
 import {
   Activity,
   ArrowRight,
-  CheckCircle2,
+  Check,
   ChevronDown,
-  CircleGauge,
   Flame,
   HeartPulse,
   Mountain,
-  Timer,
 } from "lucide-react";
+import { INSCYD_CHECKOUT_HREF, INSCYD_FAQ, INSCYD_TEST, formatEuro } from "@/config/inscyd";
 
+// ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
   ink: "#0B0D10",
   char: "#14181D",
@@ -26,112 +26,59 @@ const T = {
   hair: "rgba(244,244,242,0.14)",
 };
 
-const CONTACT_URL = "/contact";
-
-const markers = [
+// ── Copy ──────────────────────────────────────────────────────────────────
+const MARKERS = [
   { label: "VO2max", icon: HeartPulse },
   { label: "VLamax", icon: Flame },
-  { label: "Anaerobic Threshold / MLSS", icon: Mountain },
   { label: "FatMax", icon: Activity },
-  { label: "Fat and carbohydrate utilization", icon: CircleGauge },
-  { label: "Individual training zones", icon: Timer },
+  { label: "Anaerobic Threshold", icon: Mountain },
 ];
 
-const whoItsFor = [
-  "Ambitious cyclists and triathletes",
-  "Athletes preparing for races or key training blocks",
-  "Riders who want accurate training zones",
-  "Athletes who feel stuck despite consistent training",
-  "Anyone who wants more than just FTP",
+const INCLUDED = [
+  "Full INSCYD metabolic profile (VO2max, VLamax, FatMax, anaerobic threshold)",
+  "Personal training zones (power and heart rate)",
+  "Carbohydrate and fat use across intensities, for fuelling",
+  "Written results summary",
+  "30-minute debrief call",
 ];
 
-const whatYouNeed = [
-  "Bike with reliable power meter or smart trainer",
-  "Heart rate monitor",
-  "Device that records the session and allows export of workout files",
-  "Ability to perform a short structured protocol indoors or outdoors",
-];
-
-const included = [
-  "Full INSCYD remote test protocol",
-  "Step-by-step instructions before testing",
-  "Review of submitted files",
-  "Full metabolic analysis",
-  "Personalized PDF report",
-  "Individual training zones",
-  "Practical recommendations on what to improve next",
-];
-
-const howItWorks = [
+const STEPS = [
+  { code: "01", title: "Book Your Test", body: "Pay online, one-off." },
+  { code: "02", title: "Agree a Date", body: "We fix a date and I send you the protocol." },
+  { code: "03", title: "Do the Test", body: "Remote or with me on site." },
   {
-    title: "Ask for your price",
-    text: "Send a quick request through the contact form.",
-  },
-  {
-    title: "Receive your options",
-    text: "We reply with pricing details and the best setup for your goals.",
-  },
-  {
-    title: "Confirm and get instructions",
-    text: "Once confirmed, you receive the protocol, execution guidelines, and submission instructions.",
-  },
-  {
-    title: "Send your files",
-    text: "Submit exported .fit workout files, date of birth, height, weight, and body fat estimate if known.",
-  },
-  {
-    title: "Get your analysis",
-    text: "We review your data and send your report, training zones, key findings, and practical next steps.",
+    code: "04",
+    title: "Get Your Results",
+    body: "Profile, zones and fuelling guidance, plus a debrief call.",
   },
 ];
 
-const faq = [
-  {
-    question: "Is this accurate without going to a lab?",
-    answer:
-      "Yes. INSCYD is designed for remote and field-based testing when the protocol is followed correctly and the data quality is good.",
-  },
-  {
-    question: "Do I need lactate testing equipment?",
-    answer: "No, not for this service as presented here.",
-  },
-  {
-    question: "How long does it take to get the results?",
-    answer:
-      "Results are delivered within 3-5 business days after all required files and athlete data have been received.",
-  },
-  {
-    question: "Can I do the test indoors?",
-    answer:
-      "Yes. The protocol can be completed indoors on a smart trainer or outdoors with a power meter.",
-  },
-  {
-    question: "Is this useful if I already know my FTP?",
-    answer:
-      "Yes. FTP is only one part of the picture. This test explains your physiology and gives more precise training guidance.",
-  },
-];
-
+// ── Motion ────────────────────────────────────────────────────────────────
 const container = {
   hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.15 },
-  },
+  show: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
 };
-
 const rise = {
   hidden: { y: 28, opacity: 0 },
-  show: {
-    y: 0,
-    opacity: 1,
-    transition: { duration: 0.65, ease: [0.2, 0.7, 0.2, 1] },
-  },
+  show: { y: 0, opacity: 1, transition: { duration: 0.65, ease: [0.2, 0.7, 0.2, 1] } },
 };
 
-function SectionHeader({ title, intro }: { title: string; intro?: string }) {
+// ── Shared pieces ─────────────────────────────────────────────────────────
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p
+      className="font-mono uppercase mb-4"
+      style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+    >
+      {children}
+    </p>
+  );
+}
+
+function SectionHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
   return (
     <>
+      <Eyebrow>◎ {eyebrow}</Eyebrow>
       <h2
         className="font-bold uppercase"
         style={{
@@ -152,21 +99,74 @@ function SectionHeader({ title, intro }: { title: string; intro?: string }) {
   );
 }
 
+function CtaLink({
+  href,
+  label,
+  primary,
+  className = "",
+}: {
+  href: string;
+  label: string;
+  primary?: boolean;
+  className?: string;
+}) {
+  const external = href.startsWith("http");
+  const classes = `group inline-flex items-center justify-center gap-2 px-5 py-4 font-semibold text-sm ${className}`;
+  const style = primary
+    ? { background: T.lime, color: T.ink }
+    : { background: "transparent", color: T.bone, border: `1px solid ${T.hair}` };
+
+  const inner = (
+    <>
+      {label}
+      <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+    </>
+  );
+
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} style={style}>
+        {inner}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={classes} style={style}>
+      {inner}
+    </Link>
+  );
+}
+
+function CheckList({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-col gap-3">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3">
+          <Check size={16} className="mt-0.5 shrink-0" style={{ color: T.lime }} />
+          <span className="text-sm leading-relaxed" style={{ color: T.mist }}>
+            {item}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ── Page ──────────────────────────────────────────────────────────────────
 export default function InscydRemotePerformanceTestPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
     <main style={{ background: T.ink, color: T.bone }} className="px-6 pb-24 pt-32 md:px-12">
       <div className="mx-auto max-w-6xl">
-        <motion.p
+        {/* 1 — Hero */}
+        <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
         >
-          ◎ Metabolic performance testing
-        </motion.p>
+          <Eyebrow>◎ INSCYD Metabolic Testing</Eyebrow>
+        </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 28 }}
@@ -175,15 +175,15 @@ export default function InscydRemotePerformanceTestPage() {
           className="font-extrabold uppercase mb-6"
           style={{
             fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: "clamp(40px, 6vw, 88px)",
+            fontSize: "clamp(38px, 6vw, 84px)",
             lineHeight: 0.92,
             letterSpacing: "-0.04em",
             color: T.bone,
           }}
         >
-          INSCYD remote{" "}
+          Know Your Engine,{" "}
           <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
-            test.
+            Train With Precision.
           </span>
         </motion.h1>
 
@@ -194,7 +194,7 @@ export default function InscydRemotePerformanceTestPage() {
           className="max-w-3xl text-lg leading-relaxed"
           style={{ color: T.mist }}
         >
-          Get a lab-level metabolic profile with your own bike and power data. Go beyond FTP and understand how your body produces energy across intensities so your training can match your physiology.
+          INSCYD metabolic testing in Leipzig and remotely. Find out your VO2max, VLamax, FatMax and anaerobic threshold, and get training zones built on your physiology, not on guesswork.
         </motion.p>
 
         <motion.div
@@ -203,33 +203,31 @@ export default function InscydRemotePerformanceTestPage() {
           transition={{ delay: 0.25 }}
           className="mt-8 flex flex-wrap gap-3"
         >
-          <Link href={CONTACT_URL}>
-            <button
-              className="group inline-flex items-center gap-2 px-5 py-4 font-semibold text-sm"
-              style={{ background: T.lime, color: T.ink }}
-            >
-              Request a quote
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-            </button>
-          </Link>
-          
+          <CtaLink
+            href={INSCYD_CHECKOUT_HREF}
+            label={`Book Your Test · ${formatEuro(INSCYD_TEST.price)}`}
+            primary
+          />
+          <CtaLink href="#how-it-works" label="How It Works" />
         </motion.div>
 
-        <div className="mt-20 space-y-16">
+        <div className="mt-24 space-y-24">
+          {/* 2 — What is INSCYD */}
           <section>
             <SectionHeader
-              title="What this test shows"
-              intro="With one structured protocol, you get key metabolic markers."
+              eyebrow="The Test"
+              title="What Is INSCYD"
+              intro="INSCYD builds a full metabolic profile from a short, structured test. It shows how your aerobic and anaerobic systems work together, what limits your performance and how to train to improve it. Your results translate directly into personal training zones and fuelling guidance. Available for cycling and running."
             />
             <motion.div
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, amount: 0.2 }}
               variants={container}
-              className="mt-8 grid grid-cols-1 gap-px md:grid-cols-2 lg:grid-cols-3"
+              className="mt-8 grid grid-cols-2 gap-px md:grid-cols-4"
               style={{ border: `1px solid ${T.hair}` }}
             >
-              {markers.map((marker, i) => {
+              {MARKERS.map((marker, i) => {
                 const Icon = marker.icon;
                 return (
                   <motion.div
@@ -238,9 +236,6 @@ export default function InscydRemotePerformanceTestPage() {
                     className="p-6"
                     style={{ background: T.char, border: `1px solid ${T.hair}` }}
                   >
-                    <span className="font-mono block mb-3" style={{ fontSize: 11, letterSpacing: "0.14em", color: T.lime }}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     <Icon size={18} style={{ color: T.bone }} />
                     <p className="mt-3 text-sm font-semibold" style={{ color: T.bone }}>
                       {marker.label}
@@ -251,74 +246,101 @@ export default function InscydRemotePerformanceTestPage() {
             </motion.div>
           </section>
 
-          <section>
-            <SectionHeader title="Who it is for" />
-            <div className="mt-8 grid grid-cols-1 gap-px md:grid-cols-2" style={{ border: `1px solid ${T.hair}` }}>
-              {whoItsFor.map((item) => (
-                <div key={item} className="flex items-start gap-3 p-5" style={{ background: T.char, border: `1px solid ${T.hair}` }}>
-                  <CheckCircle2 size={16} style={{ color: T.lime, marginTop: 2 }} />
-                  <span className="text-sm" style={{ color: T.mist }}>{item}</span>
+          {/* 3 — Pricing */}
+          <section id="pricing" className="scroll-mt-28">
+            <SectionHeader eyebrow="Pricing" title="One Test, One Price" />
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.2, 0.7, 0.2, 1] }}
+              className="mt-10 grid grid-cols-1 gap-8 p-6 md:grid-cols-2 md:p-10"
+              style={{
+                background: T.char,
+                border: `1px solid ${T.lime}`,
+                boxShadow: "0 24px 60px -28px rgba(217,255,0,0.35)",
+              }}
+            >
+              <div className="flex flex-col justify-between gap-6">
+                <div>
+                  <h3
+                    className="font-bold uppercase"
+                    style={{
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontSize: 22,
+                      letterSpacing: "-0.02em",
+                      color: T.bone,
+                    }}
+                  >
+                    {INSCYD_TEST.name}
+                  </h3>
+                  <p
+                    className="mt-4"
+                    style={{ fontSize: 56, fontWeight: 800, letterSpacing: "-0.03em", color: T.bone, lineHeight: 1 }}
+                  >
+                    {formatEuro(INSCYD_TEST.price)}
+                  </p>
+                  {/* TODO: Kostiantyn confirm VAT/Kleinunternehmer wording */}
+                  <p className="mt-3 text-xs leading-relaxed" style={{ color: T.dim }}>
+                    Incl. VAT. One-off payment, no subscription.
+                  </p>
                 </div>
-              ))}
-            </div>
+                <CtaLink
+                  href={INSCYD_CHECKOUT_HREF}
+                  label="Book Your Test"
+                  primary
+                  className="w-full sm:w-auto sm:self-start"
+                />
+              </div>
+              <div>
+                <p
+                  className="mb-5 font-mono uppercase"
+                  style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.dim }}
+                >
+                  What's Included
+                </p>
+                <CheckList items={INCLUDED} />
+              </div>
+            </motion.div>
           </section>
 
-          <section>
-            <SectionHeader title="What you need" />
-            <div className="mt-8 grid grid-cols-1 gap-px md:grid-cols-2" style={{ border: `1px solid ${T.hair}` }}>
-              {whatYouNeed.map((item) => (
-                <div key={item} className="flex items-start gap-3 p-5" style={{ background: T.char, border: `1px solid ${T.hair}` }}>
-                  <CheckCircle2 size={16} style={{ color: T.lime, marginTop: 2 }} />
-                  <span className="text-sm" style={{ color: T.mist }}>{item}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <SectionHeader title="What is included" />
-            <div className="mt-8 grid grid-cols-1 gap-px md:grid-cols-2" style={{ border: `1px solid ${T.hair}` }}>
-              {included.map((item) => (
-                <div key={item} className="flex items-start gap-3 p-5" style={{ background: T.char, border: `1px solid ${T.hair}` }}>
-                  <span className="font-mono" style={{ fontSize: 11, letterSpacing: "0.14em", color: T.lime }}>
-                    -&gt;
-                  </span>
-                  <span className="text-sm" style={{ color: T.mist }}>{item}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-
+          {/* 4 — How it works */}
           <section id="how-it-works">
-            <SectionHeader title="How it works" />
+            <SectionHeader eyebrow="Process" title="How It Works" />
             <motion.div
               initial="hidden"
               whileInView="show"
               viewport={{ once: true, amount: 0.2 }}
               variants={container}
-              className="mt-8 grid grid-cols-1 gap-px md:grid-cols-5"
+              className="mt-8 grid grid-cols-1 gap-px md:grid-cols-4"
               style={{ border: `1px solid ${T.hair}` }}
             >
-              {howItWorks.map((step, i) => (
-                <motion.div key={step.title} variants={rise as any} className="p-5" style={{ background: T.char, border: `1px solid ${T.hair}` }}>
-                  <span className="font-mono block mb-3" style={{ fontSize: 11, letterSpacing: "0.14em", color: T.lime }}>
-                    {String(i + 1).padStart(2, "0")}
+              {STEPS.map(({ code, title, body }) => (
+                <motion.div
+                  key={code}
+                  variants={rise as any}
+                  className="p-6"
+                  style={{ background: T.char, border: `1px solid ${T.hair}` }}
+                >
+                  <span className="font-mono block mb-4" style={{ fontSize: 11, letterSpacing: "0.14em", color: T.lime }}>
+                    {code}
                   </span>
-                  <h3 className="text-sm font-semibold mb-2" style={{ color: T.bone }}>
-                    {step.title}
+                  <h3 className="mb-2 text-base font-semibold" style={{ color: T.bone }}>
+                    {title}
                   </h3>
                   <p className="text-sm leading-relaxed" style={{ color: T.mist }}>
-                    {step.text}
+                    {body}
                   </p>
                 </motion.div>
               ))}
             </motion.div>
           </section>
 
+          {/* 5 — FAQ */}
           <section>
-            <SectionHeader title="FAQ" />
+            <SectionHeader eyebrow="Questions" title="FAQ" />
             <div className="mt-8" style={{ borderTop: `1px solid ${T.hair}` }}>
-              {faq.map((item, idx) => {
+              {INSCYD_FAQ.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
                   <div key={item.question} style={{ borderBottom: `1px solid ${T.hair}` }}>
@@ -361,12 +383,11 @@ export default function InscydRemotePerformanceTestPage() {
             </div>
           </section>
 
-          <section className="p-8" style={{ background: T.char, border: `1px solid ${T.hair}` }}>
-            <p className="font-mono uppercase" style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}>
-              ◎ Final step
-            </p>
+          {/* 6 — Final CTA */}
+          <section className="p-8 md:p-12" style={{ background: T.char, border: `1px solid ${T.hair}` }}>
+            <Eyebrow>◎ Ready When You Are</Eyebrow>
             <h2
-              className="mt-3 font-bold uppercase"
+              className="font-bold uppercase"
               style={{
                 fontFamily: "'Space Grotesk', sans-serif",
                 fontSize: "clamp(24px, 3vw, 40px)",
@@ -374,20 +395,12 @@ export default function InscydRemotePerformanceTestPage() {
                 color: T.bone,
               }}
             >
-              Ready for physiology-based training?
+              Stop Guessing Your Zones
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed" style={{ color: T.mist }}>
-              Stop relying on one number. Build your training around your real metabolic profile.
+              Book your first INSCYD test and get a training plan built on your physiology.
             </p>
-            <Link href={CONTACT_URL}>
-              <button
-                className="group mt-6 inline-flex items-center gap-2 px-5 py-4 font-semibold text-sm"
-                style={{ background: T.lime, color: T.ink }}
-              >
-                Ask for your INSCYD test price
-                <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-              </button>
-            </Link>
+            <CtaLink href={INSCYD_CHECKOUT_HREF} label="Book Your Test" primary className="mt-6" />
           </section>
         </div>
       </div>
