@@ -6,16 +6,28 @@ import { ChevronDown } from "lucide-react";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 export const FAQS = [
+  {
+    title: "Why not Zwift or a TrainingPeaks plan?",
+    desc: "Plans are written for an average rider. Ventro adjusts every week to your fatigue, schedule and test data. When you get sick or travel, your plan changes. A PDF doesn't.",
+  },
+  {
+    title: "Can I do the INSCYD test outside Leipzig?",
+    desc: "Yes. The remote protocol runs on your own power meter or smart trainer.",
+  },
+  {
+    title: "Do you coach triathlon?",
+    desc: "Yes. Road cycling is the focus, and PRO includes full multisport coaching.",
+  },
   {
     title: "Are your training plans suitable for beginner cyclists?",
     desc: "Beginners are welcome — but only if you're committed to training with structure and data. This isn't a casual get-fit program: you'll need a power meter or smart trainer and the willingness to follow a plan consistently. If that's you, we'll build a solid base and progress you the right way. If you're after a generic, low-effort plan, we're not the right fit.",
@@ -84,16 +96,16 @@ export function Faq() {
         {/* Eyebrow */}
         <p
           className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
         >
           ◎ FAQ
         </p>
 
         {/* Headline */}
         <h2
-          className="font-extrabold uppercase mb-14"
+          className="font-semibold mb-14"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(32px, 5vw, 64px)",
             lineHeight: 0.92,
             letterSpacing: "-0.035em",
@@ -104,7 +116,7 @@ export function Faq() {
           <span
             className="inline-block"
             style={{
-              background: T.lime,
+              background: T.gold,
               color: T.ink,
               padding: "0 0.18em",
             }}
@@ -139,7 +151,7 @@ export function Faq() {
                   {/* Mono Q code */}
                   <span
                     className="font-mono shrink-0 mt-0.5"
-                    style={{ fontSize: 11, letterSpacing: "0.14em", color: T.lime }}
+                    style={{ fontSize: 11, letterSpacing: "0.14em", color: T.gold }}
                   >
                     {code}
                   </span>

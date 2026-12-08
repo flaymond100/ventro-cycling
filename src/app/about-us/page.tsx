@@ -3,35 +3,37 @@
 import { Navbar, Footer } from "@/components";
 import Faq from "../faq";
 import { CalendlyWidget } from "@/components/widget";
+import { IntroCallButton } from "@/components/intro-call-button";
+import { PHOTOS as SITE_PHOTOS } from "@/config/photos";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Check, X } from "lucide-react";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
-  steel: "#2A3039",
+  ink: "#12110E",
+  char: "#1C1A16",
+  steel: "#302C25",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 // ── Copy ──────────────────────────────────────────────────────────────────
 // First-person throughout. Bio verbatim per positioning brief.
 const BIO = [
-  "I'm not a retired pro selling nostalgia or AI coach. I'm a working engineer, a father, and a competitive cyclist — Gran Fondo World Championship participant, multiple Top-10 finisher of the biggest international races, founder of NRC International Team in Leipzig.",
-  "I coach the way I train. Every athlete I work with gets a plan built on their actual data — power, metabolic profile (INSCYD), recovery, and the honest constraint most coaches ignore: you have a job and a life. My job is to make sure every hour you can give the bike returns the maximum.",
+  "I'm not a retired pro selling nostalgia, and I'm not an algorithm. I'm a working engineer, a father and a competitive cyclist: Gran Fondo World Championship rider, multiple top-10 finisher at big international races, founder of NRC International Team and sports director of Prologue Cycling Team in Leipzig.",
+  "I coach the way I train. As an INSCYD-certified coach, I build every plan on your actual data (power, metabolic profile, recovery) and on the honest constraint most plans ignore: you have a job and a life. My job is to make sure every hour you can give the bike returns the maximum.",
   "I keep my roster small on purpose. Fewer athletes, more attention, better results.",
 ];
 
-// Placeholder slots for race photos — alt text is production-ready.
+// Real photos of Kosta. Swap files in src/config/photos.ts.
 const PHOTOS = [
-  { label: "Kostiantyn racing", alt: "Kostiantyn Garbar racing in an international road cycling event" },
-  { label: "On the podium", alt: "Kostiantyn Garbar on the podium at a Gran Fondo race" },
-  { label: "NRC International Team", alt: "Kostiantyn Garbar with the NRC International Team in Leipzig" },
+  { label: "Racing", ...SITE_PHOTOS.racing },
+  { label: "Coach", ...SITE_PHOTOS.portrait },
+  { label: "Descending", ...SITE_PHOTOS.descent },
 ];
 
 const FOR = [
@@ -68,7 +70,7 @@ const AboutUs = () => (
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="font-mono uppercase mb-4"
-        style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+        style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
       >
         ◎ Who I am
       </motion.p>
@@ -78,9 +80,9 @@ const AboutUs = () => (
         initial={{ opacity: 0, y: 28 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
-        className="font-extrabold uppercase mb-10"
+        className="font-semibold mb-10"
         style={{
-          fontFamily: "'Space Grotesk', sans-serif",
+          fontFamily: "var(--font-display)",
           fontSize: "clamp(44px, 8vw, 104px)",
           lineHeight: 0.9,
           letterSpacing: "-0.04em",
@@ -89,7 +91,7 @@ const AboutUs = () => (
       >
         Coached by{" "}
         <br />
-        <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
+        <span style={{ color: T.gold }}>
           Kostiantyn Garbar.
         </span>
       </motion.h1>
@@ -112,15 +114,15 @@ const AboutUs = () => (
             {para}
           </motion.p>
         ))}
-        <motion.div variants={rise as any}>
-          <Link href="/plans-and-pricing">
-            <button
-              className="group inline-flex items-center gap-2 px-5 py-4 font-semibold text-sm"
-              style={{ background: T.lime, color: T.ink }}
-            >
-              See Plans
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-            </button>
+        <motion.div variants={rise as any} className="flex flex-wrap items-center gap-3">
+          <IntroCallButton />
+          <Link
+            href="/plans-and-pricing"
+            className="group inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-medium"
+            style={{ color: T.bone, border: `1px solid ${T.hair}` }}
+          >
+            See plans
+            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </motion.div>
       </motion.div>
@@ -139,32 +141,33 @@ const AboutUs = () => (
         variants={container}
         className="grid grid-cols-1 gap-4 sm:grid-cols-3 mb-20"
       >
-        {PHOTOS.map(({ label, alt }, i) => (
-          // TODO: Kostiantyn to supply photo — replace this placeholder with an
-          // <Image src={...} alt={alt} /> using the alt text above.
-          <motion.div
-            key={i}
+        {PHOTOS.map(({ label, alt, src, position }, i) => (
+          <motion.figure
+            key={label}
             variants={rise as any}
-            role="img"
-            aria-label={`Placeholder — ${alt}`}
-            className="flex aspect-[4/5] items-end p-5"
-            style={{ background: T.char, border: `1px solid ${T.hair}` }}
+            className="relative aspect-[4/5] overflow-hidden"
+            style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 20 }}
           >
-            <div>
-              <span
-                className="font-mono block mb-1"
-                style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.lime }}
-              >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={src}
+              alt={alt}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: position }}
+            />
+            <figcaption
+              className="absolute inset-x-0 bottom-0 flex items-end gap-3 p-5"
+              style={{ background: "linear-gradient(0deg, rgba(18,17,14,0.85) 0%, rgba(18,17,14,0) 100%)" }}
+            >
+              <span className="font-mono" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.gold }}>
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span
-                className="font-mono uppercase"
-                style={{ fontSize: 11, letterSpacing: "0.12em", color: T.dim }}
-              >
+              <span className="font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.bone }}>
                 {label}
               </span>
-            </div>
-          </motion.div>
+            </figcaption>
+          </motion.figure>
         ))}
       </motion.div>
 
@@ -187,9 +190,9 @@ const AboutUs = () => (
           style={{ background: T.char, borderRight: `1px solid ${T.hair}` }}
         >
           <h2
-            className="font-bold uppercase mb-6"
+            className="font-semibold mb-6"
             style={{
-              fontFamily: "'Space Grotesk', sans-serif",
+              fontFamily: "var(--font-display)",
               fontSize: "clamp(20px, 2.5vw, 30px)",
               letterSpacing: "-0.025em",
               color: T.bone,
@@ -203,7 +206,7 @@ const AboutUs = () => (
                 <Check
                   size={18}
                   className="mt-0.5 shrink-0"
-                  style={{ color: T.lime }}
+                  style={{ color: T.gold }}
                 />
                 <span className="text-base leading-relaxed" style={{ color: T.mist }}>
                   {item}
@@ -220,9 +223,9 @@ const AboutUs = () => (
           style={{ background: T.char }}
         >
           <h2
-            className="font-bold uppercase mb-6"
+            className="font-semibold mb-6"
             style={{
-              fontFamily: "'Space Grotesk', sans-serif",
+              fontFamily: "var(--font-display)",
               fontSize: "clamp(20px, 2.5vw, 30px)",
               letterSpacing: "-0.025em",
               color: T.bone,

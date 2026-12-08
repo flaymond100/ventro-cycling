@@ -8,13 +8,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 const PROGRAMS = [
@@ -74,13 +74,13 @@ export function OurPrograms() {
       style={{ background: T.ink, marginBottom: homePage ? 0 : 40 }}
     >
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono uppercase mb-4" style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}>
+        <p className="font-mono uppercase mb-4" style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}>
           ◎ Trainings
         </p>
         <h2
-          className="font-extrabold uppercase mb-10"
+          className="font-semibold mb-10"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(36px, 5vw, 64px)",
             lineHeight: 0.92,
             letterSpacing: "-0.04em",
@@ -88,7 +88,7 @@ export function OurPrograms() {
           }}
         >
           Training
-          <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em", marginLeft: 8 }}>
+          <span style={{ color: T.gold, marginLeft: 8 }}>
             tracks.
           </span>
         </h2>
@@ -110,7 +110,7 @@ export function OurPrograms() {
                 alt={program.title}
                 className="absolute inset-0 h-full w-full object-cover object-center"
               />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(11,13,16,0.9) 0%, rgba(11,13,16,0.45) 55%, rgba(11,13,16,0.2) 100%)" }} />
+              <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(18,17,14,0.9) 0%, rgba(18,17,14,0.45) 55%, rgba(18,17,14,0.2) 100%)" }} />
               <div className="relative z-10 min-h-[360px] p-8 flex flex-col justify-end">
                 <h3 className="text-2xl font-bold mb-3" style={{ color: T.bone }}>
                   {program.title}
@@ -120,8 +120,8 @@ export function OurPrograms() {
                 </p>
                 <Link href={program.href}>
                   <button
-                    className="group inline-flex items-center gap-2 px-5 py-4 font-semibold text-sm"
-                    style={{ background: T.lime, color: T.ink }}
+                    className="group inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+                    style={{ background: T.gold, color: T.ink }}
                   >
                     Read More
                     <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -143,7 +143,7 @@ export const TimelineWithIcon = () => {
   return (
     <div className="mx-auto w-full max-w-3xl px-6 pb-20 md:px-0">
       <div className="mb-10 text-center">
-        <h2 className="font-extrabold uppercase" style={{ fontSize: "clamp(28px, 4vw, 48px)", lineHeight: 0.95, letterSpacing: "-0.03em", color: T.bone }}>
+        <h2 className="font-semibold" style={{ fontSize: "clamp(28px, 4vw, 48px)", lineHeight: 0.95, letterSpacing: "-0.03em", color: T.bone }}>
           How it works
         </h2>
       </div>
@@ -153,12 +153,12 @@ export const TimelineWithIcon = () => {
           const Icon = step.icon;
           return (
             <div key={step.title} className="relative pl-8 pb-6 last:pb-0">
-              <div className="absolute -left-[7px] top-1 h-3 w-3" style={{ background: T.lime }} />
+              <div className="absolute -left-[7px] top-1 h-3 w-3" style={{ background: T.gold }} />
               <p className="font-mono uppercase mb-2" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}>
                 Step {idx + 1}
               </p>
               <div className="flex items-center gap-2 mb-2">
-                <Icon size={16} style={{ color: T.lime }} />
+                <Icon size={16} style={{ color: T.gold }} />
                 <h3 className="font-semibold" style={{ color: T.bone }}>{step.title}</h3>
               </div>
               <p className="text-sm leading-relaxed" style={{ color: T.mist }}>
@@ -170,7 +170,7 @@ export const TimelineWithIcon = () => {
       </div>
 
       <div className="mt-10 text-center">
-        <div className="mb-5 flex items-center justify-center gap-2" style={{ color: T.lime }}>
+        <div className="mb-5 flex items-center justify-center gap-2" style={{ color: T.gold }}>
           <ArrowDown size={16} />
           <ArrowDown size={16} />
           <ArrowDown size={16} />
@@ -178,8 +178,8 @@ export const TimelineWithIcon = () => {
         {!form && (
           <Link aria-label="sign-up-form" href="/plans-and-pricing">
             <button
-              className="group inline-flex items-center gap-2 px-5 py-4 font-semibold text-sm"
-              style={{ background: T.lime, color: T.ink }}
+              className="group inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+              style={{ background: T.gold, color: T.ink }}
             >
               Get Started
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />

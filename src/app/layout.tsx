@@ -1,16 +1,24 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Layout } from "@/components";
 import { Toaster } from "react-hot-toast";
 import Scroll from "@/components/scroll";
 import { Consent } from "@/components/consent";
 
-const spaceGrotesk = Space_Grotesk({
+// Ventro design system: Inter (body), Inter Tight (display), JetBrains Mono (data).
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
-  variable: "--font-space-grotesk",
+  variable: "--font-inter",
+});
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+  variable: "--font-inter-tight",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -126,7 +134,7 @@ export default function RootLayout({
         />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="msapplication-TileColor" content="#da532c" />
-        <meta name="theme-color" content="#ffffff" />
+        <meta name="theme-color" content="#12110E" />
         <meta
           name="google-site-verification"
           content="XlQzuEWVIkVb3fSpAeOXda1-nx3deFkxsnsuBAm5lec"
@@ -137,7 +145,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       </head>
-      <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans bg-ventro-ink text-ventro-bone`}>
+      <body className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} font-sans bg-ventro-ink text-ventro-bone`}>
         <Layout>
           <Scroll />
           <Toaster position="top-right" />

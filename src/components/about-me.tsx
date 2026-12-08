@@ -5,13 +5,13 @@ import { motion } from "framer-motion";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 const rise = {
@@ -55,14 +55,14 @@ export const AboutMe = () => (
       <motion.div variants={rise as any}>
         <p
           className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
         >
           ◎ The coach
         </p>
         <h2
-          className="font-extrabold uppercase mb-1"
+          className="font-semibold mb-1"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(32px, 4vw, 56px)",
             lineHeight: 0.95,
             letterSpacing: "-0.035em",

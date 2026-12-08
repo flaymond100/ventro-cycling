@@ -3,16 +3,17 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Image from "next/image";
+import { IntroCallButton } from "./intro-call-button";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
+  ink: "#12110E",
   bone: "#F4F4F2",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 export const NAV_MENU = [
@@ -38,7 +39,7 @@ function NavItem({ name, href, active, onClick }: NavItemProps) {
         href={href}
         onClick={onClick}
         className="font-mono uppercase text-[11px]  transition-colors"
-        style={{ color: active ? T.lime : T.bone}}
+        style={{ color: active ? T.gold : T.bone}}
       >
         {name}
       </Link>
@@ -93,15 +94,10 @@ export function Navbar() {
         </ul>
 
         {/* Desktop CTA */}
-        <Link href="/plans-and-pricing" className="hidden lg:block">
-          <button
-            className="group inline-flex items-center gap-2 px-5 py-3 font-semibold text-[13px]"
-            style={{ background: T.lime, color: T.ink }}
-          >
-            See Plans
-            <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-          </button>
-        </Link>
+        {/* Outline, so the page's own gold button stays the one gold action per screen. */}
+        <div className="hidden lg:block">
+          <IntroCallButton label="Book a free call" variant="secondary" className="!h-10 !px-5" />
+        </div>
 
         {/* Mobile hamburger */}
         <button
@@ -131,15 +127,9 @@ export function Navbar() {
               />
             ))}
           </ul>
-          <Link href="/plans-and-pricing" onClick={() => setOpen(false)} className="mt-6 block">
-            <button
-              className="group inline-flex w-full items-center justify-center gap-2 px-5 py-4 font-semibold text-[13px]"
-              style={{ background: T.lime, color: T.ink }}
-            >
-              See Plans
-              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-            </button>
-          </Link>
+          <div className="mt-6">
+            <IntroCallButton label="Book a free call" className="w-full" />
+          </div>
         </div>
       )}
     </nav>

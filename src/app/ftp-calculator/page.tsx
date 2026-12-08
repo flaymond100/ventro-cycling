@@ -8,14 +8,14 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
-  steel: "#2A3039",
+  ink: "#12110E",
+  char: "#1C1A16",
+  steel: "#302C25",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 // ── Data ──────────────────────────────────────────────────────────────────
@@ -78,7 +78,7 @@ const inputStyle = {
   border: `1px solid ${T.hair}`,
   borderRadius: 0,
 };
-const inputClass = "w-full px-4 py-3 text-sm outline-none transition";
+const inputClass = "w-full rounded-xl px-4 py-3 text-sm outline-none transition";
 
 // ── Component ─────────────────────────────────────────────────────────────
 const FTPCalculator = () => {
@@ -117,7 +117,7 @@ const FTPCalculator = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
         >
           ◎ Free tool
         </motion.p>
@@ -127,9 +127,9 @@ const FTPCalculator = () => {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
-          className="font-extrabold uppercase mb-6"
+          className="font-semibold mb-6"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(36px, 5.5vw, 72px)",
             lineHeight: 0.92,
             letterSpacing: "-0.04em",
@@ -137,7 +137,7 @@ const FTPCalculator = () => {
           }}
         >
           FTP{" "}
-          <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
+          <span style={{ color: T.gold }}>
             Calculator.
           </span>
         </motion.h1>
@@ -179,9 +179,9 @@ const FTPCalculator = () => {
                     onClick={() => setGender(g)}
                     className="flex-1 px-4 py-3 font-mono uppercase text-[11px] tracking-[0.14em] transition"
                     style={{
-                      background: gender === g ? T.lime : "transparent",
+                      background: gender === g ? T.gold : "transparent",
                       color: gender === g ? T.ink : T.dim,
-                      border: `1px solid ${gender === g ? T.lime : T.hair}`,
+                      border: `1px solid ${gender === g ? T.gold : T.hair}`,
                     }}
                   >
                     {g}
@@ -240,8 +240,8 @@ const FTPCalculator = () => {
             <button
               onClick={handleCalculate}
               disabled={!gender || !weight || !power20min}
-              className="group w-full inline-flex items-center justify-center gap-2 px-5 py-4 font-semibold text-sm disabled:opacity-40"
-              style={{ background: T.lime, color: T.ink }}
+              className="group w-full inline-flex items-center justify-center gap-2 h-12 rounded-full px-6 font-semibold text-sm disabled:opacity-40"
+              style={{ background: T.gold, color: T.ink }}
             >
               Calculate
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -270,14 +270,14 @@ const FTPCalculator = () => {
                   </div>
                   <div>
                     <p className="font-mono uppercase mb-1" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}>Fitness Level</p>
-                    <p className="font-semibold text-base" style={{ color: T.lime }}>{category.data.name}</p>
+                    <p className="font-semibold text-base" style={{ color: T.gold }}>{category.data.name}</p>
                   </div>
 
                   {/* Free plan CTA */}
                   <div className="pt-4" style={{ borderTop: `1px solid ${T.hair}` }}>
                     <Link href="/free-4-week-ftp-builder-plan">
                       <button
-                        className="group w-full inline-flex items-center justify-center gap-2 px-5 py-4 font-semibold text-sm"
+                        className="group w-full inline-flex items-center justify-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
                         style={{ border: `1px solid ${T.hair}`, color: T.bone, background: "transparent" }}
                       >
                         Get Free 4-Week Plan
@@ -304,14 +304,14 @@ const FTPCalculator = () => {
               >
                 <p
                   className="font-mono uppercase mb-2"
-                  style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+                  style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
                 >
                   ◎ Your level
                 </p>
                 <h3
                   className="font-bold mb-3"
                   style={{
-                    fontFamily: "'Space Grotesk', sans-serif",
+                    fontFamily: "var(--font-display)",
                     fontSize: "clamp(20px, 2.5vw, 28px)",
                     letterSpacing: "-0.025em",
                     color: T.bone,
@@ -345,14 +345,14 @@ const FTPCalculator = () => {
                   <p className="font-semibold text-sm" style={{ color: T.bone }}>Ready to improve?</p>
                   {["Structured workouts", "TrainingPeaks compatible", "100% free"].map((item) => (
                     <div key={item} className="flex items-center gap-2">
-                      <CheckCircle size={14} style={{ color: T.lime }} />
+                      <CheckCircle size={14} style={{ color: T.gold }} />
                       <span className="text-sm" style={{ color: T.mist }}>{item}</span>
                     </div>
                   ))}
                   <Link href="/free-4-week-ftp-builder-plan">
                     <button
-                      className="group mt-3 w-full inline-flex items-center justify-center gap-2 px-5 py-4 font-semibold text-sm"
-                      style={{ background: T.lime, color: T.ink }}
+                      className="group mt-3 w-full inline-flex items-center justify-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+                      style={{ background: T.gold, color: T.ink }}
                     >
                       Get Free 4-Week FTP Builder
                       <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -372,14 +372,14 @@ const FTPCalculator = () => {
               >
                 <p
                   className="font-mono uppercase mb-2"
-                  style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+                  style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
                 >
                   ◎ How to test
                 </p>
                 <h3
                   className="font-bold mb-4"
                   style={{
-                    fontFamily: "'Space Grotesk', sans-serif",
+                    fontFamily: "var(--font-display)",
                     fontSize: "clamp(20px, 2.5vw, 28px)",
                     letterSpacing: "-0.025em",
                     color: T.bone,
@@ -394,7 +394,7 @@ const FTPCalculator = () => {
                     { code: "03", title: "Cool-Down (10–15 min)", body: "Easy riding to bring heart rate down and aid recovery." },
                   ].map(({ code, title, body }) => (
                     <div key={code} className="flex gap-4">
-                      <span className="font-mono shrink-0 mt-0.5" style={{ fontSize: 11, color: T.lime, letterSpacing: "0.14em" }}>{code}</span>
+                      <span className="font-mono shrink-0 mt-0.5" style={{ fontSize: 11, color: T.gold, letterSpacing: "0.14em" }}>{code}</span>
                       <div>
                         <p className="font-semibold text-sm mb-1" style={{ color: T.bone }}>{title}</p>
                         <p className="text-sm leading-relaxed" style={{ color: T.mist }}>{body}</p>

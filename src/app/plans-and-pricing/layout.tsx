@@ -6,11 +6,11 @@ import { JsonLd } from "@/components/json-ld";
 export const metadata: Metadata = {
   title: "Cycling Coaching Plans & Pricing",
   description:
-    "1:1 power-based cycling coaching. Core €150, Performance €250 with INSCYD metabolic testing included, PRO by application.",
+    "1:1 cycling coaching from an INSCYD-certified coach. Core €175/month, Performance €250/month with an INSCYD PPD test every 6 months, PRO by application.",
   openGraph: {
     title: "Cycling Coaching Plans & Pricing | Ventro Cycling",
     description:
-      "1:1 power-based cycling coaching. Core €150, Performance €250 with INSCYD metabolic testing included, PRO by application.",
+      "1:1 cycling coaching from an INSCYD-certified coach. Core €175/month, Performance €250/month with an INSCYD PPD test every 6 months, PRO by application.",
   },
   alternates: {
     canonical: `https://www.ventrocycling.com/plans-and-pricing/`,

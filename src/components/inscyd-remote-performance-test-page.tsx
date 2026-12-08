@@ -13,17 +13,18 @@ import {
   Mountain,
 } from "lucide-react";
 import { INSCYD_CHECKOUT_HREF, INSCYD_FAQ, INSCYD_TEST, formatEuro } from "@/config/inscyd";
+import { INSCYD_PRICE_CORE_CLIENT } from "@/config/pricing";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
-  steel: "#2A3039",
+  ink: "#12110E",
+  char: "#1C1A16",
+  steel: "#302C25",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 // ── Copy ──────────────────────────────────────────────────────────────────
@@ -31,25 +32,25 @@ const MARKERS = [
   { label: "VO2max", icon: HeartPulse },
   { label: "VLamax", icon: Flame },
   { label: "FatMax", icon: Activity },
-  { label: "Anaerobic Threshold", icon: Mountain },
+  { label: "Anaerobic threshold", icon: Mountain },
 ];
 
 const INCLUDED = [
-  "Full INSCYD metabolic profile (VO2max, VLamax, FatMax, anaerobic threshold)",
-  "Personal training zones (power and heart rate)",
-  "Carbohydrate and fat use across intensities, for fuelling",
-  "Written results summary",
-  "30-minute debrief call",
+  "Lactate- or power-based protocol, in Leipzig or remotely on your own power meter",
+  "VO2max, VLamax, FatMax and anaerobic threshold",
+  "Carb and fat use in every zone, for fuelling",
+  "Precise training zones, loaded straight into your plan",
+  "45-minute debrief: what limits you and what to train next",
 ];
 
 const STEPS = [
-  { code: "01", title: "Book Your Test", body: "Pay online, one-off." },
-  { code: "02", title: "Agree a Date", body: "We fix a date and I send you the protocol." },
-  { code: "03", title: "Do the Test", body: "Remote or with me on site." },
+  { code: "01", title: "Book your test", body: "Pay online, one-off." },
+  { code: "02", title: "Agree a date", body: "We fix a date and I send you the protocol." },
+  { code: "03", title: "Do the test", body: "Remotely on your power meter, or with me in Leipzig." },
   {
     code: "04",
-    title: "Get Your Results",
-    body: "Profile, zones and fuelling guidance, plus a debrief call.",
+    title: "Get your results",
+    body: "Profile, zones and fuelling guidance, plus a 45-minute debrief.",
   },
 ];
 
@@ -68,7 +69,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p
       className="font-mono uppercase mb-4"
-      style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+      style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
     >
       {children}
     </p>
@@ -80,9 +81,9 @@ function SectionHeader({ eyebrow, title, intro }: { eyebrow: string; title: stri
     <>
       <Eyebrow>◎ {eyebrow}</Eyebrow>
       <h2
-        className="font-bold uppercase"
+        className="font-semibold"
         style={{
-          fontFamily: "'Space Grotesk', sans-serif",
+          fontFamily: "var(--font-display)",
           fontSize: "clamp(24px, 3vw, 40px)",
           letterSpacing: "-0.03em",
           color: T.bone,
@@ -111,9 +112,9 @@ function CtaLink({
   className?: string;
 }) {
   const external = href.startsWith("http");
-  const classes = `group inline-flex items-center justify-center gap-2 px-5 py-4 font-semibold text-sm ${className}`;
+  const classes = `group inline-flex items-center justify-center gap-2 h-12 rounded-full px-6 font-semibold text-sm ${className}`;
   const style = primary
-    ? { background: T.lime, color: T.ink }
+    ? { background: T.gold, color: T.ink }
     : { background: "transparent", color: T.bone, border: `1px solid ${T.hair}` };
 
   const inner = (
@@ -142,7 +143,7 @@ function CheckList({ items }: { items: string[] }) {
     <ul className="flex flex-col gap-3">
       {items.map((item) => (
         <li key={item} className="flex items-start gap-3">
-          <Check size={16} className="mt-0.5 shrink-0" style={{ color: T.lime }} />
+          <Check size={16} className="mt-0.5 shrink-0" style={{ color: T.gold }} />
           <span className="text-sm leading-relaxed" style={{ color: T.mist }}>
             {item}
           </span>
@@ -165,25 +166,25 @@ export default function InscydRemotePerformanceTestPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <Eyebrow>◎ INSCYD Metabolic Testing</Eyebrow>
+          <Eyebrow>◎ INSCYD PPD test · Leipzig & remote</Eyebrow>
         </motion.div>
 
         <motion.h1
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
-          className="font-extrabold uppercase mb-6"
+          className="font-semibold mb-6"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(38px, 6vw, 84px)",
             lineHeight: 0.92,
             letterSpacing: "-0.04em",
             color: T.bone,
           }}
         >
-          Know Your Engine,{" "}
-          <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
-            Train With Precision.
+          Your FTP is one number.{" "}
+          <span style={{ color: T.gold }}>
+            See the whole engine.
           </span>
         </motion.h1>
 
@@ -194,7 +195,7 @@ export default function InscydRemotePerformanceTestPage() {
           className="max-w-3xl text-lg leading-relaxed"
           style={{ color: T.mist }}
         >
-          INSCYD metabolic testing in Leipzig and remotely. Find out your VO2max, VLamax, FatMax and anaerobic threshold, and get training zones built on your physiology, not on guesswork.
+          The INSCYD Power Performance Decoder measures your VO2max, VLamax, FatMax and real threshold, in Leipzig or remotely on your own power meter. You leave with precise zones and a clear answer to "what should I train next?"
         </motion.p>
 
         <motion.div
@@ -205,18 +206,18 @@ export default function InscydRemotePerformanceTestPage() {
         >
           <CtaLink
             href={INSCYD_CHECKOUT_HREF}
-            label={`Book Your Test · ${formatEuro(INSCYD_TEST.price)}`}
+            label={`Book your test · ${formatEuro(INSCYD_TEST.price)}`}
             primary
           />
-          <CtaLink href="#how-it-works" label="How It Works" />
+          <CtaLink href="#how-it-works" label="How it works" />
         </motion.div>
 
         <div className="mt-24 space-y-24">
           {/* 2 — What is INSCYD */}
           <section>
             <SectionHeader
-              eyebrow="The Test"
-              title="What Is INSCYD"
+              eyebrow="The test"
+              title="What INSCYD shows you"
               intro="INSCYD builds a full metabolic profile from a short, structured test. It shows how your aerobic and anaerobic systems work together, what limits your performance and how to train to improve it. Your results translate directly into personal training zones and fuelling guidance. Available for cycling and running."
             />
             <motion.div
@@ -248,7 +249,7 @@ export default function InscydRemotePerformanceTestPage() {
 
           {/* 3 — Pricing */}
           <section id="pricing" className="scroll-mt-28">
-            <SectionHeader eyebrow="Pricing" title="One Test, One Price" />
+            <SectionHeader eyebrow="Pricing" title="One test. Clear answers." />
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -257,16 +258,16 @@ export default function InscydRemotePerformanceTestPage() {
               className="mt-10 grid grid-cols-1 gap-8 p-6 md:grid-cols-2 md:p-10"
               style={{
                 background: T.char,
-                border: `1px solid ${T.lime}`,
-                boxShadow: "0 24px 60px -28px rgba(217,255,0,0.35)",
+                border: `1px solid ${T.hair}`,
+                borderRadius: 20,
               }}
             >
               <div className="flex flex-col justify-between gap-6">
                 <div>
                   <h3
-                    className="font-bold uppercase"
+                    className="font-semibold"
                     style={{
-                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontFamily: "var(--font-display)",
                       fontSize: 22,
                       letterSpacing: "-0.02em",
                       color: T.bone,
@@ -275,10 +276,14 @@ export default function InscydRemotePerformanceTestPage() {
                     {INSCYD_TEST.name}
                   </h3>
                   <p
-                    className="mt-4"
-                    style={{ fontSize: 56, fontWeight: 800, letterSpacing: "-0.03em", color: T.bone, lineHeight: 1 }}
+                      className="mt-4 font-mono"
+                    style={{ fontSize: 48, fontWeight: 500, letterSpacing: "-0.02em", color: T.gold, lineHeight: 1 }}
                   >
                     {formatEuro(INSCYD_TEST.price)}
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed" style={{ color: T.mist }}>
+                    <span className="font-mono">{formatEuro(INSCYD_PRICE_CORE_CLIENT)}</span> for Core clients.
+                    Included in Performance (every 6 months) and PRO (every 4 months).
                   </p>
                   {/* TODO: Kostiantyn confirm VAT/Kleinunternehmer wording */}
                   <p className="mt-3 text-xs leading-relaxed" style={{ color: T.dim }}>
@@ -287,7 +292,7 @@ export default function InscydRemotePerformanceTestPage() {
                 </div>
                 <CtaLink
                   href={INSCYD_CHECKOUT_HREF}
-                  label="Book Your Test"
+                  label="Book your test"
                   primary
                   className="w-full sm:w-auto sm:self-start"
                 />
@@ -297,7 +302,7 @@ export default function InscydRemotePerformanceTestPage() {
                   className="mb-5 font-mono uppercase"
                   style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.dim }}
                 >
-                  What's Included
+                  What's included
                 </p>
                 <CheckList items={INCLUDED} />
               </div>
@@ -306,7 +311,7 @@ export default function InscydRemotePerformanceTestPage() {
 
           {/* 4 — How it works */}
           <section id="how-it-works">
-            <SectionHeader eyebrow="Process" title="How It Works" />
+            <SectionHeader eyebrow="Process" title="How it works" />
             <motion.div
               initial="hidden"
               whileInView="show"
@@ -322,7 +327,7 @@ export default function InscydRemotePerformanceTestPage() {
                   className="p-6"
                   style={{ background: T.char, border: `1px solid ${T.hair}` }}
                 >
-                  <span className="font-mono block mb-4" style={{ fontSize: 11, letterSpacing: "0.14em", color: T.lime }}>
+                  <span className="font-mono block mb-4" style={{ fontSize: 11, letterSpacing: "0.14em", color: T.gold }}>
                     {code}
                   </span>
                   <h3 className="mb-2 text-base font-semibold" style={{ color: T.bone }}>
@@ -349,7 +354,7 @@ export default function InscydRemotePerformanceTestPage() {
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       aria-expanded={isOpen}
                     >
-                      <span className="font-mono shrink-0 mt-0.5" style={{ fontSize: 11, letterSpacing: "0.14em", color: T.lime }}>
+                      <span className="font-mono shrink-0 mt-0.5" style={{ fontSize: 11, letterSpacing: "0.14em", color: T.gold }}>
                         Q{String(idx + 1).padStart(2, "0")}
                       </span>
                       <span className="flex-1 font-semibold text-base" style={{ color: T.bone }}>
@@ -384,23 +389,23 @@ export default function InscydRemotePerformanceTestPage() {
           </section>
 
           {/* 6 — Final CTA */}
-          <section className="p-8 md:p-12" style={{ background: T.char, border: `1px solid ${T.hair}` }}>
-            <Eyebrow>◎ Ready When You Are</Eyebrow>
+          <section className="p-8 md:p-12" style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 20 }}>
+            <Eyebrow>◎ Ready when you are</Eyebrow>
             <h2
-              className="font-bold uppercase"
+              className="font-semibold"
               style={{
-                fontFamily: "'Space Grotesk', sans-serif",
+                fontFamily: "var(--font-display)",
                 fontSize: "clamp(24px, 3vw, 40px)",
                 letterSpacing: "-0.03em",
                 color: T.bone,
               }}
             >
-              Stop Guessing Your Zones
+              Stop guessing your zones
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed" style={{ color: T.mist }}>
               Book your first INSCYD test and get a training plan built on your physiology.
             </p>
-            <CtaLink href={INSCYD_CHECKOUT_HREF} label="Book Your Test" primary className="mt-6" />
+            <CtaLink href={INSCYD_CHECKOUT_HREF} label="Book your test" primary className="mt-6" />
           </section>
         </div>
       </div>

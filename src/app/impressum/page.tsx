@@ -2,13 +2,13 @@ import { Navbar, Footer } from "@/components";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 /*
@@ -61,14 +61,14 @@ const Impressum = () => {
       <div className="mx-auto max-w-5xl">
         <p
           className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
         >
           ◎ Legal
         </p>
         <h1
-          className="font-extrabold uppercase mb-6"
+          className="font-semibold mb-6"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(36px, 5.5vw, 72px)",
             lineHeight: 0.92,
             letterSpacing: "-0.04em",
@@ -76,7 +76,7 @@ const Impressum = () => {
           }}
         >
           Im
-          <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
+          <span style={{ color: T.gold }}>
             pressum.
           </span>
         </h1>

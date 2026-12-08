@@ -10,13 +10,13 @@ import { JsonLd } from "@/components/json-ld";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 // ── Motion ────────────────────────────────────────────────────────────────
@@ -79,7 +79,7 @@ const reviewSchema = {
   })),
 };
 
-const SCRIM = `linear-gradient(to top, rgba(11,13,16,0.92) 0%, rgba(11,13,16,0.55) 55%, rgba(11,13,16,0.2) 100%)`;
+const SCRIM = `linear-gradient(to top, rgba(18,17,14,0.92) 0%, rgba(18,17,14,0.55) 55%, rgba(18,17,14,0.2) 100%)`;
 
 function TestimonialCard({
   name,
@@ -116,7 +116,7 @@ function TestimonialCard({
         <div className="flex items-center gap-3" style={{ borderTop: `1px solid ${T.hair}`, paddingTop: "1rem" }}>
           <span
             className="font-mono uppercase"
-            style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+            style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
           >
             ◉
           </span>
@@ -139,16 +139,16 @@ const Testimonials = () => (
       {/* Eyebrow */}
       <p
         className="font-mono uppercase mb-4"
-        style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+        style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
       >
         ◎ Athlete stories
       </p>
 
       {/* Headline */}
       <h1
-        className="font-extrabold uppercase mb-14"
+        className="font-semibold mb-14"
         style={{
-          fontFamily: "'Space Grotesk', sans-serif",
+          fontFamily: "var(--font-display)",
           fontSize: "clamp(40px, 6vw, 80px)",
           lineHeight: 0.92,
           letterSpacing: "-0.04em",
@@ -156,7 +156,7 @@ const Testimonials = () => (
         }}
       >
         Real riders.{" "}
-        <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
+        <span style={{ color: T.gold }}>
           Real results.
         </span>
       </h1>
@@ -181,8 +181,8 @@ const Testimonials = () => (
         <div className="flex flex-wrap gap-3">
           <Link href="/plans-and-pricing">
             <button
-              className="group inline-flex items-center gap-2 px-5 py-4 font-semibold text-sm"
-              style={{ background: T.lime, color: T.ink }}
+              className="group inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+              style={{ background: T.gold, color: T.ink }}
             >
               See Plans
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -190,7 +190,7 @@ const Testimonials = () => (
           </Link>
           <Link href="/free-4-week-ftp-builder-plan">
             <button
-              className="group inline-flex items-center gap-2 px-5 py-4 font-medium text-sm"
+              className="group inline-flex items-center gap-2 h-12 rounded-full px-6 font-medium text-sm"
               style={{ background: "transparent", color: T.bone, border: `1px solid ${T.hair}` }}
             >
               Free 4-Week Plan →

@@ -5,10 +5,10 @@ import Marquee from "react-fast-marquee";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  ink: "#12110E",
+  char: "#1C1A16",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 const LOGOS = [

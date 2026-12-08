@@ -4,8 +4,9 @@
 // Payment happens via a one-off Stripe Payment Link (no subscription). The link
 // URL is injected from the build environment.
 //
-// TODO: Kostiantyn — create one one-off Stripe Price + Payment Link for the test
-// and set the URL in .env (NEXT_PUBLIC_STRIPE_LINK_INSCYD). Set the Payment
+// STRIPE PLACEHOLDER — Kosta: create one one-off €299 Stripe Price + Payment
+// Link for the test and set the URL in .env (NEXT_PUBLIC_STRIPE_LINK_INSCYD).
+// Core clients pay €229 (promotion code); Performance and PRO have it included. Set the Payment
 // Link's confirmation page to redirect to /contact/ so the athlete can agree a
 // date after paying.
 
@@ -14,7 +15,7 @@ import { PAYMENT_FALLBACK_PATH } from "./pricing";
 export const INSCYD_CURRENCY = "EUR";
 
 export const INSCYD_TEST = {
-  name: "INSCYD Test",
+  name: "INSCYD PPD test",
   price: 299,
 };
 
@@ -32,7 +33,12 @@ export function formatEuro(amount: number): string {
 export const INSCYD_FAQ = [
   {
     question: "Do I need to be coached by you?",
-    answer: "No. Testing is open to everyone at the same price.",
+    answer:
+      "No. The test is open to everyone for €299. Core clients pay €229, and it's included in Performance (every 6 months) and PRO (every 4 months).",
+  },
+  {
+    question: "Can I do the test outside Leipzig?",
+    answer: "Yes. The remote protocol runs on your own power meter or smart trainer.",
   },
   {
     question: "How often should I test?",

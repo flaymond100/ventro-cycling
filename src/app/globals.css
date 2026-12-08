@@ -2,12 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Ventro design system tokens. See the brand guide for usage rules. */
+:root {
+  --ink: #12110E;
+  --graphite: #1C1A16;
+  --steel: #302C25;
+  --fog: #A39E94;
+  --bone: #F4F4F2;
+  --white: #FFFFFF;
+  --mist: #E4E4DE;
+  --slate: #6B727C;
+  --gold: #ECD06F;
+  --gold-deep: #8A6A0E;
+  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-data: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --max-width: 1200px;
+}
+
 body {
-  background-color: #0B0D10;
-  color: #F4F4F2;
+  background-color: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
 }
 
 ::selection {
-  background: #D9FF00;
-  color: #0B0D10;
+  background: var(--gold);
+  color: var(--ink);
 }

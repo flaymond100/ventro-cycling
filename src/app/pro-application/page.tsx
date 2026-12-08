@@ -11,13 +11,13 @@ import { ArrowRight, Check } from "lucide-react";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 const HOURS = ["<6", "6–9", "10–14", "15+"];
@@ -33,12 +33,12 @@ const validationSchema = Yup.object().shape({
 
 // ── Shared styles ─────────────────────────────────────────────────────────
 const inputClass =
-  "w-full px-4 py-3 bg-transparent text-sm outline-none transition placeholder:text-[rgba(244,244,242,0.3)]";
+  "w-full rounded-xl px-4 py-3 bg-transparent text-sm outline-none transition placeholder:text-[rgba(244,244,242,0.3)]";
 
 function FieldError({ msg }: { msg?: string }) {
   if (!msg) return null;
   return (
-    <p className="mt-1 font-mono text-[10px] tracking-widest uppercase" style={{ color: T.lime }}>
+    <p className="mt-1 font-mono text-[10px] tracking-widest uppercase" style={{ color: T.gold }}>
       {msg}
     </p>
   );
@@ -112,7 +112,7 @@ const ProApplication = () => {
   const fieldStyle = (err?: string) => ({
     background: "transparent",
     color: T.bone,
-    border: `1px solid ${err ? T.lime : T.hair}`,
+    border: `1px solid ${err ? T.gold : T.hair}`,
     borderRadius: 0,
   });
 
@@ -125,16 +125,16 @@ const ProApplication = () => {
         {/* Eyebrow */}
         <p
           className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
         >
           ◎ By application only
         </p>
 
         {/* Headline */}
         <h1
-          className="font-extrabold uppercase mb-6"
+          className="font-semibold mb-6"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(40px, 6vw, 80px)",
             lineHeight: 0.92,
             letterSpacing: "-0.04em",
@@ -142,7 +142,7 @@ const ProApplication = () => {
           }}
         >
           Apply for{" "}
-          <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
+          <span style={{ color: T.gold }}>
             PRO.
           </span>
         </h1>
@@ -153,9 +153,9 @@ const ProApplication = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="mt-8 p-8"
-            style={{ background: T.char, border: `1px solid ${T.lime}` }}
+            style={{ background: T.char, border: `1px solid ${T.gold}` }}
           >
-            <Check size={28} style={{ color: T.lime }} />
+            <Check size={28} style={{ color: T.gold }} />
             <p className="mt-4 text-lg leading-relaxed" style={{ color: T.bone }}>
               Application received. If there&apos;s an open PRO slot and we&apos;re a fit, Kostiantyn will reply within 48 hours with next steps and pricing.
             </p>
@@ -167,7 +167,7 @@ const ProApplication = () => {
             </p>
             <p
               className="mb-10 font-mono uppercase"
-              style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.lime }}
+              style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.gold }}
             >
               Currently limited to 4 PRO athletes.
             </p>
@@ -323,8 +323,8 @@ const ProApplication = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="group inline-flex items-center gap-3 px-5 py-4 font-semibold text-sm disabled:opacity-60"
-                style={{ background: disabled ? T.dim : T.lime, color: T.ink }}
+                className="group inline-flex items-center gap-3 h-12 rounded-full px-6 font-semibold text-sm disabled:opacity-60"
+                style={{ background: disabled ? T.dim : T.gold, color: T.ink }}
               >
                 {disabled ? (
                   <Loader />

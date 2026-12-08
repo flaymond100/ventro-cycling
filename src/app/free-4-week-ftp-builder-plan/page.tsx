@@ -13,13 +13,13 @@ import Link from "next/link";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 // ── Steps ─────────────────────────────────────────────────────────────────
@@ -49,12 +49,12 @@ const validationSchema = Yup.object().shape({
 
 // ── Shared styles ─────────────────────────────────────────────────────────
 const inputClass =
-  "w-full px-4 py-3 bg-transparent text-sm outline-none transition placeholder:text-[rgba(244,244,242,0.3)]";
+  "w-full rounded-xl px-4 py-3 bg-transparent text-sm outline-none transition placeholder:text-[rgba(244,244,242,0.3)]";
 
 function FieldError({ msg }: { msg?: string }) {
   if (!msg) return null;
   return (
-    <p className="mt-1 font-mono text-[10px] tracking-widest uppercase" style={{ color: T.lime }}>
+    <p className="mt-1 font-mono text-[10px] tracking-widest uppercase" style={{ color: T.gold }}>
       {msg}
     </p>
   );
@@ -102,7 +102,7 @@ const Free4WeekPlan = () => {
           () => {
             toast.success(
               "You're all set! We'll email you within 24 hours, so keep an eye on your inbox.",
-              { style: { color: "white", background: "#14181D" }, duration: 40000 }
+              { style: { color: "white", background: "#1C1A16" }, duration: 40000 }
             );
             resetForm();
           },
@@ -116,7 +116,7 @@ const Free4WeekPlan = () => {
   const fieldStyle = (err?: string) => ({
     background: "transparent",
     color: T.bone,
-    border: `1px solid ${err ? T.lime : T.hair}`,
+    border: `1px solid ${err ? T.gold : T.hair}`,
     borderRadius: 0,
   });
 
@@ -132,7 +132,7 @@ const Free4WeekPlan = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
         >
           ◎ No commitment required
         </motion.p>
@@ -142,9 +142,9 @@ const Free4WeekPlan = () => {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
-          className="font-extrabold uppercase mb-6"
+          className="font-semibold mb-6"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(40px, 6vw, 80px)",
             lineHeight: 0.92,
             letterSpacing: "-0.04em",
@@ -152,7 +152,7 @@ const Free4WeekPlan = () => {
           }}
         >
           Free 4-Week{" "}
-          <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
+          <span style={{ color: T.gold }}>
             FTP Builder.
           </span>
         </motion.h1>
@@ -182,8 +182,8 @@ const Free4WeekPlan = () => {
             href="https://www.trainingpeaks.com/training-plans/cycling/road-cycling/tp-533230/4-week-ftp-builder-flexible-block-zwift-compatible"
           >
             <button
-              className="group inline-flex items-center gap-2 px-5 py-4 font-semibold text-sm"
-              style={{ background: T.lime, color: T.ink }}
+              className="group inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+              style={{ background: T.gold, color: T.ink }}
             >
               Plan Description
               <ExternalLink size={16} />
@@ -216,7 +216,7 @@ const Free4WeekPlan = () => {
               >
                 <span
                   className="font-mono block mb-4"
-                  style={{ fontSize: 11, letterSpacing: "0.14em", color: T.lime }}
+                  style={{ fontSize: 11, letterSpacing: "0.14em", color: T.gold }}
                 >
                   {code}
                 </span>
@@ -314,8 +314,8 @@ const Free4WeekPlan = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="group inline-flex items-center gap-3 px-5 py-4 font-semibold text-sm disabled:opacity-60"
-              style={{ background: disabled ? T.dim : T.lime, color: T.ink }}
+              className="group inline-flex items-center gap-3 h-12 rounded-full px-6 font-semibold text-sm disabled:opacity-60"
+              style={{ background: disabled ? T.dim : T.gold, color: T.ink }}
             >
               {disabled ? (
                 <Loader />
@@ -334,7 +334,7 @@ const Free4WeekPlan = () => {
           <Link
             href="/plans-and-pricing"
             className="group inline-flex items-center gap-2 font-semibold"
-            style={{ color: T.lime }}
+            style={{ color: T.gold }}
           >
             Ready for real coaching? See plans
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />

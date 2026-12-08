@@ -6,13 +6,13 @@ import { OPEN_EVENT } from "./consent";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -36,20 +36,20 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 pt-16 pb-8">
         {/* Giant wordmark */}
         <div
-          className="font-extrabold uppercase leading-none"
+          className="font-semibold leading-none"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(40px, 8vw, 96px)",
             letterSpacing: "-0.035em",
             color: T.bone,
           }}
         >
           Ride
-          <span style={{ color: T.lime }}>.</span>
+          <span style={{ color: T.gold }}>.</span>
           {" "}Measure
-          <span style={{ color: T.lime }}>.</span>
+          <span style={{ color: T.gold }}>.</span>
           {" "}Repeat
-          <span style={{ color: T.lime }}>.</span>
+          <span style={{ color: T.gold }}>.</span>
         </div>
 
         {/* Divider */}
@@ -61,7 +61,7 @@ export function Footer() {
           <div>
             <p
               className="font-mono uppercase mb-4"
-              style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+              style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
             >
               Pages
             </p>
@@ -84,7 +84,7 @@ export function Footer() {
           <div>
             <p
               className="font-mono uppercase mb-4"
-              style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+              style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
             >
               Follow
             </p>
@@ -110,7 +110,7 @@ export function Footer() {
           <div>
             <p
               className="font-mono uppercase mb-4"
-              style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+              style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
             >
               Legal
             </p>

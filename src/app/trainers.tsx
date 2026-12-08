@@ -4,13 +4,13 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 const Kostiantyn = [
@@ -36,13 +36,13 @@ export function Trainers() {
   return (
     <section className="px-6 py-20 md:px-12" style={{ background: T.ink, color: T.bone }}>
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono uppercase mb-4" style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}>
+        <p className="font-mono uppercase mb-4" style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}>
           ◎ Coaching team
         </p>
         <h2
-          className="font-extrabold uppercase mb-3"
+          className="font-semibold mb-3"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(36px, 5vw, 64px)",
             lineHeight: 0.92,
             letterSpacing: "-0.04em",
@@ -50,7 +50,7 @@ export function Trainers() {
           }}
         >
           Coaching
-          <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em", marginLeft: 8 }}>
+          <span style={{ color: T.gold, marginLeft: 8 }}>
             team.
           </span>
         </h2>
@@ -80,8 +80,8 @@ export function Trainers() {
               </p>
               <button
                 onClick={scrollToStripeTable}
-                className="group mt-5 inline-flex items-center gap-2 px-5 py-4 font-semibold text-sm"
-                style={{ background: T.lime, color: T.ink }}
+                className="group mt-5 inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+                style={{ background: T.gold, color: T.ink }}
               >
                 Get Started
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
@@ -119,8 +119,8 @@ export function Trainers() {
               </p>
               <button
                 onClick={scrollToStripeTable}
-                className="group mt-5 inline-flex items-center gap-2 px-5 py-4 font-semibold text-sm"
-                style={{ background: T.lime, color: T.ink }}
+                className="group mt-5 inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+                style={{ background: T.gold, color: T.ink }}
               >
                 Get Started
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />

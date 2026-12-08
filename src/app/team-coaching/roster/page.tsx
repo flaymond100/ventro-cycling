@@ -2,13 +2,13 @@
 import { Footer, Navbar } from "@/components";
 
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 export default function RosterPage() {
@@ -64,13 +64,13 @@ const Roster = () => {
   return (
     <section className="px-6 pb-24 pt-32 md:px-12" style={{ background: T.ink, color: T.bone }}>
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono uppercase mb-4" style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}>
+        <p className="font-mono uppercase mb-4" style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}>
           ◎ Team coaching
         </p>
         <h1
-          className="font-extrabold uppercase mb-6"
+          className="font-semibold mb-6"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(36px, 5.5vw, 72px)",
             lineHeight: 0.92,
             letterSpacing: "-0.04em",
@@ -78,7 +78,7 @@ const Roster = () => {
           }}
         >
           Team{" "}
-          <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
+          <span style={{ color: T.gold }}>
             roster.
           </span>
         </h1>
@@ -97,15 +97,15 @@ const Roster = () => {
             <h2 className="mb-1 font-semibold text-lg" style={{ color: T.bone }}>
                 {rider.name}
               </h2>
-            <p className="mb-4 font-mono uppercase" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.lime }}>
+            <p className="mb-4 font-mono uppercase" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.gold }}>
                 {rider.role}
               </p>
             <p className="mb-5 text-sm leading-relaxed" style={{ color: T.mist }}>
               {rider.bio}
             </p>
             <button
-              className="inline-flex items-center gap-2 px-4 py-3 font-semibold text-sm"
-              style={{ background: T.lime, color: T.ink }}
+              className="inline-flex h-12 items-center gap-2 rounded-full px-6 font-semibold text-sm"
+              style={{ background: T.gold, color: T.ink }}
             >
                 View Profile
               </button>

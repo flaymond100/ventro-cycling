@@ -13,13 +13,13 @@ import { AboutMe } from "@/components/about-me";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#0B0D10",
-  char: "#14181D",
+  ink: "#12110E",
+  char: "#1C1A16",
   bone: "#F4F4F2",
   mist: "#E4E4DE",
-  lime: "#D9FF00",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  gold: "#ECD06F",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 // ── Validation ────────────────────────────────────────────────────────────
@@ -33,11 +33,11 @@ const contactValidationSchema = Yup.object().shape({
 
 // ── Shared input styles ────────────────────────────────────────────────────
 const inputClass =
-  "w-full px-4 py-3 bg-transparent text-sm outline-none transition placeholder:text-[rgba(244,244,242,0.3)]";
+  "w-full rounded-xl px-4 py-3 bg-transparent text-sm outline-none transition placeholder:text-[rgba(244,244,242,0.3)]";
 
 function FieldError({ msg }: { msg?: string }) {
   if (!msg) return null;
-  return <p className="mt-1 font-mono text-[10px] tracking-widest uppercase" style={{ color: T.lime }}>{msg}</p>;
+  return <p className="mt-1 font-mono text-[10px] tracking-widest uppercase" style={{ color: T.gold }}>{msg}</p>;
 }
 
 // ── Form ──────────────────────────────────────────────────────────────────
@@ -72,7 +72,7 @@ const FormSection = () => {
           () => {
             toast.success(
               "You're all set! We'll email you within 24 hours, so keep an eye on your inbox.",
-              { style: { color: "white", background: "#14181D" }, duration: 40000 }
+              { style: { color: "white", background: "#1C1A16" }, duration: 40000 }
             );
             resetForm();
           },
@@ -88,7 +88,7 @@ const FormSection = () => {
   const fieldStyle = (err?: string) => ({
     background: "transparent",
     color: T.bone,
-    border: `1px solid ${err ? T.lime : T.hair}`,
+    border: `1px solid ${err ? T.gold : T.hair}`,
     borderRadius: 0,
   });
 
@@ -101,16 +101,16 @@ const FormSection = () => {
         {/* Eyebrow */}
         <p
           className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.lime }}
+          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
         >
           ◎ Get in touch
         </p>
 
         {/* Headline */}
         <h1
-          className="font-extrabold uppercase mb-10"
+          className="font-semibold mb-10"
           style={{
-            fontFamily: "'Space Grotesk', sans-serif",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(40px, 6vw, 80px)",
             lineHeight: 0.92,
             letterSpacing: "-0.04em",
@@ -118,7 +118,7 @@ const FormSection = () => {
           }}
         >
           Contact{" "}
-          <span style={{ background: T.lime, color: T.ink, padding: "0 0.18em" }}>
+          <span style={{ color: T.gold }}>
             us.
           </span>
         </h1>
@@ -230,8 +230,8 @@ const FormSection = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="group inline-flex items-center gap-3 px-5 py-4 font-semibold text-sm disabled:opacity-60"
-            style={{ background: disabled ? T.dim : T.lime, color: T.ink }}
+            className="group inline-flex items-center gap-3 h-12 rounded-full px-6 font-semibold text-sm disabled:opacity-60"
+            style={{ background: disabled ? T.dim : T.gold, color: T.ink }}
           >
             {disabled ? (
               <Loader />

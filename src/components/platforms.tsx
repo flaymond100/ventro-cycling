@@ -17,10 +17,10 @@ import Image from "next/image";
  */
 
 const tokens = {
-  ink: "#0B0D10",
+  ink: "#12110E",
   bone: "#F4F4F2",
-  dim: "rgba(244,244,242,0.55)",
-  hair: "rgba(244,244,242,0.14)",
+  dim: "#A39E94",
+  hair: "#302C25",
 };
 
 const PLATFORMS = [
