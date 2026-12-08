@@ -24,8 +24,9 @@ const T = {
 // ── Copy ──────────────────────────────────────────────────────────────────
 // First-person throughout. Bio verbatim per positioning brief.
 const BIO = [
-  "I'm not a retired pro selling nostalgia, and I'm not an algorithm. I'm a working engineer, a father and a competitive cyclist: Gran Fondo World Championship rider, multiple top-10 finisher at big international races, founder of NRC International Team and sports director of Prologue Cycling Team in Leipzig.",
+  "I'm not a retired pro selling nostalgia, and I'm not an algorithm. I'm a working engineer, a father and a competitive cyclist: Gran Fondo World Championship rider, multiple top-10 finisher at big international races, founder of NRC International Team and sports director of Prolog Cycling Team in Leipzig.",
   "I coach the way I train. As an INSCYD-certified coach, I build every plan on your actual data (power, metabolic profile, recovery) and on the honest constraint most plans ignore: you have a job and a life. My job is to make sure every hour you can give the bike returns the maximum.",
+  "As sports director of Prolog Cycling Team, I run a women's road team's whole season: race programme, training camps and race-day decisions. Managing a squad taught me that the best plan is the one an athlete can actually execute, week after week, around a real life. That's what I build for every rider I coach.",
   "I keep my roster small on purpose. Fewer athletes, more attention, better results.",
 ];
 

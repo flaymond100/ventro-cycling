@@ -22,9 +22,9 @@ export const PHOTOS = {
     position: "50% 35%",
   },
   portrait: {
-    src: "/image/kosta-coach.webp",
-    alt: "Portrait of coach Kostiantyn Garbar in the NRC International Team jersey",
-    position: "50% 20%",
+    src: "/image/kosta-portrait.webp",
+    alt: "Portrait of coach Kostiantyn Garbar in a Prolog Cycling Team sweater",
+    position: "50% 15%",
   },
   descent: {
     src: "/image/France_Downhill_Kosta.webp",

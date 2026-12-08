@@ -38,7 +38,7 @@ const COPY = {
   ],
   micro: "20 minutes, free, no obligation.",
   human:
-    "Coached by Kostiantyn Garbar: INSCYD-certified coach, Gran Fondo World Championship rider, sports director of Prologue Cycling Team.",
+    "Coached by Kostiantyn Garbar: INSCYD-certified coach, sports director of Prolog Cycling Team, founder of NRC International Team and Gran Fondo World Championship rider.",
   secondary: "See plans",
   secondaryHref: "/plans-and-pricing",
   // Stats strip. TODO: Kosta confirm "50+" can be substantiated (UWG).
@@ -49,6 +49,80 @@ const COPY = {
     ["14d", "Refund window"],
   ],
 };
+
+const EXPERIENCE = [
+  {
+    role: "Sports director",
+    org: "Prolog Cycling Team, Leipzig",
+    body: "Co-founder and sports director of a new women's road team. I plan the season, the camps and the race days for a whole squad. It's the same thinking I bring to every athlete I coach: the right block, the right race, the right call on the day.",
+  },
+  {
+    role: "Founder",
+    org: "NRC International Team, Leipzig",
+    body: "Started as a community for triathlon, running and cycling, and grew into a dedicated cycling team. I've spent years helping riders of every level train with structure and race with confidence.",
+  },
+  {
+    role: "Racer",
+    org: "Gran Fondo Worlds · European Championships",
+    body: "Gran Fondo World Championship rider with multiple top-10s at big international races, and still racing. I test every idea on myself before it goes into your plan.",
+  },
+  {
+    role: "INSCYD-certified coach",
+    org: "Leipzig & remote",
+    body: "I measure what limits you (VO2max, VLamax, FatMax) and build your zones from it. By day I'm a software engineer, so data is my home ground.",
+  },
+];
+
+function Experience() {
+  return (
+    <section className="px-6 py-32 md:px-12" style={{ background: tokens.ink }}>
+      <motion.div
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={container}
+        className="mx-auto max-w-[1200px]"
+      >
+        <Label>Experience</Label>
+        <motion.h2
+          variants={rise as any}
+          className="mt-4 max-w-3xl font-semibold"
+          style={{
+            fontSize: "clamp(32px, 4vw, 48px)",
+            lineHeight: 1.05,
+            letterSpacing: "-0.035em",
+            color: tokens.bone,
+          }}
+        >
+          A coach who runs a team and still races.
+        </motion.h2>
+
+        <div className="mt-16" style={{ borderTop: `1px solid ${tokens.steel}` }}>
+          {EXPERIENCE.map(({ role, org, body }) => (
+            <motion.div
+              key={role}
+              variants={rise as any}
+              className="grid grid-cols-1 gap-4 py-10 md:grid-cols-[1fr_1.6fr] md:gap-12"
+              style={{ borderBottom: `1px solid ${tokens.steel}` }}
+            >
+              <div>
+                <h3 className="font-semibold" style={{ fontSize: 22, letterSpacing: "-0.02em", color: tokens.bone }}>
+                  {role}
+                </h3>
+                <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: tokens.fog }}>
+                  {org}
+                </p>
+              </div>
+              <p className="text-[17px] leading-[1.55]" style={{ color: tokens.mist }}>
+                {body}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+    </section>
+  );
+}
 
 const WHY = [
   {
@@ -89,36 +163,6 @@ function Label({ children, color = tokens.gold }: { children: React.ReactNode; c
     >
       {children}
     </motion.p>
-  );
-}
-
-function Backdrop() {
-  // Real photo + warm-ink scrim (the only gradient the design system allows).
-  return (
-    <>
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-cover bg-no-repeat"
-        style={{
-          backgroundImage: `url('${PHOTOS.hero.src}')`,
-          backgroundPosition: PHOTOS.hero.position,
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background: `linear-gradient(90deg, ${tokens.ink} 0%, ${tokens.ink}F2 38%, ${tokens.ink}B3 62%, ${tokens.ink}33 100%)`,
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background: `linear-gradient(0deg, ${tokens.ink} 0%, ${tokens.ink}00 40%)`,
-        }}
-      />
-    </>
   );
 }
 
@@ -228,13 +272,12 @@ function Home() {
         className="relative min-h-screen overflow-hidden px-6 pb-16 pt-32 md:px-12"
         style={{ background: tokens.ink, color: tokens.bone }}
       >
-        <Backdrop />
-
+        <div className="relative z-20 mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-16 lg:grid-cols-[1.25fr_1fr]">
         <motion.div
           initial="hidden"
           animate="show"
           variants={container}
-          className="relative z-20 mx-auto flex max-w-[1200px] flex-col items-start"
+          className="flex flex-col items-start"
         >
           <Label>{COPY.eyebrow}</Label>
 
@@ -294,6 +337,35 @@ function Home() {
           </motion.p>
         </motion.div>
 
+        <motion.figure
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut", delay: 0.2 }}
+          className="relative mx-auto w-full max-w-[460px] lg:mx-0 lg:justify-self-end"
+        >
+          <div
+            className="relative aspect-[4/5] overflow-hidden"
+            style={{ borderRadius: 20, border: `1px solid ${tokens.steel}`, background: tokens.graphite }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={PHOTOS.portrait.src}
+              alt={PHOTOS.portrait.alt}
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: PHOTOS.portrait.position }}
+            />
+          </div>
+          <figcaption className="mt-4 flex items-baseline justify-between gap-4">
+            <span className="text-[15px] font-semibold" style={{ color: tokens.bone }}>
+              Kostiantyn Garbar
+            </span>
+            <span className="font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: tokens.fog }}>
+              Coach · Sports director
+            </span>
+          </figcaption>
+        </motion.figure>
+        </div>
+
         <motion.div
           initial="hidden"
           animate="show"
@@ -304,6 +376,7 @@ function Home() {
         </motion.div>
       </section>
 
+      <Experience />
       <WhyCoach />
     </>
   );
