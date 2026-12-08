@@ -1,24 +1,24 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, Outfit, JetBrains_Mono } from "next/font/google";
 import { Layout } from "@/components";
 import { Toaster } from "react-hot-toast";
 import Scroll from "@/components/scroll";
 import { Consent } from "@/components/consent";
 
-// Ventro design system: Inter (body), Inter Tight (display), JetBrains Mono (data).
-const inter = Inter({
+// Outfit (display), DM Sans (body), JetBrains Mono (data and labels).
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-dm-sans",
 });
 
-const interTight = Inter_Tight({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["500", "600"],
+  weight: ["500", "600", "700"],
   display: "swap",
-  variable: "--font-inter-tight",
+  variable: "--font-outfit",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -113,7 +113,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <link
           rel="apple-touch-icon"
@@ -135,6 +135,12 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="msapplication-TileColor" content="#da532c" />
         <meta name="theme-color" content="#12110E" />
+        {/* Apply the saved theme before first paint (light by default). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("ventro-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}`,
+          }}
+        />
         <meta
           name="google-site-verification"
           content="XlQzuEWVIkVb3fSpAeOXda1-nx3deFkxsnsuBAm5lec"
@@ -145,7 +151,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       </head>
-      <body className={`${inter.variable} ${interTight.variable} ${jetbrainsMono.variable} font-sans bg-ventro-ink text-ventro-bone`}>
+      <body className={`${dmSans.variable} ${outfit.variable} ${jetbrainsMono.variable} font-sans`}>
         <Layout>
           <Scroll />
           <Toaster position="top-right" />

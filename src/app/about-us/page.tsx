@@ -3,6 +3,7 @@
 import { Navbar, Footer } from "@/components";
 import Faq from "../faq";
 import { CalendlyWidget } from "@/components/widget";
+import { ThemedLogo } from "@/components/themed-logo";
 import { IntroCallButton } from "@/components/intro-call-button";
 import { PHOTOS as SITE_PHOTOS } from "@/config/photos";
 import { motion } from "framer-motion";
@@ -11,14 +12,14 @@ import { ArrowRight, Check, X } from "lucide-react";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  steel: "#302C25",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  steel: "var(--line)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 // ── Copy ──────────────────────────────────────────────────────────────────
@@ -121,16 +122,14 @@ const AboutUs = () => (
           style={{ borderTop: `1px solid ${T.hair}`, borderBottom: `1px solid ${T.hair}` }}
         >
           <div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/image/logos/prolog-horizontal-white.svg" alt="Prolog Audare Cycling Team" style={{ height: 48, width: "auto" }} />
+            <ThemedLogo name="prolog" height={48} />
             <p className="mt-3 font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.dim }}>
               Sports Director
             </p>
           </div>
           <div>
             <div className="flex items-end" style={{ height: 48 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/image/logos/inscyd-white.png" alt="INSCYD" style={{ height: 24, width: "auto", marginBottom: 6 }} />
+              <ThemedLogo name="inscyd" height={24} style={{ marginBottom: 6 }} />
             </div>
             <p className="mt-3 font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.dim }}>
               Certified coach
@@ -141,7 +140,7 @@ const AboutUs = () => (
           <IntroCallButton />
           <Link
             href="/plans-and-pricing"
-            className="group inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-medium"
+            className="group inline-flex h-12 items-center gap-2 rounded-lg px-7 text-sm font-medium"
             style={{ color: T.bone, border: `1px solid ${T.hair}` }}
           >
             See plans
@@ -167,9 +166,10 @@ const AboutUs = () => (
         {PHOTOS.map(({ label, alt, src, position }, i) => (
           <motion.figure
             key={label}
+            data-theme="dark"
             variants={rise as any}
             className="relative aspect-[4/5] overflow-hidden"
-            style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 20 }}
+            style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 12 }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

@@ -13,13 +13,13 @@ import { AboutMe } from "@/components/about-me";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 // ── Validation ────────────────────────────────────────────────────────────
@@ -33,7 +33,7 @@ const contactValidationSchema = Yup.object().shape({
 
 // ── Shared input styles ────────────────────────────────────────────────────
 const inputClass =
-  "w-full rounded-xl px-4 py-3 bg-transparent text-sm outline-none transition placeholder:text-[rgba(244,244,242,0.3)]";
+  "w-full rounded-xl px-4 py-3 bg-transparent text-sm outline-none transition placeholder:text-[var(--muted)]";
 
 function FieldError({ msg }: { msg?: string }) {
   if (!msg) return null;
@@ -230,7 +230,7 @@ const FormSection = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="group inline-flex items-center gap-3 h-12 rounded-full px-6 font-semibold text-sm disabled:opacity-60"
+            className="group inline-flex items-center gap-3 h-12 rounded-lg px-7 font-semibold text-sm disabled:opacity-60"
             style={{ background: disabled ? T.dim : T.gold, color: T.ink }}
           >
             {disabled ? (

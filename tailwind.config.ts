@@ -17,19 +17,19 @@ const config: Config = withMT({
     },
     extend: {
       fontFamily: {
-        display: ["var(--font-inter-tight)", "var(--font-inter)", "sans-serif"],
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-outfit)", "system-ui", "sans-serif"],
+        sans: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
       },
       colors: {
         // Ventro design system (warm ink + gold). Lime and old ink are retired.
         ventro: {
-          ink: "#12110E",
-          graphite: "#1C1A16",
-          steel: "#302C25",
-          fog: "#A39E94",
-          bone: "#F4F4F2",
-          mist: "#E4E4DE",
+          ink: "var(--bg)",
+          graphite: "var(--surface)",
+          steel: "var(--line)",
+          fog: "var(--muted)",
+          bone: "var(--fg)",
+          mist: "var(--fg-2)",
           slate: "#6B727C",
           gold: "#ECD06F",
           "gold-deep": "#8A6A0E",
@@ -38,7 +38,7 @@ const config: Config = withMT({
       borderRadius: {
         tag: "8px",
         input: "12px",
-        card: "20px",
+        card: "12px",
       },
       transitionDuration: {
         "2000": "2000ms",

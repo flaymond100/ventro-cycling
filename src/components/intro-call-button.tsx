@@ -62,14 +62,14 @@ export function IntroCallButton({
 
   const style =
     variant === "primary"
-      ? { background: "var(--gold)", color: "var(--ink)" }
-      : { background: "transparent", color: "var(--bone)", border: "1px solid var(--steel)" };
+      ? { background: "var(--accent)", color: "var(--bg)" }
+      : { background: "transparent", color: "var(--fg)", border: "1px solid var(--line)" };
 
   return (
     <a
       href={INTRO_CALL_URL}
       onClick={open}
-      className={`group inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ink)] ${className}`}
+      className={`group inline-flex h-12 items-center justify-center gap-2 rounded-lg px-7 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] ${className}`}
       style={style}
     >
       {label}

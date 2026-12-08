@@ -8,13 +8,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 const PROGRAMS = [
@@ -97,6 +97,7 @@ export function OurPrograms() {
           {PROGRAMS.map((program) => (
             <motion.article
               key={program.id}
+              data-theme="dark"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -120,7 +121,7 @@ export function OurPrograms() {
                 </p>
                 <Link href={program.href}>
                   <button
-                    className="group inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+                    className="group inline-flex items-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm"
                     style={{ background: T.gold, color: T.ink }}
                   >
                     Read More
@@ -178,7 +179,7 @@ export const TimelineWithIcon = () => {
         {!form && (
           <Link aria-label="sign-up-form" href="/plans-and-pricing">
             <button
-              className="group inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+              className="group inline-flex items-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm"
               style={{ background: T.gold, color: T.ink }}
             >
               Get Started

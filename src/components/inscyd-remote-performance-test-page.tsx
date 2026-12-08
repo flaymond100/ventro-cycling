@@ -14,18 +14,19 @@ import {
 } from "lucide-react";
 import { INSCYD_CHECKOUT_HREF, INSCYD_FAQ, INSCYD_TEST, formatEuro } from "@/config/inscyd";
 import { INSCYD_PRICE_CORE_CLIENT } from "@/config/pricing";
+import { ThemedLogo } from "@/components/themed-logo";
 import { PHOTOS } from "@/config/photos";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  steel: "#302C25",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  steel: "var(--line)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 // ── Copy ──────────────────────────────────────────────────────────────────
@@ -113,7 +114,7 @@ function CtaLink({
   className?: string;
 }) {
   const external = href.startsWith("http");
-  const classes = `group inline-flex items-center justify-center gap-2 h-12 rounded-full px-6 font-semibold text-sm ${className}`;
+  const classes = `group inline-flex items-center justify-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm ${className}`;
   const style = primary
     ? { background: T.gold, color: T.ink }
     : { background: "transparent", color: T.bone, border: `1px solid ${T.hair}` };
@@ -167,8 +168,9 @@ export default function InscydRemotePerformanceTestPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/image/logos/inscyd-white.png" alt="INSCYD" className="mb-8" style={{ height: 28, width: "auto" }} />
+          <div className="mb-8">
+            <ThemedLogo name="inscyd" height={28} />
+          </div>
           <Eyebrow>◎ Certified INSCYD PPD test · Leipzig & remote</Eyebrow>
         </motion.div>
 
@@ -220,7 +222,7 @@ export default function InscydRemotePerformanceTestPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut", delay: 0.3 }}
           className="relative mt-16 aspect-[4/5] overflow-hidden sm:aspect-[16/9]"
-          style={{ borderRadius: 20, border: `1px solid ${T.hair}` }}
+          style={{ borderRadius: 12, border: `1px solid ${T.hair}` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -278,7 +280,7 @@ export default function InscydRemotePerformanceTestPage() {
               style={{
                 background: T.char,
                 border: `1px solid ${T.hair}`,
-                borderRadius: 20,
+                borderRadius: 12,
               }}
             >
               <div className="flex flex-col justify-between gap-6">
@@ -408,7 +410,7 @@ export default function InscydRemotePerformanceTestPage() {
           </section>
 
           {/* 6 — Final CTA */}
-          <section className="p-8 md:p-12" style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 20 }}>
+          <section className="p-8 md:p-12" style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 12 }}>
             <Eyebrow>◎ Ready when you are</Eyebrow>
             <h2
               className="font-semibold"

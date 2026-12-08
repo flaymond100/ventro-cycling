@@ -6,14 +6,15 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import { IntroCallButton } from "./intro-call-button";
+import { ThemeToggle } from "./theme-toggle";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#12110E",
-  bone: "#F4F4F2",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  bone: "var(--fg)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 export const NAV_MENU = [
@@ -38,8 +39,8 @@ function NavItem({ name, href, active, onClick }: NavItemProps) {
       <Link
         href={href}
         onClick={onClick}
-        className="font-mono uppercase text-[11px]  transition-colors"
-        style={{ color: active ? T.gold : T.bone}}
+        className="font-mono uppercase text-[11px] tracking-[0.08em] transition-colors hover:text-white"
+        style={{ color: active ? T.gold : "rgba(255,255,255,0.65)" }}
       >
         {name}
       </Link>
@@ -62,11 +63,15 @@ export function Navbar() {
   }, [pathname]);
 
   return (
+    // The bar stays dark in both themes, like the photo heroes below it.
     <nav
+      data-theme="dark"
       className="fixed top-0 left-0 right-0 z-50 border-b"
       style={{
-        background: T.ink,
-        borderColor: T.hair,
+        background: "rgba(18,17,14,0.9)",
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        borderColor: "rgba(255,255,255,0.06)",
       }}
     >
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
@@ -95,11 +100,14 @@ export function Navbar() {
 
         {/* Desktop CTA */}
         {/* Outline, so the page's own gold button stays the one gold action per screen. */}
-        <div className="hidden lg:block">
-          <IntroCallButton label="Book a free call" variant="secondary" className="!h-10 !px-5" />
+        <div className="hidden items-center gap-3 lg:flex">
+          <ThemeToggle />
+          <IntroCallButton label="Book a free call" variant="secondary" className="!h-9 !px-4 !text-[13px]" />
         </div>
 
         {/* Mobile hamburger */}
+        <div className="flex items-center gap-3 lg:hidden">
+        <ThemeToggle />
         <button
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
@@ -108,13 +116,14 @@ export function Navbar() {
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
+        </div>
       </div>
 
       {/* Mobile drawer */}
       {open && (
         <div
           className="border-t px-6 pb-6 pt-4 lg:hidden"
-          style={{ background: T.ink, borderColor: T.hair }}
+          style={{ background: "rgba(18,17,14,0.97)", borderColor: "rgba(255,255,255,0.06)" }}
         >
           <ul className="flex flex-col gap-5">
             {NAV_MENU.map(({ name, href }) => (

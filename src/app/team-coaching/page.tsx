@@ -4,10 +4,10 @@ import Faq from "../faq";
 import { CalendlyWidget } from "@/components/widget";
 
 const T = {
-  ink: "#12110E",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
+  ink: "var(--bg)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
 };
 
 function TeamCoachingIntro() {

@@ -6,13 +6,13 @@ import { ChevronDown } from "lucide-react";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 export const FAQS = [
@@ -115,11 +115,7 @@ export function Faq() {
           Common{" "}
           <span
             className="inline-block"
-            style={{
-              background: T.gold,
-              color: T.ink,
-              padding: "0 0.18em",
-            }}
+            style={{ color: T.gold }}
           >
             questions.
           </span>

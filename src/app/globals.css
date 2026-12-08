@@ -2,41 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Ventro design system tokens. See the brand guide for usage rules. */
+/*
+  Ventro theme tokens. Light is the default; [data-theme="dark"] switches
+  any subtree (the whole page, or a photo hero / the navbar) to dark.
+  Components reference these through their local T objects.
+*/
+:root,
+[data-theme="light"] {
+  --bg: #FFFFFF;          /* page ground */
+  --surface: #F4F4F2;     /* alternate sections, cards on white */
+  --line: #E4E4DE;        /* hairlines */
+  --muted: #6B6862;       /* secondary text, labels */
+  --fg: #12110E;          /* primary text */
+  --fg-2: #44413B;        /* body copy */
+  --accent: #8A6A0E;      /* gold-deep: accent text and primary buttons */
+  --on-accent: #FFFFFF;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #12110E;
+  --surface: #1C1A16;
+  --line: #302C25;
+  --muted: #A39E94;
+  --fg: #F4F4F2;
+  --fg-2: #E4E4DE;
+  --accent: #ECD06F;
+  --on-accent: #12110E;
+  color-scheme: dark;
+}
+
 :root {
-  --ink: #12110E;
-  --graphite: #1C1A16;
-  --steel: #302C25;
-  --fog: #A39E94;
-  --bone: #F4F4F2;
-  --white: #FFFFFF;
-  --mist: #E4E4DE;
-  --slate: #6B727C;
   --gold: #ECD06F;
   --gold-deep: #8A6A0E;
-  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
   --font-data: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
   --max-width: 1200px;
 }
 
 body {
-  background-color: var(--ink);
-  color: var(--bone);
+  background-color: var(--bg);
+  color: var(--fg);
   font-family: var(--font-body);
+  font-weight: 300;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+[data-theme] {
+  color: var(--fg);
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
+  font-weight: 700 !important;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.035em;
 }
 
 ::selection {
   background: var(--gold);
-  color: var(--ink);
+  color: #12110E;
+}
+
+/* Theme-specific artwork (logos): show one variant per theme. */
+.only-dark {
+  display: none !important;
+}
+[data-theme="dark"] .only-dark {
+  display: inline-block !important;
+}
+[data-theme="dark"] .only-light {
+  display: none !important;
 }

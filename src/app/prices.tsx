@@ -17,14 +17,14 @@ import { IntroCallButton } from "@/components/intro-call-button";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  steel: "#302C25",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  steel: "var(--line)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 // ── Tiers ─────────────────────────────────────────────────────────────────
@@ -146,7 +146,7 @@ function TierCta({ id, featured, label }: { id: Tier["id"]; featured?: boolean; 
   const href = tierHref(id);
   const external = href.startsWith("http");
   const className =
-    "group mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold";
+    "group mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg px-7 text-sm font-semibold";
   // One gold button per screen: only the recommended plan gets the gold fill.
   const style = featured
     ? { background: T.gold, color: T.ink }
@@ -180,7 +180,7 @@ function TierCard({ tier }: { tier: Tier }) {
     <motion.div
       variants={rise as any}
       className="relative flex flex-col p-10"
-      style={{ background: T.char, border: `1px solid ${T.steel}`, borderRadius: 20 }}
+      style={{ background: T.char, border: `1px solid ${T.steel}`, borderRadius: 12 }}
     >
       <div className="flex items-center justify-between gap-4">
         <h3 className="font-semibold" style={{ fontSize: 22, letterSpacing: "-0.02em", color: T.bone }}>
@@ -360,7 +360,7 @@ export function Prices() {
           <motion.div
             variants={rise as any}
             className="flex flex-col justify-between p-10"
-            style={{ background: T.ink, border: `1px solid ${T.steel}`, borderRadius: 20 }}
+            style={{ background: T.ink, border: `1px solid ${T.steel}`, borderRadius: 12 }}
           >
             <div>
               <div className="flex items-baseline gap-2">
@@ -388,7 +388,7 @@ export function Prices() {
             </div>
             <Link
               href="/inscyd-remote-performance-test"
-              className="group mt-10 inline-flex h-12 items-center justify-center gap-2 self-start rounded-full px-6 text-sm font-semibold"
+              className="group mt-10 inline-flex h-12 items-center justify-center gap-2 self-start rounded-lg px-7 text-sm font-semibold"
               style={{ border: `1px solid ${T.steel}`, color: T.bone }}
             >
               Book your test
@@ -416,7 +416,7 @@ export function Prices() {
                 key={code}
                 variants={rise as any}
                 className="p-10"
-                style={{ background: T.char, border: `1px solid ${T.steel}`, borderRadius: 20 }}
+                style={{ background: T.char, border: `1px solid ${T.steel}`, borderRadius: 12 }}
               >
                 <span className="font-mono block" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.dim }}>
                   {code}

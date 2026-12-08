@@ -8,14 +8,14 @@ import { ArrowRight, CheckCircle } from "lucide-react";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  steel: "#302C25",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  steel: "var(--line)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 // ── Data ──────────────────────────────────────────────────────────────────
@@ -240,7 +240,7 @@ const FTPCalculator = () => {
             <button
               onClick={handleCalculate}
               disabled={!gender || !weight || !power20min}
-              className="group w-full inline-flex items-center justify-center gap-2 h-12 rounded-full px-6 font-semibold text-sm disabled:opacity-40"
+              className="group w-full inline-flex items-center justify-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm disabled:opacity-40"
               style={{ background: T.gold, color: T.ink }}
             >
               Calculate
@@ -277,7 +277,7 @@ const FTPCalculator = () => {
                   <div className="pt-4" style={{ borderTop: `1px solid ${T.hair}` }}>
                     <Link href="/free-4-week-ftp-builder-plan">
                       <button
-                        className="group w-full inline-flex items-center justify-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+                        className="group w-full inline-flex items-center justify-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm"
                         style={{ border: `1px solid ${T.hair}`, color: T.bone, background: "transparent" }}
                       >
                         Get Free 4-Week Plan
@@ -351,7 +351,7 @@ const FTPCalculator = () => {
                   ))}
                   <Link href="/free-4-week-ftp-builder-plan">
                     <button
-                      className="group mt-3 w-full inline-flex items-center justify-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+                      className="group mt-3 w-full inline-flex items-center justify-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm"
                       style={{ background: T.gold, color: T.ink }}
                     >
                       Get Free 4-Week FTP Builder

@@ -2,13 +2,13 @@
 import { Footer, Navbar } from "@/components";
 
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 export default function RosterPage() {
@@ -104,7 +104,7 @@ const Roster = () => {
               {rider.bio}
             </p>
             <button
-              className="inline-flex h-12 items-center gap-2 rounded-full px-6 font-semibold text-sm"
+              className="inline-flex h-12 items-center gap-2 rounded-lg px-7 font-semibold text-sm"
               style={{ background: T.gold, color: T.ink }}
             >
                 View Profile

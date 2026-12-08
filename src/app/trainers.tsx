@@ -4,13 +4,13 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 const Kostiantyn = [
@@ -80,7 +80,7 @@ export function Trainers() {
               </p>
               <button
                 onClick={scrollToStripeTable}
-                className="group mt-5 inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+                className="group mt-5 inline-flex items-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm"
                 style={{ background: T.gold, color: T.ink }}
               >
                 Get Started
@@ -119,7 +119,7 @@ export function Trainers() {
               </p>
               <button
                 onClick={scrollToStripeTable}
-                className="group mt-5 inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+                className="group mt-5 inline-flex items-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm"
                 style={{ background: T.gold, color: T.ink }}
               >
                 Get Started

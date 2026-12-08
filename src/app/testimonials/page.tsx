@@ -10,13 +10,13 @@ import { JsonLd } from "@/components/json-ld";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 // ── Motion ────────────────────────────────────────────────────────────────
@@ -88,6 +88,7 @@ function TestimonialCard({
 }: (typeof TESTIMONIALS)[number]) {
   return (
     <motion.article
+      data-theme="dark"
       variants={rise as any}
       className="relative overflow-hidden"
       style={{ border: `1px solid ${T.hair}` }}
@@ -181,7 +182,7 @@ const Testimonials = () => (
         <div className="flex flex-wrap gap-3">
           <Link href="/plans-and-pricing">
             <button
-              className="group inline-flex items-center gap-2 h-12 rounded-full px-6 font-semibold text-sm"
+              className="group inline-flex items-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm"
               style={{ background: T.gold, color: T.ink }}
             >
               See Plans
@@ -190,7 +191,7 @@ const Testimonials = () => (
           </Link>
           <Link href="/free-4-week-ftp-builder-plan">
             <button
-              className="group inline-flex items-center gap-2 h-12 rounded-full px-6 font-medium text-sm"
+              className="group inline-flex items-center gap-2 h-12 rounded-lg px-7 font-medium text-sm"
               style={{ background: "transparent", color: T.bone, border: `1px solid ${T.hair}` }}
             >
               Free 4-Week Plan →

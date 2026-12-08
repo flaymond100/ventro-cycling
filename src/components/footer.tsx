@@ -6,13 +6,13 @@ import { OPEN_EVENT } from "./consent";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
-  ink: "#12110E",
-  char: "#1C1A16",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
-  dim: "#A39E94",
-  hair: "#302C25",
+  ink: "var(--bg)",
+  char: "var(--surface)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
+  dim: "var(--muted)",
+  hair: "var(--line)",
 };
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -32,7 +32,7 @@ const SOCIAL = [
 
 export function Footer() {
   return (
-    <footer style={{ background: T.ink, borderTop: `1px solid ${T.hair}` }}>
+    <footer data-theme="dark" style={{ background: T.ink, borderTop: `1px solid ${T.hair}` }}>
       <div className="mx-auto max-w-7xl px-6 pt-16 pb-8">
         {/* Giant wordmark */}
         <div
@@ -96,7 +96,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Go to ${label}`}
-                    className="font-mono uppercase text-[11px] tracking-[0.14em] transition-colors hover:text-ventro-bone"
+                    className="font-mono uppercase text-[11px] tracking-[0.14em] transition-colors hover:text-[var(--fg)]"
                     style={{ color: T.dim }}
                   >
                     {label} — {handle}

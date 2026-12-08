@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
+import { ThemedLogo } from "@/components/themed-logo";
 import { IntroCallButton } from "@/components/intro-call-button";
 import { PHOTOS } from "@/config/photos";
 import { ATHLETES } from "@/config/athletes";
@@ -18,14 +19,17 @@ import { formatEuro } from "@/config/inscyd";
  */
 
 // ── Tokens ────────────────────────────────────────────────────────────────
+// Fixed warm ink for photo scrims (same in both themes).
+const INK = "#12110E";
+
 const t = {
-  ink: "#12110E",
-  graphite: "#1C1A16",
-  steel: "#302C25",
-  fog: "#A39E94",
-  bone: "#F4F4F2",
-  mist: "#E4E4DE",
-  gold: "#ECD06F",
+  ink: "var(--bg)",
+  graphite: "var(--surface)",
+  steel: "var(--line)",
+  fog: "var(--muted)",
+  bone: "var(--fg)",
+  mist: "var(--fg-2)",
+  gold: "var(--accent)",
 };
 
 // ── Copy ──────────────────────────────────────────────────────────────────
@@ -126,6 +130,13 @@ const rise = {
   show: { y: 0, opacity: 1, transition: { duration: 0.4, ease: "easeOut" } },
 };
 
+// Joined tiles: cells separated by 1 px hairlines inside one bordered box.
+const TILES: React.CSSProperties = {
+  background: "var(--line)",
+  border: "1px solid var(--line)",
+  borderRadius: 12,
+};
+
 // ── Shared bits ───────────────────────────────────────────────────────────
 function Section({
   n,
@@ -153,22 +164,22 @@ function Section({
       >
         <motion.p
           variants={rise as any}
-          className="font-mono text-[12px] uppercase tracking-[0.1em]"
-          style={{ color: t.gold }}
+          className="font-mono text-[11px] uppercase tracking-[0.25em]"
+          style={{ color: t.fog }}
         >
-          {n} — {label}
+          {n} · {label}
         </motion.p>
         <motion.h2
           variants={rise as any}
           className="mt-4 max-w-3xl font-semibold"
           style={{ fontSize: "clamp(32px, 4.2vw, 52px)", lineHeight: 1.04, letterSpacing: "-0.035em" }}
         >
-          {title}
+          {typeof title === "string" ? <AccentTitle text={title} /> : title}
         </motion.h2>
         {intro ? (
           <motion.p
             variants={rise as any}
-            className="mt-6 max-w-2xl text-[17px] leading-[1.55] md:text-[19px]"
+            className="mt-6 max-w-2xl text-[17px] leading-[1.7] md:text-[19px]"
             style={{ color: t.mist }}
           >
             {intro}
@@ -180,11 +191,22 @@ function Section({
   );
 }
 
+// "First part. Last part." → the last sentence in the accent colour.
+function AccentTitle({ text }: { text: string }) {
+  const i = text.indexOf(". ");
+  if (i === -1) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i + 1)} <span style={{ color: t.gold }}>{text.slice(i + 2)}</span>
+    </>
+  );
+}
+
 function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <Link
       href={href}
-      className="group inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-medium"
+      className="group inline-flex h-12 items-center gap-2 rounded-lg px-7 text-sm font-medium"
       style={{ color: t.bone, border: `1px solid ${t.steel}` }}
     >
       {children}
@@ -197,16 +219,18 @@ function Card({
   children,
   className = "",
   bg = t.graphite,
+  tile = false,
 }: {
   children: React.ReactNode;
   className?: string;
   bg?: string;
+  tile?: boolean;
 }) {
   return (
     <motion.div
       variants={rise as any}
-      className={`p-8 md:p-10 ${className}`}
-      style={{ background: bg, border: `1px solid ${t.steel}`, borderRadius: 20 }}
+      className={`px-7 py-8 md:px-8 md:py-9 ${className}`}
+      style={tile ? { background: t.ink } : { background: bg, border: `1px solid ${t.steel}`, borderRadius: 12 }}
     >
       {children}
     </motion.div>
@@ -217,6 +241,7 @@ function Card({
 function Hero() {
   return (
     <section
+      data-theme="dark"
       className="relative flex min-h-[92vh] flex-col justify-end overflow-hidden px-6 pb-16 pt-32 md:px-12"
       style={{ background: t.ink, color: t.bone }}
     >
@@ -231,12 +256,22 @@ function Hero() {
       <div
         aria-hidden
         className="absolute inset-0"
-        style={{ background: `linear-gradient(0deg, ${t.ink} 0%, ${t.ink}E6 30%, ${t.ink}66 65%, ${t.ink}4D 100%)` }}
+        style={{ background: `linear-gradient(0deg, ${INK} 0%, ${INK}E6 30%, ${INK}66 65%, ${INK}4D 100%)` }}
       />
       <div
         aria-hidden
         className="absolute inset-0 hidden md:block"
-        style={{ background: `linear-gradient(90deg, ${t.ink}CC 0%, ${t.ink}00 60%)` }}
+        style={{ background: `linear-gradient(90deg, ${INK}CC 0%, ${INK}00 60%)` }}
+      />
+      {/* Fine measurement grid over the photo. */}
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
+        }}
       />
 
       <motion.div
@@ -324,7 +359,7 @@ function Coach() {
         <motion.figure variants={rise as any} className="mx-auto w-full max-w-[440px] lg:mx-0">
           <div
             className="relative aspect-[4/5] overflow-hidden"
-            style={{ borderRadius: 20, border: `1px solid ${t.steel}` }}
+            style={{ borderRadius: 12, border: `1px solid ${t.steel}` }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -387,13 +422,13 @@ function NotAnApp() {
         <>
           A coach is not an app.
           <br />
-          <span style={{ color: t.fog }}>And not a PDF.</span>
+          <span style={{ color: t.gold }}>And not a PDF.</span>
         </>
       }
       intro="Zwift and TrainingPeaks plans adapt to what you did. They can't see why. An algorithm sees a failed interval; I see five hours of sleep, a work trip or a hard group ride, and I change the week."
     >
-      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Card>
+      <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden md:grid-cols-2" style={TILES}>
+        <Card tile>
           <h3 className="font-semibold" style={{ fontSize: 20, letterSpacing: "-0.02em" }}>
             This is for you if
           </h3>
@@ -410,7 +445,7 @@ function NotAnApp() {
             ))}
           </ul>
         </Card>
-        <Card>
+        <Card tile>
           <h3 className="font-semibold" style={{ fontSize: 20, letterSpacing: "-0.02em" }}>
             It&apos;s not for you if
           </h3>
@@ -440,7 +475,7 @@ function Process() {
         <motion.figure
           variants={rise as any}
           className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:min-h-[560px]"
-          style={{ borderRadius: 20, border: `1px solid ${t.steel}` }}
+          style={{ borderRadius: 12, border: `1px solid ${t.steel}` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -451,8 +486,9 @@ function Process() {
             style={{ objectPosition: PHOTOS.testing.position }}
           />
           <figcaption
+            data-theme="dark"
             className="absolute inset-x-0 bottom-0 p-6 font-mono text-[12px] uppercase tracking-[0.1em]"
-            style={{ color: t.bone, background: `linear-gradient(0deg, ${t.ink}D9 0%, ${t.ink}00 100%)` }}
+            style={{ color: t.bone, background: `linear-gradient(0deg, ${INK}D9 0%, ${INK}00 100%)` }}
           >
             <span className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -461,9 +497,9 @@ function Process() {
             </span>
           </figcaption>
         </motion.figure>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-px overflow-hidden sm:grid-cols-2" style={TILES}>
         {PROCESS.map(({ title, body }, i) => (
-          <Card key={title} bg={t.ink}>
+          <Card key={title} bg={t.ink} tile>
             <span className="font-mono text-[12px] tracking-[0.1em]" style={{ color: t.fog }}>
               {String(i + 1).padStart(2, "0")}
             </span>
@@ -490,9 +526,9 @@ function Plans() {
       title="Three plans. One standard."
       intro="Every plan gets the same coach and the same science. The difference is how much of my time you get, and how often we test."
     >
-      <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden lg:grid-cols-3" style={TILES}>
         {PLANS.map((p) => (
-          <Card key={p.name}>
+          <Card key={p.name} tile>
             <div className="flex items-center justify-between gap-4">
               <h3 className="font-semibold" style={{ fontSize: 22, letterSpacing: "-0.02em" }}>
                 {p.name}
@@ -534,9 +570,9 @@ function Plans() {
 function Athletes() {
   return (
     <Section n="05" label="Athletes" title="Real riders. Real numbers." bg={t.graphite}>
-      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden md:grid-cols-2" style={TILES}>
         {ATHLETES.map((a) => (
-          <Card key={a.name} bg={t.ink}>
+          <Card key={a.name} bg={t.ink} tile>
             <p className="font-mono" style={{ fontSize: "clamp(22px, 2.2vw, 28px)", fontWeight: 500, lineHeight: 1.2 }}>
               {a.result}
             </p>
@@ -569,7 +605,7 @@ function TeamAndRaces() {
         <motion.figure
           variants={rise as any}
           className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[480px]"
-          style={{ borderRadius: 20, border: `1px solid ${t.steel}` }}
+          style={{ borderRadius: 12, border: `1px solid ${t.steel}` }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -582,8 +618,7 @@ function TeamAndRaces() {
         </motion.figure>
         <div className="flex flex-col gap-6">
           <Card>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={LOGOS.prolog.src} alt={LOGOS.prolog.alt} loading="lazy" style={{ height: 56, width: "auto" }} />
+            <ThemedLogo name="prolog" height={56} />
             <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.fog }}>
               Sports Director
             </p>
@@ -615,13 +650,13 @@ function TeamAndRaces() {
 function FromTheCoach() {
   return (
     <Section n="07" label="From the coach" title="Start training smarter today." bg={t.graphite}>
-      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden md:grid-cols-3" style={TILES}>
         {RESOURCES.map((r) => (
           <motion.div key={r.href} variants={rise as any}>
             <Link
               href={r.href}
-              className="group flex h-full flex-col p-8 md:p-10"
-              style={{ background: t.ink, border: `1px solid ${t.steel}`, borderRadius: 20 }}
+              className="group flex h-full flex-col px-7 py-8 md:px-8 md:py-9"
+              style={{ background: t.ink }}
             >
               <span className="font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.fog }}>
                 {r.label}
