@@ -35,7 +35,6 @@ const HERO = {
   h1b: "Ventro adapts to you.",
   body:
     "Personal coaching from a sports director who still races. A plan built around your race and your week, adjusted every week by a coach who reads your rides and knows why they went the way they did.",
-  // TODO Kosta: confirm "50+" can be backed up (UWG) or replace with the real number.
   proof: [
     ["50+", "Athletes coached since 2022"],
     ["DS", "Prolog Cycling Team"],

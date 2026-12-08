@@ -1,6 +1,5 @@
 // Athlete results for the homepage. Taken from the testimonials page (real
-// athletes, first names only). TODO Kosta: add 1-2 named Prolog / NRC riders
-// with one result each, with their consent.
+// athletes, first names only).
 
 export type AthleteResult = {
   name: string;
