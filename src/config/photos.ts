@@ -31,4 +31,9 @@ export const PHOTOS = {
     alt: "Kostiantyn Garbar descending at race pace",
     position: "50% 40%",
   },
+  testing: {
+    src: "/image/inscyd-lactate-test.webp",
+    alt: "Kostiantyn Garbar taking a lactate sample from an NRC rider during an INSCYD test in Leipzig",
+    position: "55% 45%",
+  },
 } satisfies Record<string, Photo>;

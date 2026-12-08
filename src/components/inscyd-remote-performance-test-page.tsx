@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { INSCYD_CHECKOUT_HREF, INSCYD_FAQ, INSCYD_TEST, formatEuro } from "@/config/inscyd";
 import { INSCYD_PRICE_CORE_CLIENT } from "@/config/pricing";
+import { PHOTOS } from "@/config/photos";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
@@ -211,6 +212,22 @@ export default function InscydRemotePerformanceTestPage() {
           />
           <CtaLink href="#how-it-works" label="How it works" />
         </motion.div>
+
+        <motion.figure
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut", delay: 0.3 }}
+          className="relative mt-16 aspect-[4/5] overflow-hidden sm:aspect-[16/9]"
+          style={{ borderRadius: 20, border: `1px solid ${T.hair}` }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={PHOTOS.testing.src}
+            alt={PHOTOS.testing.alt}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: "55% 42%" }}
+          />
+        </motion.figure>
 
         <div className="mt-24 space-y-24">
           {/* 2 — What is INSCYD */}

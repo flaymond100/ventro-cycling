@@ -417,7 +417,28 @@ function NotAnApp() {
 function Process() {
   return (
     <Section n="03" label="The process" title="Not a plan off a shelf. A system built around you." bg={t.graphite}>
-      <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.4fr]">
+        <motion.figure
+          variants={rise as any}
+          className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:min-h-[560px]"
+          style={{ borderRadius: 20, border: `1px solid ${t.steel}` }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={PHOTOS.testing.src}
+            alt={PHOTOS.testing.alt}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: PHOTOS.testing.position }}
+          />
+          <figcaption
+            className="absolute inset-x-0 bottom-0 p-6 font-mono text-[12px] uppercase tracking-[0.1em]"
+            style={{ color: t.bone, background: `linear-gradient(0deg, ${t.ink}D9 0%, ${t.ink}00 100%)` }}
+          >
+            INSCYD lactate test · Leipzig
+          </figcaption>
+        </motion.figure>
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         {PROCESS.map(({ title, body }, i) => (
           <Card key={title} bg={t.ink}>
             <span className="font-mono text-[12px] tracking-[0.1em]" style={{ color: t.fog }}>
@@ -431,6 +452,7 @@ function Process() {
             </p>
           </Card>
         ))}
+      </div>
       </div>
     </Section>
   );
