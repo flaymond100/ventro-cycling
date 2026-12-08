@@ -2,21 +2,13 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
 import Image from "next/image";
-import { IntroCallButton } from "./intro-call-button";
+import { usePathname } from "next/navigation";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+import { IntroCallButton } from "./intro-call-button";
 
-// ── Tokens ────────────────────────────────────────────────────────────────
-const T = {
-  ink: "var(--bg)",
-  bone: "var(--fg)",
-  gold: "var(--accent)",
-  dim: "var(--muted)",
-  hair: "var(--line)",
-};
-
+// Full list, also used by the footer.
 export const NAV_MENU = [
   { name: "Plans & Pricing", href: "/plans-and-pricing" },
   { name: "INSCYD Test", href: "/inscyd-remote-performance-test" },
@@ -26,118 +18,134 @@ export const NAV_MENU = [
   { name: "Contact", href: "/contact" },
 ];
 
-interface NavItemProps {
-  name: string;
-  href: string;
-  active: boolean;
-  onClick?: () => void;
-}
+// Short labels for the desktop bar, so it never wraps.
+const BAR_LINKS = [
+  { name: "Plans", href: "/plans-and-pricing" },
+  { name: "INSCYD test", href: "/inscyd-remote-performance-test" },
+  { name: "Free plan", href: "/free-4-week-ftp-builder-plan" },
+  { name: "FTP calculator", href: "/ftp-calculator" },
+  { name: "Athletes", href: "/testimonials" },
+  { name: "About", href: "/about-us" },
+];
 
-function NavItem({ name, href, active, onClick }: NavItemProps) {
-  return (
-    <li>
-      <Link
-        href={href}
-        onClick={onClick}
-        className="font-mono uppercase text-[11px] tracking-[0.08em] transition-colors hover:text-white"
-        style={{ color: active ? T.gold : "rgba(255,255,255,0.65)" }}
-      >
-        {name}
-      </Link>
-    </li>
-  );
-}
+const strip = (p: string) => (p.length > 1 ? p.replace(/\/$/, "") : p);
 
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
-  const pathname = usePathname();
+  const pathname = strip(usePathname() ?? "/");
+  const isActive = (href: string) => pathname === strip(href);
 
   React.useEffect(() => {
-    const close = () => window.innerWidth >= 1024 && setOpen(false);
+    const close = () => window.innerWidth >= 1280 && setOpen(false);
     window.addEventListener("resize", close);
     return () => window.removeEventListener("resize", close);
   }, []);
 
+  React.useEffect(() => setOpen(false), [pathname]);
+
   React.useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
-    // The bar stays dark in both themes, like the photo heroes below it.
+    // Stays dark in both themes, like the photo heroes under it.
     <nav
       data-theme="dark"
-      className="fixed top-0 left-0 right-0 z-50 border-b"
+      className="fixed inset-x-0 top-0 z-50"
       style={{
-        background: "rgba(18,17,14,0.9)",
-        backdropFilter: "blur(20px)",
-        WebkitBackdropFilter: "blur(20px)",
-        borderColor: "rgba(255,255,255,0.06)",
+        background: "rgba(18,17,14,0.88)",
+        backdropFilter: "saturate(140%) blur(20px)",
+        WebkitBackdropFilter: "saturate(140%) blur(20px)",
+        borderBottom: "1px solid rgba(255,255,255,0.07)",
       }}
     >
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
-        {/* Wordmark */}
-        <Link href="/" className="flex items-center">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-8 px-6 xl:px-0">
+        {/* Logo */}
+        <Link href="/" aria-label="Ventro home" className="flex shrink-0 items-center">
           <Image
             src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/white-logo-narrow.png`}
             alt="Ventro Cycling Coaching"
             width={120}
             height={32}
-            className="h-8 w-auto"
+            priority
+            className="h-7 w-auto"
           />
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-8 lg:flex">
-          {NAV_MENU.map(({ name, href }) => (
-            <NavItem
-              key={href}
-              name={name}
-              href={href}
-              active={pathname === href}
-            />
-          ))}
+        <ul className="ml-auto hidden items-center gap-1 xl:flex">
+          {BAR_LINKS.map(({ name, href }) => {
+            const active = isActive(href);
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="relative inline-flex h-9 items-center whitespace-nowrap rounded-md px-3 text-[14px] transition-colors hover:bg-white/[0.06] hover:text-white"
+                  style={{ color: active ? "#FFFFFF" : "rgba(255,255,255,0.68)", fontWeight: active ? 500 : 400 }}
+                >
+                  {name}
+                  {active && (
+                    <span
+                      aria-hidden
+                      className="absolute inset-x-3 -bottom-[14px] h-[2px]"
+                      style={{ background: "#ECD06F" }}
+                    />
+                  )}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
-        {/* Desktop CTA */}
-        {/* Outline, so the page's own gold button stays the one gold action per screen. */}
-        <div className="hidden items-center gap-3 lg:flex">
+        {/* Right side */}
+        <div className="ml-auto flex items-center gap-2 xl:ml-4">
           <ThemeToggle />
-          <IntroCallButton label="Book a free call" variant="secondary" className="!h-9 !px-4 !text-[13px]" />
-        </div>
-
-        {/* Mobile hamburger */}
-        <div className="flex items-center gap-3 lg:hidden">
-        <ThemeToggle />
-        <button
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-          className="flex items-center justify-center lg:hidden"
-          style={{ color: T.bone }}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+          <IntroCallButton
+            label="Book a free call"
+            variant="inverse"
+            className="hidden !h-9 !gap-1.5 !rounded-md !px-4 !text-[13px] !font-medium sm:inline-flex"
+          />
+          <button
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md transition-colors hover:bg-white/10 xl:hidden"
+            style={{ border: "1px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.85)" }}
+          >
+            {open ? <X size={18} strokeWidth={1.75} /> : <Menu size={18} strokeWidth={1.75} />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Menu for screens below 1280 px */}
       {open && (
         <div
-          className="border-t px-6 pb-6 pt-4 lg:hidden"
-          style={{ background: "rgba(18,17,14,0.97)", borderColor: "rgba(255,255,255,0.06)" }}
+          className="h-[calc(100dvh-64px)] overflow-y-auto px-6 pb-10 pt-2 xl:hidden"
+          style={{ background: "#12110E", borderTop: "1px solid rgba(255,255,255,0.07)" }}
         >
-          <ul className="flex flex-col gap-5">
-            {NAV_MENU.map(({ name, href }) => (
-              <NavItem
-                key={href}
-                name={name}
-                href={href}
-                active={pathname === href}
-                onClick={() => setOpen(false)}
-              />
-            ))}
+          <ul className="mx-auto max-w-[1200px]">
+            {[...NAV_MENU, { name: "About", href: "/about-us" }].map(({ name, href }) => {
+              const active = isActive(href);
+              return (
+                <li key={href} style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+                  <Link
+                    href={href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between py-4 font-display text-[22px] font-semibold tracking-[-0.02em]"
+                    style={{ color: active ? "#ECD06F" : "#F4F4F2" }}
+                  >
+                    {name}
+                    <ArrowRight size={18} strokeWidth={1.75} style={{ color: "rgba(255,255,255,0.4)" }} />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
-          <div className="mt-6">
-            <IntroCallButton label="Book a free call" className="w-full" />
+          <div className="mx-auto mt-8 max-w-[1200px]">
+            <IntroCallButton label="Book a free intro call" className="w-full" />
           </div>
         </div>
       )}

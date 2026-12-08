@@ -47,7 +47,7 @@ export function IntroCallButton({
   className = "",
 }: {
   label?: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "inverse";
   className?: string;
 }) {
   const open = useCallback(async (e: React.MouseEvent) => {
@@ -63,6 +63,8 @@ export function IntroCallButton({
   const style =
     variant === "primary"
       ? { background: "var(--accent)", color: "var(--bg)" }
+      : variant === "inverse"
+      ? { background: "#F4F4F2", color: "#12110E" }
       : { background: "transparent", color: "var(--fg)", border: "1px solid var(--line)" };
 
   return (
