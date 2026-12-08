@@ -167,7 +167,9 @@ export default function InscydRemotePerformanceTestPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <Eyebrow>◎ INSCYD PPD test · Leipzig & remote</Eyebrow>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/image/logos/inscyd-white.png" alt="INSCYD" className="mb-8" style={{ height: 28, width: "auto" }} />
+          <Eyebrow>◎ Certified INSCYD PPD test · Leipzig & remote</Eyebrow>
         </motion.div>
 
         <motion.h1

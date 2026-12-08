@@ -29,6 +29,11 @@ const t = {
 };
 
 // ── Copy ──────────────────────────────────────────────────────────────────
+const LOGOS = {
+  inscyd: { src: "/image/logos/inscyd-white.png", alt: "INSCYD" },
+  prolog: { src: "/image/logos/prolog-horizontal-white.svg", alt: "Prolog Audare Cycling Team" },
+};
+
 const HERO = {
   eyebrow: "1:1 road cycling coaching · Leipzig & online",
   h1a: "Apps adapt to your numbers.",
@@ -36,14 +41,14 @@ const HERO = {
   body:
     "Personal coaching from a sports director who still races. A plan built around your race and your week, adjusted every week by a coach who reads your rides and knows why they went the way they did.",
   proof: [
-    ["50+", "Athletes coached since 2022"],
-    ["DS", "Prolog Cycling Team"],
-    ["INSCYD", "Certified coach"],
-  ],
+    { value: "50+", label: "Athletes coached since 2022" },
+    { value: "Sports Director", label: "Prolog Cycling Team" },
+    { logo: LOGOS.inscyd, label: "Certified coach" },
+  ] as { value?: string; logo?: { src: string; alt: string }; label: string }[],
 };
 
 const ROLE_TAGS = [
-  "Sports director · Prolog Cycling Team",
+  "Sports Director · Prolog Cycling Team",
   "Founder · NRC International Team",
   "INSCYD-certified coach",
   "Gran Fondo World Championships",
@@ -277,17 +282,31 @@ function Hero() {
           className="mt-14 grid grid-cols-1 sm:grid-cols-3"
           style={{ borderTop: `1px solid ${t.steel}` }}
         >
-          {HERO.proof.map(([n, l], i) => (
+          {HERO.proof.map(({ value, logo, label }, i) => (
             <div
-              key={l}
+              key={label}
               className="py-6 sm:px-6 sm:first:pl-0"
               style={{ borderRight: i < HERO.proof.length - 1 ? `1px solid ${t.steel}` : "none" }}
             >
-              <div className="font-mono" style={{ fontSize: "clamp(28px, 3vw, 40px)", fontWeight: 500, lineHeight: 1 }}>
-                {n}
+              <div className="flex items-end" style={{ height: 40 }}>
+                {logo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={logo.src} alt={logo.alt} style={{ height: 30, width: "auto" }} />
+                ) : /\d/.test(value ?? "") ? (
+                  <span className="font-mono" style={{ fontSize: 40, fontWeight: 500, lineHeight: 1 }}>
+                    {value}
+                  </span>
+                ) : (
+                  <span
+                    className="font-display font-semibold"
+                    style={{ fontSize: "clamp(28px, 2.6vw, 36px)", letterSpacing: "-0.03em", lineHeight: 1 }}
+                  >
+                    {value}
+                  </span>
+                )}
               </div>
               <div className="mt-3 font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.fog }}>
-                {l}
+                {label}
               </div>
             </div>
           ))}
@@ -435,7 +454,11 @@ function Process() {
             className="absolute inset-x-0 bottom-0 p-6 font-mono text-[12px] uppercase tracking-[0.1em]"
             style={{ color: t.bone, background: `linear-gradient(0deg, ${t.ink}D9 0%, ${t.ink}00 100%)` }}
           >
-            INSCYD lactate test · Leipzig
+            <span className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={LOGOS.inscyd.src} alt={LOGOS.inscyd.alt} style={{ height: 16, width: "auto" }} />
+              <span>Lactate test · Leipzig</span>
+            </span>
           </figcaption>
         </motion.figure>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -559,8 +582,10 @@ function TeamAndRaces() {
         </motion.figure>
         <div className="flex flex-col gap-6">
           <Card>
-            <p className="font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.fog }}>
-              Sports director
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LOGOS.prolog.src} alt={LOGOS.prolog.alt} loading="lazy" style={{ height: 56, width: "auto" }} />
+            <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.fog }}>
+              Sports Director
             </p>
             <h3 className="mt-3 font-semibold" style={{ fontSize: 22, letterSpacing: "-0.02em" }}>
               Prolog Cycling Team

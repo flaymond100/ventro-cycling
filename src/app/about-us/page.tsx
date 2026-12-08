@@ -115,6 +115,28 @@ const AboutUs = () => (
             {para}
           </motion.p>
         ))}
+        <motion.div
+          variants={rise as any}
+          className="my-10 flex flex-wrap items-center gap-x-12 gap-y-6 py-8"
+          style={{ borderTop: `1px solid ${T.hair}`, borderBottom: `1px solid ${T.hair}` }}
+        >
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/image/logos/prolog-horizontal-white.svg" alt="Prolog Audare Cycling Team" style={{ height: 48, width: "auto" }} />
+            <p className="mt-3 font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.dim }}>
+              Sports Director
+            </p>
+          </div>
+          <div>
+            <div className="flex items-end" style={{ height: 48 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/image/logos/inscyd-white.png" alt="INSCYD" style={{ height: 24, width: "auto", marginBottom: 6 }} />
+            </div>
+            <p className="mt-3 font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.dim }}>
+              Certified coach
+            </p>
+          </div>
+        </motion.div>
         <motion.div variants={rise as any} className="flex flex-wrap items-center gap-3">
           <IntroCallButton />
           <Link
