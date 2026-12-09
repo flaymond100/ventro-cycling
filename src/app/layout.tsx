@@ -1,29 +1,32 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { DM_Sans, Outfit, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Layout } from "@/components";
 import { Toaster } from "react-hot-toast";
 import Scroll from "@/components/scroll";
 import { Consent } from "@/components/consent";
 
 // Outfit (display), DM Sans (body), JetBrains Mono (data and labels).
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+// Self-hosted (Latin subset, variable weight, OFL licence) so the build never
+// fetches from Google Fonts: CI broke when Google served it a font URL
+// without a file extension, which crashes next/font/google.
+const dmSans = localFont({
+  src: "./fonts/dm-sans-latin.woff2",
+  weight: "100 1000",
   display: "swap",
   variable: "--font-dm-sans",
 });
 
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const outfit = localFont({
+  src: "./fonts/outfit-latin.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-outfit",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "100 800",
   display: "swap",
   variable: "--font-jetbrains-mono",
 });
