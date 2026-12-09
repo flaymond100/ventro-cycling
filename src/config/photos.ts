@@ -36,4 +36,9 @@ export const PHOTOS = {
     alt: "Kostiantyn Garbar taking a lactate sample from an NRC rider during an INSCYD test in Leipzig",
     position: "55% 45%",
   },
+  swimTesting: {
+    src: "/image/swim-lactate-test.webp",
+    alt: "Lactate sample taken from a swimmer's earlobe at the pool edge during an INSCYD swim test",
+    position: "50% 35%",
+  },
 } satisfies Record<string, Photo>;

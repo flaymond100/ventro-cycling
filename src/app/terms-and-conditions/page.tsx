@@ -117,7 +117,7 @@ const TermsAndConditions = () => {
             fontFamily: "var(--font-display)",
             fontSize: "clamp(36px, 5.5vw, 72px)",
             lineHeight: 0.92,
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.015em",
             color: T.bone,
           }}
         >
@@ -150,7 +150,7 @@ const TermsAndConditions = () => {
             fontFamily: "var(--font-display)",
             fontSize: "clamp(28px, 4vw, 48px)",
             lineHeight: 0.95,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.012em",
             color: T.bone,
           }}
         >

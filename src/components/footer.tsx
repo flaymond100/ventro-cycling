@@ -40,7 +40,7 @@ export function Footer() {
           style={{
             fontFamily: "var(--font-display)",
             fontSize: "clamp(40px, 8vw, 96px)",
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.012em",
             color: T.bone,
           }}
         >

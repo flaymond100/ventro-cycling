@@ -34,7 +34,7 @@ const BIO = [
 // Real photos of Kosta. Swap files in src/config/photos.ts.
 const PHOTOS = [
   { label: "Racing", ...SITE_PHOTOS.racing },
-  { label: "Coach", ...SITE_PHOTOS.portrait },
+  { label: "Testing", ...SITE_PHOTOS.swimTesting },
   { label: "Descending", ...SITE_PHOTOS.descent },
 ];
 
@@ -87,7 +87,7 @@ const AboutUs = () => (
           fontFamily: "var(--font-display)",
           fontSize: "clamp(44px, 8vw, 104px)",
           lineHeight: 0.9,
-          letterSpacing: "-0.04em",
+          letterSpacing: "-0.015em",
           color: T.bone,
         }}
       >
@@ -98,13 +98,31 @@ const AboutUs = () => (
         </span>
       </motion.h1>
 
+      <div className="mb-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+      {/* Portrait: after the headline on mobile, beside the bio from lg (sticky while the bio scrolls). */}
+      <motion.figure
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.15, ease: [0.2, 0.7, 0.2, 1] }}
+        className="relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden lg:sticky lg:top-24 lg:order-2 lg:max-w-none"
+        style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 12 }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={SITE_PHOTOS.portrait.src}
+          alt={SITE_PHOTOS.portrait.alt}
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: SITE_PHOTOS.portrait.position }}
+        />
+      </motion.figure>
+
       {/* Bio — first person */}
       <motion.div
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
         variants={container}
-        className="max-w-3xl mb-16"
+        className="lg:order-1"
       >
         {BIO.map((para, i) => (
           <motion.p
@@ -129,6 +147,14 @@ const AboutUs = () => (
           </div>
           <div>
             <div className="flex items-end" style={{ height: 48 }}>
+              <ThemedLogo name="nrc" height={38} />
+            </div>
+            <p className="mt-3 font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.dim }}>
+              Founder
+            </p>
+          </div>
+          <div>
+            <div className="flex items-end" style={{ height: 48 }}>
               <ThemedLogo name="inscyd" height={24} style={{ marginBottom: 6 }} />
             </div>
             <p className="mt-3 font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.dim }}>
@@ -148,6 +174,7 @@ const AboutUs = () => (
           </Link>
         </motion.div>
       </motion.div>
+      </div>
 
       {/* Race photos — placeholder slots */}
       <p
@@ -217,7 +244,7 @@ const AboutUs = () => (
             style={{
               fontFamily: "var(--font-display)",
               fontSize: "clamp(20px, 2.5vw, 30px)",
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.012em",
               color: T.bone,
             }}
           >
@@ -250,7 +277,7 @@ const AboutUs = () => (
             style={{
               fontFamily: "var(--font-display)",
               fontSize: "clamp(20px, 2.5vw, 30px)",
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.012em",
               color: T.bone,
             }}
           >

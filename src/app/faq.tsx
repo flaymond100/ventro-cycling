@@ -108,7 +108,7 @@ export function Faq() {
             fontFamily: "var(--font-display)",
             fontSize: "clamp(32px, 5vw, 64px)",
             lineHeight: 0.92,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.012em",
             color: T.bone,
           }}
         >

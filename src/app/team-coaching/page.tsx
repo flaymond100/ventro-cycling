@@ -23,7 +23,7 @@ function TeamCoachingIntro() {
             fontFamily: "var(--font-display)",
             fontSize: "clamp(36px, 5.5vw, 72px)",
             lineHeight: 0.92,
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.015em",
             color: T.bone,
           }}
         >

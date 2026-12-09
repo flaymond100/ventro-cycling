@@ -1,21 +1,31 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import {
+  animate,
+  motion,
+  MotionConfig,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from "framer-motion";
+import Marquee from "react-fast-marquee";
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import { ThemedLogo } from "@/components/themed-logo";
 import { IntroCallButton } from "@/components/intro-call-button";
-import { PHOTOS } from "@/config/photos";
+import { PHOTOS, type Photo } from "@/config/photos";
 import { ATHLETES } from "@/config/athletes";
-import { PRICE_CORE, PRICE_PERFORMANCE } from "@/config/pricing";
-import { formatEuro } from "@/config/inscyd";
+import { PlanCards } from "./prices";
 
 /**
  * Ventro homepage.
  * Storyline modelled on the Science to Sport analysis (8 Dec 2026): lead with
  * the coach, prove him with names and numbers, then show the plans.
- * Design system: warm ink / graphite sections, one gold accent per screen,
- * Inter Tight display, Inter body, JetBrains Mono for numbers and labels.
+ * Design system: light by default with a night mode, one gold accent per
+ * screen, Outfit display, DM Sans body, JetBrains Mono for numbers and labels.
  */
 
 // ── Tokens ────────────────────────────────────────────────────────────────
@@ -30,6 +40,13 @@ const t = {
   bone: "var(--fg)",
   mist: "var(--fg-2)",
   gold: "var(--accent)",
+};
+
+// Fine measurement grid, used over the hero photo and the closing panel.
+const GRID: React.CSSProperties = {
+  backgroundImage:
+    "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
+  backgroundSize: "64px 64px",
 };
 
 // ── Copy ──────────────────────────────────────────────────────────────────
@@ -50,6 +67,18 @@ const HERO = {
     { logo: LOGOS.inscyd, label: "Certified coach" },
   ] as { value?: string; logo?: { src: string; alt: string }; label: string }[],
 };
+
+// Disciplines and tools, scrolling under the hero (rendered uppercase).
+const TICKER = [
+  "Road Racing",
+  "Crits",
+  "Gran Fondos",
+  "Long-Course Triathlon",
+  "Zwift Racing",
+  "INSCYD Testing",
+  "TrainingPeaks",
+  "Leipzig & Online",
+];
 
 const ROLE_TAGS = [
   "Sports Director · Prolog Cycling Team",
@@ -77,28 +106,6 @@ const PROCESS = [
   },
 ];
 
-const PLANS = [
-  {
-    name: "Core",
-    price: formatEuro(PRICE_CORE),
-    cadence: "/ month",
-    line: "Weekly plan, key-session feedback, 24 h replies, up to 3 target events.",
-  },
-  {
-    name: "Performance",
-    price: formatEuro(PRICE_PERFORMANCE),
-    cadence: "/ month",
-    line: "Plan adjusted mid-week, monthly call, race pacing and fuelling, INSCYD test every 6 months.",
-    label: "For racers",
-  },
-  {
-    name: "PRO",
-    price: "By application",
-    cadence: "max 4",
-    line: "Multisport, plans that move with your calendar, direct WhatsApp line, INSCYD every 4 months.",
-  },
-];
-
 const RESOURCES = [
   {
     label: "Free plan",
@@ -120,14 +127,23 @@ const RESOURCES = [
   },
 ];
 
-// ── Motion (fade and rise 16 px, 400 ms ease-out) ─────────────────────────
-const container = {
+// ── Motion ────────────────────────────────────────────────────────────────
+// Expo-out: fast start, long soft landing.
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const container: Variants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
 };
-const rise = {
+// Fade and rise 16 px.
+const rise: Variants = {
   hidden: { y: 16, opacity: 0 },
-  show: { y: 0, opacity: 1, transition: { duration: 0.4, ease: "easeOut" } },
+  show: { y: 0, opacity: 1, transition: { duration: 0.6, ease: EASE } },
+};
+// Headline lines slide up from behind a mask.
+const lineUp: Variants = {
+  hidden: { y: "105%" },
+  show: { y: "0%", transition: { duration: 0.9, ease: EASE } },
 };
 
 // Joined tiles: cells separated by 1 px hairlines inside one bordered box.
@@ -138,6 +154,20 @@ const TILES: React.CSSProperties = {
 };
 
 // ── Shared bits ───────────────────────────────────────────────────────────
+function Eyebrow({ n, label }: { n: string; label: string }) {
+  return (
+    <motion.p
+      variants={rise}
+      className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em]"
+      style={{ color: t.fog }}
+    >
+      <span>{n}</span>
+      <span aria-hidden className="h-px w-8" style={{ background: t.steel }} />
+      <span>{label}</span>
+    </motion.p>
+  );
+}
+
 function Section({
   n,
   label,
@@ -162,23 +192,17 @@ function Section({
         variants={container}
         className="mx-auto max-w-[1200px]"
       >
-        <motion.p
-          variants={rise as any}
-          className="font-mono text-[11px] uppercase tracking-[0.25em]"
-          style={{ color: t.fog }}
-        >
-          {n} · {label}
-        </motion.p>
+        <Eyebrow n={n} label={label} />
         <motion.h2
-          variants={rise as any}
-          className="mt-4 max-w-3xl font-semibold"
-          style={{ fontSize: "clamp(32px, 4.2vw, 52px)", lineHeight: 1.04, letterSpacing: "-0.035em" }}
+          variants={rise}
+          className="mt-5 max-w-3xl font-semibold"
+          style={{ fontSize: "clamp(32px, 4.2vw, 52px)", lineHeight: 1.04, letterSpacing: "-0.012em" }}
         >
           {typeof title === "string" ? <AccentTitle text={title} /> : title}
         </motion.h2>
         {intro ? (
           <motion.p
-            variants={rise as any}
+            variants={rise}
             className="mt-6 max-w-2xl text-[17px] leading-[1.7] md:text-[19px]"
             style={{ color: t.mist }}
           >
@@ -206,7 +230,7 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
   return (
     <Link
       href={href}
-      className="group inline-flex h-12 items-center gap-2 rounded-lg px-7 text-sm font-medium"
+      className="group inline-flex h-12 items-center gap-2 rounded-lg px-7 text-sm font-medium transition-colors hover:bg-[var(--surface)]"
       style={{ color: t.bone, border: `1px solid ${t.steel}` }}
     >
       {children}
@@ -228,8 +252,8 @@ function Card({
 }) {
   return (
     <motion.div
-      variants={rise as any}
-      className={`px-7 py-8 md:px-8 md:py-9 ${className}`}
+      variants={rise}
+      className={`relative px-7 py-8 md:px-8 md:py-9 ${className}`}
       style={tile ? { background: t.ink } : { background: bg, border: `1px solid ${t.steel}`, borderRadius: 12 }}
     >
       {children}
@@ -237,20 +261,99 @@ function Card({
   );
 }
 
+// Photo in a 12 px frame that settles from a slight zoom as it scrolls in.
+function Figure({
+  photo,
+  className = "",
+  children,
+}: {
+  photo: Photo;
+  className?: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <motion.figure
+      variants={rise}
+      className={`relative overflow-hidden ${className}`}
+      style={{ borderRadius: 12, border: `1px solid ${t.steel}` }}
+    >
+      <motion.img
+        src={photo.src}
+        alt={photo.alt}
+        loading="lazy"
+        initial={{ scale: 1.08 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 1.4, ease: EASE }}
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: photo.position }}
+      />
+      {children}
+    </motion.figure>
+  );
+}
+
+// Mono caption on a warm-ink fade at the bottom of a photo.
+function PhotoCaption({ logo, children }: { logo?: { src: string; alt: string }; children: React.ReactNode }) {
+  return (
+    <figcaption
+      data-theme="dark"
+      className="absolute inset-x-0 bottom-0 p-6 font-mono text-[12px] uppercase tracking-[0.1em]"
+      style={{ color: t.bone, background: `linear-gradient(0deg, ${INK}D9 0%, ${INK}00 100%)` }}
+    >
+      <span className="flex items-center gap-3">
+        {logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={logo.src} alt={logo.alt} style={{ height: 16, width: "auto" }} />
+        ) : null}
+        <span>{children}</span>
+      </span>
+    </figcaption>
+  );
+}
+
+// Counts the number in a value like "50+" up from zero when it scrolls into view.
+function CountUp({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const m = value.match(/^(\D*)(\d+)(.*)$/);
+    const el = ref.current;
+    if (!m || !el || !inView || reduce) return;
+    const controls = animate(0, Number(m[2]), {
+      duration: 1.4,
+      ease: EASE,
+      onUpdate: (v) => {
+        el.textContent = `${m[1]}${Math.round(v)}${m[3]}`;
+      },
+    });
+    return () => controls.stop();
+  }, [inView, reduce, value]);
+
+  return <span ref={ref}>{value}</span>;
+}
+
 // ── Hero ──────────────────────────────────────────────────────────────────
 function Hero() {
+  const reduce = useReducedMotion();
+  // Slow parallax: over the first 900 px of scroll the photo drifts and zooms a little.
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 900], ["0%", "6%"], { clamp: true });
+  const scale = useTransform(scrollY, [0, 900], [1.04, 1.14], { clamp: true });
+
   return (
     <section
       data-theme="dark"
-      className="relative flex min-h-[92vh] flex-col justify-end overflow-hidden px-6 pb-16 pt-32 md:px-12"
-      style={{ background: t.ink, color: t.bone }}
+      className="relative flex min-h-[92vh] flex-col justify-end overflow-hidden px-6 pb-12 pt-32 md:px-12 md:pb-16"
+      style={{ background: INK, color: t.bone }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <motion.img
         src={PHOTOS.hero.src}
         alt={PHOTOS.hero.alt}
         className="absolute inset-0 h-full w-full object-cover"
-        style={{ objectPosition: PHOTOS.hero.position }}
+        style={{ objectPosition: PHOTOS.hero.position, ...(reduce ? {} : { y, scale }) }}
       />
       {/* Warm-ink scrims: the only gradients the design system allows. */}
       <div
@@ -263,16 +366,7 @@ function Hero() {
         className="absolute inset-0 hidden md:block"
         style={{ background: `linear-gradient(90deg, ${INK}CC 0%, ${INK}00 60%)` }}
       />
-      {/* Fine measurement grid over the photo. */}
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-        }}
-      />
+      <div aria-hidden className="absolute inset-0" style={GRID} />
 
       <motion.div
         initial="hidden"
@@ -281,60 +375,75 @@ function Hero() {
         className="relative z-10 mx-auto w-full max-w-[1200px]"
       >
         <motion.p
-          variants={rise as any}
-          className="font-mono text-[12px] uppercase tracking-[0.1em]"
+          variants={rise}
+          className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.1em]"
           style={{ color: t.gold }}
         >
+          <span aria-hidden className="relative flex h-2 w-2">
+            <span
+              className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 motion-reduce:hidden"
+              style={{ background: t.gold }}
+            />
+            <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: t.gold }} />
+          </span>
           {HERO.eyebrow}
         </motion.p>
-        <motion.h1
-          variants={rise as any}
-          className="mt-6 max-w-4xl font-semibold"
-          style={{ fontSize: "clamp(44px, 7vw, 96px)", lineHeight: 0.98, letterSpacing: "-0.045em" }}
+        <h1
+          className="mt-6 max-w-5xl font-semibold"
+          style={{ fontSize: "clamp(44px, 7vw, 96px)", lineHeight: 0.98, letterSpacing: "-0.015em" }}
         >
-          {HERO.h1a}
-          <br />
-          <span style={{ color: t.gold }}>{HERO.h1b}</span>
-        </motion.h1>
+          {[HERO.h1a, HERO.h1b].map((line, i) => (
+            // Padding keeps descenders inside the mask.
+            <span key={line} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+              <motion.span variants={lineUp} className="block" style={i ? { color: t.gold } : undefined}>
+                {line}
+              </motion.span>
+            </span>
+          ))}
+        </h1>
         <motion.p
-          variants={rise as any}
+          variants={rise}
           className="mt-8 max-w-2xl leading-[1.55]"
           style={{ color: t.mist, fontSize: "clamp(17px, 1.3vw, 19px)" }}
         >
           {HERO.body}
         </motion.p>
 
-        <motion.div variants={rise as any} className="mt-10 flex flex-wrap items-center gap-3">
+        <motion.div variants={rise} className="mt-10 flex flex-wrap items-center gap-3">
           <IntroCallButton />
           <TextLink href="/plans-and-pricing">See plans</TextLink>
         </motion.div>
-        <motion.p variants={rise as any} className="mt-4 text-sm" style={{ color: t.fog }}>
+        <motion.p variants={rise} className="mt-4 text-sm" style={{ color: t.fog }}>
           20 minutes, free, no obligation.
         </motion.p>
 
+        {/* Proof strip: frosted panel over the photo. */}
         <motion.div
-          variants={rise as any}
-          className="mt-14 grid grid-cols-1 sm:grid-cols-3"
-          style={{ borderTop: `1px solid ${t.steel}` }}
+          variants={rise}
+          className="mt-14 grid grid-cols-1 overflow-hidden rounded-xl border border-white/10 sm:grid-cols-3"
+          style={{
+            background: "rgba(18,17,14,0.45)",
+            backdropFilter: "blur(14px) saturate(140%)",
+            WebkitBackdropFilter: "blur(14px) saturate(140%)",
+          }}
         >
-          {HERO.proof.map(({ value, logo, label }, i) => (
+          {HERO.proof.map(({ value, logo, label }) => (
             <div
               key={label}
-              className="py-6 sm:px-6 sm:first:pl-0"
-              style={{ borderRight: i < HERO.proof.length - 1 ? `1px solid ${t.steel}` : "none" }}
+              className="border-b border-white/10 px-6 py-6 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"
             >
               <div className="flex items-end" style={{ height: 40 }}>
                 {logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={logo.src} alt={logo.alt} style={{ height: 30, width: "auto" }} />
                 ) : /\d/.test(value ?? "") ? (
-                  <span className="font-mono" style={{ fontSize: 40, fontWeight: 500, lineHeight: 1 }}>
-                    {value}
+                  <span className="font-mono tabular-nums" style={{ fontSize: 40, fontWeight: 500, lineHeight: 1 }}>
+                    <CountUp value={value ?? ""} />
                   </span>
                 ) : (
                   <span
                     className="font-display font-semibold"
-                    style={{ fontSize: "clamp(28px, 2.6vw, 36px)", letterSpacing: "-0.03em", lineHeight: 1 }}
+                    style={{ fontSize: "clamp(28px, 2.6vw, 36px)", letterSpacing: "-0.02em", lineHeight: 1 }}
                   >
                     {value}
                   </span>
@@ -351,34 +460,41 @@ function Hero() {
   );
 }
 
+// ── Ticker ────────────────────────────────────────────────────────────────
+function Ticker() {
+  const reduce = useReducedMotion();
+  return (
+    <div
+      aria-hidden
+      className="py-5"
+      style={{ background: t.ink, color: t.fog, borderBottom: `1px solid ${t.steel}` }}
+    >
+      <Marquee autoFill speed={36} gradient={false} play={!reduce} pauseOnHover>
+        {TICKER.map((item) => (
+          <span key={item} className="flex items-center font-mono text-[12px] uppercase tracking-[0.18em]">
+            <span className="px-6">{item}</span>
+            <span className="h-1 w-1 rounded-full" style={{ background: t.steel }} />
+          </span>
+        ))}
+      </Marquee>
+    </div>
+  );
+}
+
 // ── 01 The coach ──────────────────────────────────────────────────────────
 function Coach() {
   return (
     <Section n="01" label="The coach" title="Kostiantyn Garbar. Coach, sports director, racer." bg={t.graphite}>
       <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
-        <motion.figure variants={rise as any} className="mx-auto w-full max-w-[440px] lg:mx-0">
-          <div
-            className="relative aspect-[4/5] overflow-hidden"
-            style={{ borderRadius: 12, border: `1px solid ${t.steel}` }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={PHOTOS.portrait.src}
-              alt={PHOTOS.portrait.alt}
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
-              style={{ objectPosition: PHOTOS.portrait.position }}
-            />
-          </div>
-        </motion.figure>
+        <Figure photo={PHOTOS.portrait} className="mx-auto aspect-[4/5] w-full max-w-[440px] lg:mx-0" />
 
         <div>
-          <motion.ul variants={rise as any} className="flex flex-wrap gap-2">
+          <motion.ul variants={rise} className="flex flex-wrap gap-2">
             {ROLE_TAGS.map((tag) => (
               <li
                 key={tag}
-                className="px-3 py-2 font-mono text-[12px] uppercase tracking-[0.08em]"
-                style={{ border: `1px solid ${t.steel}`, borderRadius: 8, color: t.mist }}
+                className="px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] md:px-3 md:py-2 md:text-[12px]"
+                style={{ border: `1px solid ${t.steel}`, borderRadius: 8, color: t.mist, background: t.ink }}
               >
                 {tag}
               </li>
@@ -386,7 +502,7 @@ function Coach() {
           </motion.ul>
 
           <motion.div
-            variants={rise as any}
+            variants={rise}
             className="mt-10 flex flex-col gap-5 text-[17px] leading-[1.6]"
             style={{ color: t.mist }}
           >
@@ -403,7 +519,7 @@ function Coach() {
             <p>I keep my roster small on purpose. You work with me directly, from the first test to race day.</p>
           </motion.div>
 
-          <motion.div variants={rise as any} className="mt-10">
+          <motion.div variants={rise} className="mt-10">
             <TextLink href="/about-us">More about Kosta</TextLink>
           </motion.div>
         </div>
@@ -439,7 +555,12 @@ function NotAnApp() {
               "You train with a power meter or smart trainer and want the numbers to mean something.",
             ].map((x) => (
               <li key={x} className="flex gap-3">
-                <Check size={18} strokeWidth={2} className="mt-0.5 shrink-0" style={{ color: t.fog }} />
+                <span
+                  className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                  style={{ background: t.graphite, color: t.bone }}
+                >
+                  <Check size={12} strokeWidth={2.5} />
+                </span>
                 {x}
               </li>
             ))}
@@ -471,47 +592,40 @@ function NotAnApp() {
 function Process() {
   return (
     <Section n="03" label="The process" title="Not a plan off a shelf. A system built around you." bg={t.graphite}>
-      <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.4fr]">
-        <motion.figure
-          variants={rise as any}
-          className="relative aspect-[4/5] overflow-hidden lg:aspect-auto lg:min-h-[560px]"
-          style={{ borderRadius: 12, border: `1px solid ${t.steel}` }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={PHOTOS.testing.src}
-            alt={PHOTOS.testing.alt}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: PHOTOS.testing.position }}
-          />
-          <figcaption
-            data-theme="dark"
-            className="absolute inset-x-0 bottom-0 p-6 font-mono text-[12px] uppercase tracking-[0.1em]"
-            style={{ color: t.bone, background: `linear-gradient(0deg, ${INK}D9 0%, ${INK}00 100%)` }}
-          >
-            <span className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={LOGOS.inscyd.src} alt={LOGOS.inscyd.alt} style={{ height: 16, width: "auto" }} />
-              <span>Lactate test · Leipzig</span>
-            </span>
-          </figcaption>
-        </motion.figure>
-      <div className="grid grid-cols-1 gap-px overflow-hidden sm:grid-cols-2" style={TILES}>
-        {PROCESS.map(({ title, body }, i) => (
-          <Card key={title} bg={t.ink} tile>
-            <span className="font-mono text-[12px] tracking-[0.1em]" style={{ color: t.fog }}>
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-6 font-semibold" style={{ fontSize: 20, letterSpacing: "-0.02em" }}>
-              {title}
-            </h3>
-            <p className="mt-3 text-[15px] leading-[1.55]" style={{ color: t.mist }}>
-              {body}
-            </p>
-          </Card>
-        ))}
+      {/* Testing on the bike and in the pool. */}
+      <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <Figure photo={PHOTOS.testing} className="aspect-[4/3]">
+          <PhotoCaption logo={LOGOS.inscyd}>Lactate test · Leipzig</PhotoCaption>
+        </Figure>
+        <Figure photo={PHOTOS.swimTesting} className="aspect-[4/3]">
+          <PhotoCaption logo={LOGOS.inscyd}>Lactate test · Swimming</PhotoCaption>
+        </Figure>
       </div>
+      <div className="mt-6">
+        <div className="grid grid-cols-1 gap-px overflow-hidden sm:grid-cols-2 lg:grid-cols-4" style={TILES}>
+          {PROCESS.map(({ title, body }, i) => (
+            <Card key={title} tile>
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-[12px] tracking-[0.1em]" style={{ color: t.fog }}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {/* Progress rail: fills to this step's position in the cycle. */}
+                <span aria-hidden className="relative h-px flex-1" style={{ background: t.steel }}>
+                  <span
+                    className="absolute inset-y-0 left-0"
+                    style={{ width: `${((i + 1) / PROCESS.length) * 100}%`, background: t.bone }}
+                  />
+                </span>
+              </div>
+              <h3 className="mt-6 font-semibold" style={{ fontSize: 20, letterSpacing: "-0.02em" }}>
+                {title}
+              </h3>
+              <p className="mt-3 text-[15px] leading-[1.55]" style={{ color: t.mist }}>
+                {body}
+              </p>
+            </Card>
+          ))}
+        </div>
       </div>
     </Section>
   );
@@ -526,37 +640,9 @@ function Plans() {
       title="Three plans. One standard."
       intro="Every plan gets the same coach and the same science. The difference is how much of my time you get, and how often we test."
     >
-      <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden lg:grid-cols-3" style={TILES}>
-        {PLANS.map((p) => (
-          <Card key={p.name} tile>
-            <div className="flex items-center justify-between gap-4">
-              <h3 className="font-semibold" style={{ fontSize: 22, letterSpacing: "-0.02em" }}>
-                {p.name}
-              </h3>
-              {p.label ? (
-                <span className="font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.gold }}>
-                  {p.label}
-                </span>
-              ) : null}
-            </div>
-            <div className="mt-6 flex items-baseline gap-2">
-              <span
-                className="font-mono"
-                style={{ fontSize: p.price.startsWith("€") ? 40 : 24, fontWeight: 500, lineHeight: 1 }}
-              >
-                {p.price}
-              </span>
-              <span className="font-mono text-[13px]" style={{ color: t.fog }}>
-                {p.cadence}
-              </span>
-            </div>
-            <p className="mt-6 text-[15px] leading-[1.55]" style={{ color: t.mist }}>
-              {p.line}
-            </p>
-          </Card>
-        ))}
-      </div>
-      <motion.div variants={rise as any} className="mt-10 flex flex-wrap items-center gap-6">
+      {/* Same full cards as /plans-and-pricing, from one source. */}
+      <PlanCards className="mt-14" />
+      <motion.div variants={rise} className="mt-10 flex flex-wrap items-center gap-6">
         <TextLink href="/plans-and-pricing">Compare plans</TextLink>
         <span className="text-sm" style={{ color: t.fog }}>
           3-month minimum, then monthly. All prices incl. VAT.
@@ -572,20 +658,30 @@ function Athletes() {
     <Section n="05" label="Athletes" title="Real riders. Real numbers." bg={t.graphite}>
       <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden md:grid-cols-2" style={TILES}>
         {ATHLETES.map((a) => (
-          <Card key={a.name} bg={t.ink} tile>
-            <p className="font-mono" style={{ fontSize: "clamp(22px, 2.2vw, 28px)", fontWeight: 500, lineHeight: 1.2 }}>
+          <Card key={a.name} tile className="flex flex-col">
+            <p
+              className="font-mono tabular-nums"
+              style={{ fontSize: "clamp(22px, 2.2vw, 28px)", fontWeight: 500, lineHeight: 1.25 }}
+            >
               {a.result}
             </p>
-            <blockquote className="mt-6 text-[16px] leading-[1.6]" style={{ color: t.mist }}>
+            <blockquote className="mt-6 flex-1 text-[16px] leading-[1.6]" style={{ color: t.mist }}>
               &ldquo;{a.quote}&rdquo;
             </blockquote>
-            <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.fog }}>
+            <p className="mt-6 flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.fog }}>
+              <span
+                aria-hidden
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full font-display text-[12px] font-semibold normal-case tracking-normal"
+                style={{ background: t.graphite, color: t.bone }}
+              >
+                {a.name.charAt(0)}
+              </span>
               {a.name} · {a.discipline}
             </p>
           </Card>
         ))}
       </div>
-      <motion.div variants={rise as any} className="mt-10">
+      <motion.div variants={rise} className="mt-10">
         <TextLink href="/testimonials">Read their stories</TextLink>
       </motion.div>
     </Section>
@@ -602,20 +698,7 @@ function TeamAndRaces() {
       intro="Planning a women's team's season and making race-day calls is the same work I do for every athlete I coach: the right block, the right race, the right decision on the day."
     >
       <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <motion.figure
-          variants={rise as any}
-          className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[480px]"
-          style={{ borderRadius: 12, border: `1px solid ${t.steel}` }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={PHOTOS.racing.src}
-            alt={PHOTOS.racing.alt}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: PHOTOS.racing.position }}
-          />
-        </motion.figure>
+        <Figure photo={PHOTOS.racing} className="aspect-[4/3] lg:aspect-auto lg:min-h-[480px]" />
         <div className="flex flex-col gap-6">
           <Card>
             <ThemedLogo name="prolog" height={56} />
@@ -630,7 +713,11 @@ function TeamAndRaces() {
             </p>
           </Card>
           <Card>
-            <p className="font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.fog }}>
+            {/* Same 56 px slot as the Prolog logo; the heavier NRC mark sits a little smaller. */}
+            <div className="flex items-end" style={{ height: 56 }}>
+              <ThemedLogo name="nrc" height={44} />
+            </div>
+            <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.fog }}>
               Founder
             </p>
             <h3 className="mt-3 font-semibold" style={{ fontSize: 22, letterSpacing: "-0.02em" }}>
@@ -652,11 +739,10 @@ function FromTheCoach() {
     <Section n="07" label="From the coach" title="Start training smarter today." bg={t.graphite}>
       <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden md:grid-cols-3" style={TILES}>
         {RESOURCES.map((r) => (
-          <motion.div key={r.href} variants={rise as any}>
+          <motion.div key={r.href} variants={rise}>
             <Link
               href={r.href}
-              className="group flex h-full flex-col px-7 py-8 md:px-8 md:py-9"
-              style={{ background: t.ink }}
+              className="group flex h-full flex-col bg-[var(--bg)] px-7 py-8 transition-colors duration-300 hover:bg-[var(--surface)] md:px-8 md:py-9"
             >
               <span className="font-mono text-[12px] uppercase tracking-[0.1em]" style={{ color: t.fog }}>
                 {r.label}
@@ -667,12 +753,17 @@ function FromTheCoach() {
               <p className="mt-3 flex-1 text-[15px] leading-[1.55]" style={{ color: t.mist }}>
                 {r.body}
               </p>
-              <ArrowRight size={18} strokeWidth={2} className="mt-8 transition-transform group-hover:translate-x-1" />
+              <span
+                className="mt-8 inline-flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 group-hover:translate-x-1 group-hover:border-[var(--fg)]"
+                style={{ border: `1px solid ${t.steel}` }}
+              >
+                <ArrowRight size={16} strokeWidth={2} />
+              </span>
             </Link>
           </motion.div>
         ))}
       </div>
-      <motion.p variants={rise as any} className="mt-10 text-[15px]" style={{ color: t.fog }}>
+      <motion.p variants={rise} className="mt-10 text-[15px]" style={{ color: t.fog }}>
         Training notes, race days and team life on Instagram:{" "}
         <a
           href="https://www.instagram.com/garbar.kos/"
@@ -689,34 +780,46 @@ function FromTheCoach() {
 }
 
 // ── Final CTA ─────────────────────────────────────────────────────────────
-function FinalCta() {
+// Rendered by page.tsx after the FAQ, so the page ends on the call to action.
+export function FinalCta() {
   return (
-    <section className="px-6 py-32 md:px-12" style={{ background: t.ink, color: t.bone }}>
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-        variants={container}
-        className="mx-auto max-w-[1200px]"
-      >
-        <motion.h2
-          variants={rise as any}
-          className="max-w-3xl font-semibold"
-          style={{ fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1.0, letterSpacing: "-0.04em" }}
+    <section className="px-6 py-24 md:px-12 md:py-32" style={{ background: t.ink }}>
+      <MotionConfig reducedMotion="user">
+        <motion.div
+          data-theme="dark"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={container}
+          className="relative mx-auto max-w-[1200px] overflow-hidden rounded-xl px-8 py-16 md:px-16 md:py-24"
+          style={{ background: INK, color: t.bone }}
         >
-          Ready to race your plan?
-        </motion.h2>
-        <motion.p
-          variants={rise as any}
-          className="mt-6 max-w-xl text-[17px] leading-[1.55]"
-          style={{ color: t.mist }}
-        >
-          Tell me about your goals and your week. In 20 minutes we&apos;ll know if Ventro is the right fit.
-        </motion.p>
-        <motion.div variants={rise as any} className="mt-10">
-          <IntroCallButton />
+          <div aria-hidden className="absolute inset-0" style={GRID} />
+          <div className="relative">
+            <Eyebrow n="08" label="Next step" />
+            <motion.h2
+              variants={rise}
+              className="mt-5 max-w-3xl font-semibold"
+              style={{ fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1.0, letterSpacing: "-0.015em" }}
+            >
+              Ready to race your plan?
+            </motion.h2>
+            <motion.p
+              variants={rise}
+              className="mt-6 max-w-xl text-[17px] leading-[1.55]"
+              style={{ color: t.mist }}
+            >
+              Tell me about your goals and your week. In 20 minutes we&apos;ll know if Ventro is the right fit.
+            </motion.p>
+            <motion.div variants={rise} className="mt-10 flex flex-wrap items-center gap-4">
+              <IntroCallButton />
+              <span className="text-sm" style={{ color: t.fog }}>
+                20 minutes, free, no obligation.
+              </span>
+            </motion.div>
+          </div>
         </motion.div>
-      </motion.div>
+      </MotionConfig>
     </section>
   );
 }
@@ -724,8 +827,9 @@ function FinalCta() {
 // ── Page ──────────────────────────────────────────────────────────────────
 function Home() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Hero />
+      <Ticker />
       <Coach />
       <NotAnApp />
       <Process />
@@ -733,8 +837,7 @@ function Home() {
       <Athletes />
       <TeamAndRaces />
       <FromTheCoach />
-      <FinalCta />
-    </>
+    </MotionConfig>
   );
 }
 

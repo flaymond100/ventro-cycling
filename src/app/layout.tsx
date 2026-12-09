@@ -113,7 +113,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    // Font variables live on <html> so the :root tokens in globals.css
+    // (--font-display, --font-body, --font-data) can resolve them.
+    <html
+      lang="en"
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${dmSans.variable} ${outfit.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <link
           rel="apple-touch-icon"
@@ -151,7 +158,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       </head>
-      <body className={`${dmSans.variable} ${outfit.variable} ${jetbrainsMono.variable} font-sans`}>
+      <body className="font-sans">
         <Layout>
           <Scroll />
           <Toaster position="top-right" />

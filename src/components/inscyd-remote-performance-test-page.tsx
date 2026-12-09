@@ -87,7 +87,7 @@ function SectionHeader({ eyebrow, title, intro }: { eyebrow: string; title: stri
         style={{
           fontFamily: "var(--font-display)",
           fontSize: "clamp(24px, 3vw, 40px)",
-          letterSpacing: "-0.03em",
+          letterSpacing: "-0.02em",
           color: T.bone,
         }}
       >
@@ -183,7 +183,7 @@ export default function InscydRemotePerformanceTestPage() {
             fontFamily: "var(--font-display)",
             fontSize: "clamp(38px, 6vw, 84px)",
             lineHeight: 0.92,
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.015em",
             color: T.bone,
           }}
         >
@@ -417,7 +417,7 @@ export default function InscydRemotePerformanceTestPage() {
               style={{
                 fontFamily: "var(--font-display)",
                 fontSize: "clamp(24px, 3vw, 40px)",
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 color: T.bone,
               }}
             >

@@ -83,7 +83,7 @@ export function OurPrograms() {
             fontFamily: "var(--font-display)",
             fontSize: "clamp(36px, 5vw, 64px)",
             lineHeight: 0.92,
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.015em",
             color: T.bone,
           }}
         >
@@ -144,7 +144,7 @@ export const TimelineWithIcon = () => {
   return (
     <div className="mx-auto w-full max-w-3xl px-6 pb-20 md:px-0">
       <div className="mb-10 text-center">
-        <h2 className="font-semibold" style={{ fontSize: "clamp(28px, 4vw, 48px)", lineHeight: 0.95, letterSpacing: "-0.03em", color: T.bone }}>
+        <h2 className="font-semibold" style={{ fontSize: "clamp(28px, 4vw, 48px)", lineHeight: 0.95, letterSpacing: "-0.02em", color: T.bone }}>
           How it works
         </h2>
       </div>

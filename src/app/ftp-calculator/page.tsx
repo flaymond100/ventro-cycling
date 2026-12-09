@@ -132,7 +132,7 @@ const FTPCalculator = () => {
             fontFamily: "var(--font-display)",
             fontSize: "clamp(36px, 5.5vw, 72px)",
             lineHeight: 0.92,
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.015em",
             color: T.bone,
           }}
         >
@@ -261,11 +261,11 @@ const FTPCalculator = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <p className="font-mono uppercase mb-1" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}>Estimated FTP</p>
-                      <p className="font-bold" style={{ fontSize: "clamp(24px, 3vw, 36px)", letterSpacing: "-0.03em", color: T.bone }}>{ftp.toFixed(0)} W</p>
+                      <p className="font-bold" style={{ fontSize: "clamp(24px, 3vw, 36px)", letterSpacing: "-0.02em", color: T.bone }}>{ftp.toFixed(0)} W</p>
                     </div>
                     <div>
                       <p className="font-mono uppercase mb-1" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}>FTP / kg</p>
-                      <p className="font-bold" style={{ fontSize: "clamp(24px, 3vw, 36px)", letterSpacing: "-0.03em", color: T.bone }}>{wkg.toFixed(2)}</p>
+                      <p className="font-bold" style={{ fontSize: "clamp(24px, 3vw, 36px)", letterSpacing: "-0.02em", color: T.bone }}>{wkg.toFixed(2)}</p>
                     </div>
                   </div>
                   <div>
@@ -313,7 +313,7 @@ const FTPCalculator = () => {
                   style={{
                     fontFamily: "var(--font-display)",
                     fontSize: "clamp(20px, 2.5vw, 28px)",
-                    letterSpacing: "-0.025em",
+                    letterSpacing: "-0.012em",
                     color: T.bone,
                   }}
                 >
@@ -381,7 +381,7 @@ const FTPCalculator = () => {
                   style={{
                     fontFamily: "var(--font-display)",
                     fontSize: "clamp(20px, 2.5vw, 28px)",
-                    letterSpacing: "-0.025em",
+                    letterSpacing: "-0.012em",
                     color: T.bone,
                   }}
                 >

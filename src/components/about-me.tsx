@@ -65,7 +65,7 @@ export const AboutMe = () => (
             fontFamily: "var(--font-display)",
             fontSize: "clamp(32px, 4vw, 56px)",
             lineHeight: 0.95,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.012em",
             color: T.bone,
           }}
         >

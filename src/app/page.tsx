@@ -4,7 +4,7 @@ import { Footer } from "@/components";
 import { JsonLd } from "@/components/json-ld";
 
 // sections
-import Home from "./home";
+import Home, { FinalCta } from "./home";
 import Faq, { FAQS } from "./faq";
 
 const faqSchema = {
@@ -23,6 +23,7 @@ export default function Campaign() {
       <JsonLd data={faqSchema} />
       <Home />
       <Faq />
+      <FinalCta />
       <Footer />
     </>
   );

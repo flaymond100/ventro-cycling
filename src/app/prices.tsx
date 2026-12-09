@@ -179,9 +179,12 @@ function TierCard({ tier }: { tier: Tier }) {
   return (
     <motion.div
       variants={rise as any}
-      className="relative flex flex-col p-10"
+      className="relative flex flex-col overflow-hidden p-8 md:p-10"
       style={{ background: T.char, border: `1px solid ${T.steel}`, borderRadius: 12 }}
     >
+      {featured && (
+        <span aria-hidden className="absolute inset-x-0 top-0 h-[2px]" style={{ background: T.gold }} />
+      )}
       <div className="flex items-center justify-between gap-4">
         <h3 className="font-semibold" style={{ fontSize: 22, letterSpacing: "-0.02em", color: T.bone }}>
           {name}
@@ -256,6 +259,20 @@ function TierCard({ tier }: { tier: Tier }) {
   );
 }
 
+/**
+ * The three full plan cards, shared by this page and the homepage.
+ * Animates with the nearest parent motion element ("hidden" → "show").
+ */
+export function PlanCards({ className = "" }: { className?: string }) {
+  return (
+    <motion.div variants={container} className={`grid grid-cols-1 gap-6 lg:grid-cols-3 ${className}`}>
+      {TIERS.map((tier) => (
+        <TierCard key={tier.id} tier={tier} />
+      ))}
+    </motion.div>
+  );
+}
+
 // ── Page ──────────────────────────────────────────────────────────────────
 export function Prices() {
   return (
@@ -277,7 +294,7 @@ export function Prices() {
               style={{
                 fontSize: "clamp(40px, 6vw, 76px)",
                 lineHeight: 1.0,
-                letterSpacing: "-0.045em",
+                letterSpacing: "-0.02em",
                 color: T.bone,
               }}
             >
@@ -306,16 +323,8 @@ export function Prices() {
           </motion.div>
 
           {/* Tiers */}
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.1 }}
-            variants={container}
-            className="mt-20 grid grid-cols-1 gap-6 lg:grid-cols-3"
-          >
-            {TIERS.map((tier) => (
-              <TierCard key={tier.id} tier={tier} />
-            ))}
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }} className="mt-20">
+            <PlanCards />
           </motion.div>
 
           {/* Terms */}
@@ -347,7 +356,7 @@ export function Prices() {
             <motion.h2
               variants={rise as any}
               className="mt-4 font-semibold"
-              style={{ fontSize: "clamp(32px, 4vw, 48px)", lineHeight: 1.05, letterSpacing: "-0.035em" }}
+              style={{ fontSize: "clamp(32px, 4vw, 48px)", lineHeight: 1.05, letterSpacing: "-0.012em" }}
             >
               Your FTP is one number. The test shows the whole engine.
             </motion.h2>

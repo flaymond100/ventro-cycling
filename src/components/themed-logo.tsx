@@ -7,6 +7,11 @@ const LOGOS = {
     light: "/image/logos/prolog-horizontal-espresso.svg",
     dark: "/image/logos/prolog-horizontal-white.svg",
   },
+  nrc: {
+    alt: "NRC International Team",
+    light: "/image/logos/nrc-purple.png",
+    dark: "/image/logos/nrc-white.png",
+  },
   inscyd: {
     alt: "INSCYD",
     light: "/image/logos/inscyd-dark.png",

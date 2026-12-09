@@ -60,12 +60,24 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 700 !important;
+  font-weight: 600;
 }
 
 h1,
 h2 {
-  letter-spacing: -0.035em;
+  letter-spacing: -0.012em;
+}
+
+/* Even line lengths in headings, no orphaned last word in copy. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+blockquote {
+  text-wrap: pretty;
 }
 
 ::selection {
