@@ -44,7 +44,7 @@ export const AboutMe = () => (
         <Image
           width={480}
           height={600}
-          src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/image/Kosta-coach.webp`}
+          src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/image/kosta-portrait.webp`}
           alt="Kostiantyn — Ventro head coach"
           className="w-full object-cover"
           style={{ filter: "grayscale(20%)" }}
@@ -53,12 +53,6 @@ export const AboutMe = () => (
 
       {/* Copy */}
       <motion.div variants={rise as any}>
-        <p
-          className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-        >
-          ◎ The coach
-        </p>
         <h2
           className="font-semibold mb-1"
           style={{

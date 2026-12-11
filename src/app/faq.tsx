@@ -93,14 +93,6 @@ export function Faq() {
       style={{ background: T.ink }}
     >
       <div className="mx-auto max-w-4xl">
-        {/* Eyebrow */}
-        <p
-          className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-        >
-          ◎ FAQ
-        </p>
-
         {/* Headline */}
         <h2
           className="font-semibold mb-14"

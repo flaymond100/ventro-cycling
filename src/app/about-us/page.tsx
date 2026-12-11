@@ -66,17 +66,6 @@ const AboutUs = () => (
     style={{ background: T.ink, color: T.bone }}
   >
     <div className="mx-auto max-w-5xl">
-      {/* Eyebrow */}
-      <motion.p
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="font-mono uppercase mb-4"
-        style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-      >
-        ◎ Who I am
-      </motion.p>
-
       {/* Poster H1 */}
       <motion.h1
         initial={{ opacity: 0, y: 28 }}
@@ -177,12 +166,6 @@ const AboutUs = () => (
       </div>
 
       {/* Race photos — placeholder slots */}
-      <p
-        className="font-mono uppercase mb-6"
-        style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.dim }}
-      >
-        ◎ On the road
-      </p>
       <motion.div
         initial="hidden"
         whileInView="show"

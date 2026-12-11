@@ -71,18 +71,6 @@ const item = {
 export function Platforms() {
   return (
     <div className="relative z-20 mt-12 md:ml-16 md:pl-12 pl-6 pr-6 mb-12">
-      {/* Section eyebrow */}
-      <div
-        className=" font-mono uppercase"
-        style={{
-          fontSize: 10.5,
-          letterSpacing: "0.18em",
-          color: tokens.dim,
-        }}
-      >
-        ◎ Integrates with
-      </div>
-
       {/* <motion.ul
         initial="hidden"
         whileInView="show"

@@ -31,5 +31,6 @@ export const PRO_APPLICATION_PATH = "/pro-application/";
 // link. Once the env vars are set, the Stripe checkout takes over.
 export const PAYMENT_FALLBACK_PATH = "/contact/";
 
-// Free 20-minute intro call (Calendly).
+// Free 20-minute intro call (Calendly), embedded on its own page.
 export const INTRO_CALL_URL = "https://calendly.com/konstantin-garbar";
+export const BOOK_CALL_PATH = "/book-a-call/";

@@ -111,17 +111,6 @@ const FTPCalculator = () => {
       style={{ background: T.ink, color: T.bone }}
     >
       <div className="mx-auto max-w-6xl">
-        {/* Eyebrow */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-        >
-          ◎ Free tool
-        </motion.p>
-
         {/* Headline */}
         <motion.h1
           initial={{ opacity: 0, y: 28 }}
@@ -302,12 +291,6 @@ const FTPCalculator = () => {
                 className="p-8 space-y-6"
                 style={{ background: T.char, border: `1px solid ${T.hair}` }}
               >
-                <p
-                  className="font-mono uppercase mb-2"
-                  style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-                >
-                  ◎ Your level
-                </p>
                 <h3
                   className="font-bold mb-3"
                   style={{
@@ -370,12 +353,6 @@ const FTPCalculator = () => {
                 className="p-8 space-y-6"
                 style={{ background: T.char, border: `1px solid ${T.hair}` }}
               >
-                <p
-                  className="font-mono uppercase mb-2"
-                  style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-                >
-                  ◎ How to test
-                </p>
                 <h3
                   className="font-bold mb-4"
                   style={{

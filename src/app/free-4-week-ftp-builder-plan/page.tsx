@@ -126,17 +126,6 @@ const Free4WeekPlan = () => {
       style={{ background: T.ink, color: T.bone }}
     >
       <div className="mx-auto max-w-4xl">
-        {/* Eyebrow */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-        >
-          ◎ No commitment required
-        </motion.p>
-
         {/* Headline */}
         <motion.h1
           initial={{ opacity: 0, y: 28 }}
@@ -192,13 +181,7 @@ const Free4WeekPlan = () => {
         </motion.div>
 
         {/* 3-step grid */}
-        <div className="mb-16" style={{ borderTop: `1px solid ${T.hair}` }}>
-          <p
-            className="font-mono uppercase mt-8 mb-8"
-            style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.dim }}
-          >
-            ◎ How to get your free plan
-          </p>
+        <div className="mb-16 pt-8" style={{ borderTop: `1px solid ${T.hair}` }}>
           <motion.div
             initial="hidden"
             whileInView="show"
@@ -233,12 +216,6 @@ const Free4WeekPlan = () => {
 
         {/* Form */}
         <div className="max-w-2xl">
-          <p
-            className="font-mono uppercase mb-6"
-            style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.dim }}
-          >
-            ◎ Claim your free plan
-          </p>
           <form onSubmit={formik.handleSubmit} noValidate>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mb-4">
               <div>

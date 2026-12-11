@@ -36,9 +36,6 @@ export function Trainers() {
   return (
     <section className="px-6 py-20 md:px-12" style={{ background: T.ink, color: T.bone }}>
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono uppercase mb-4" style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}>
-          ◎ Coaching team
-        </p>
         <h2
           className="font-semibold mb-3"
           style={{

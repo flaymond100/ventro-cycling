@@ -67,21 +67,9 @@ const rise = {
 };
 
 // ── Shared pieces ─────────────────────────────────────────────────────────
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p
-      className="font-mono uppercase mb-4"
-      style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-    >
-      {children}
-    </p>
-  );
-}
-
-function SectionHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
+function SectionHeader({ title, intro }: { title: string; intro?: string }) {
   return (
     <>
-      <Eyebrow>◎ {eyebrow}</Eyebrow>
       <h2
         className="font-semibold"
         style={{
@@ -171,7 +159,6 @@ export default function InscydRemotePerformanceTestPage() {
           <div className="mb-8">
             <ThemedLogo name="inscyd" height={28} />
           </div>
-          <Eyebrow>◎ Certified INSCYD PPD test · Leipzig & remote</Eyebrow>
         </motion.div>
 
         <motion.h1
@@ -237,7 +224,6 @@ export default function InscydRemotePerformanceTestPage() {
           {/* 2 — What is INSCYD */}
           <section>
             <SectionHeader
-              eyebrow="The test"
               title="What INSCYD shows you"
               intro="INSCYD builds a full metabolic profile from a short, structured test. It shows how your aerobic and anaerobic systems work together, what limits your performance and how to train to improve it. Your results translate directly into personal training zones and fuelling guidance. Available for cycling and running."
             />
@@ -270,7 +256,7 @@ export default function InscydRemotePerformanceTestPage() {
 
           {/* 3 — Pricing */}
           <section id="pricing" className="scroll-mt-28">
-            <SectionHeader eyebrow="Pricing" title="One test. Clear answers." />
+            <SectionHeader title="One test. Clear answers." />
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -332,7 +318,7 @@ export default function InscydRemotePerformanceTestPage() {
 
           {/* 4 — How it works */}
           <section id="how-it-works">
-            <SectionHeader eyebrow="Process" title="How it works" />
+            <SectionHeader title="How it works" />
             <motion.div
               initial="hidden"
               whileInView="show"
@@ -364,7 +350,7 @@ export default function InscydRemotePerformanceTestPage() {
 
           {/* 5 — FAQ */}
           <section>
-            <SectionHeader eyebrow="Questions" title="FAQ" />
+            <SectionHeader title="FAQ" />
             <div className="mt-8" style={{ borderTop: `1px solid ${T.hair}` }}>
               {INSCYD_FAQ.map((item, idx) => {
                 const isOpen = openFaq === idx;
@@ -411,7 +397,6 @@ export default function InscydRemotePerformanceTestPage() {
 
           {/* 6 — Final CTA */}
           <section className="p-8 md:p-12" style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 12 }}>
-            <Eyebrow>◎ Ready when you are</Eyebrow>
             <h2
               className="font-semibold"
               style={{

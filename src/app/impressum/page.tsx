@@ -59,12 +59,6 @@ const Impressum = () => {
       style={{ background: T.ink, color: T.bone }}
     >
       <div className="mx-auto max-w-5xl">
-        <p
-          className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-        >
-          ◎ Legal
-        </p>
         <h1
           className="font-semibold mb-6"
           style={{

@@ -520,7 +520,7 @@ function Coach() {
           </motion.div>
 
           <motion.div variants={rise} className="mt-10">
-            <TextLink href="/about-us">More about Kosta</TextLink>
+            <TextLink href="/about-us">More about Kostiantyn</TextLink>
           </motion.div>
         </div>
       </div>
@@ -536,12 +536,10 @@ function NotAnApp() {
       label="Why a coach"
       title={
         <>
-          A coach is not an app.
-          <br />
-          <span style={{ color: t.gold }}>And not a PDF.</span>
+          A real coach is not another AI app.
         </>
       }
-      intro="Zwift and TrainingPeaks plans adapt to what you did. They can't see why. An algorithm sees a failed interval; I see five hours of sleep, a work trip or a hard group ride, and I change the week."
+      intro="Zwift and TrainingPeaks plans adapt to what you did, but they don't see the bigger picture. AI apps are using basic algorithms to give you what the model was trained for. A real coaching requires multidimensional analysis of the athelte, lifestyle and goals."
     >
       <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden md:grid-cols-2" style={TILES}>
         <Card tile>
@@ -551,8 +549,9 @@ function NotAnApp() {
           <ul className="mt-6 flex flex-col gap-4 text-[16px] leading-[1.55]" style={{ color: t.mist }}>
             {[
               "You race, or want to: road races, crits, gran fondos, long-course triathlon.",
-              "You have 6–12 hours a week, a job and a life.",
+              "You have 6–15 hours a week, a job and a life.",
               "You train with a power meter or smart trainer and want the numbers to mean something.",
+              "You want to have a support from the real coach."
             ].map((x) => (
               <li key={x} className="flex gap-3">
                 <span
@@ -574,7 +573,7 @@ function NotAnApp() {
             {[
               "You want the cheapest generic plan on the internet.",
               "You want motivation, not structure. I'll hold you accountable; I won't chase you.",
-              "You're looking for a PDF and a monthly invoice.",
+              "You're looking for unrealistic results",
             ].map((x) => (
               <li key={x} className="flex gap-3">
                 <span aria-hidden className="mt-[11px] h-px w-3 shrink-0" style={{ background: t.fog }} />
@@ -591,7 +590,7 @@ function NotAnApp() {
 // ── 03 Process ────────────────────────────────────────────────────────────
 function Process() {
   return (
-    <Section n="03" label="The process" title="Not a plan off a shelf. A system built around you." bg={t.graphite}>
+    <Section n="03" label="The process" title="The whole training system is built around you." bg={t.graphite}>
       {/* Testing on the bike and in the pool. */}
       <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
         <Figure photo={PHOTOS.testing} className="aspect-[4/3]">
@@ -644,9 +643,6 @@ function Plans() {
       <PlanCards className="mt-14" />
       <motion.div variants={rise} className="mt-10 flex flex-wrap items-center gap-6">
         <TextLink href="/plans-and-pricing">Compare plans</TextLink>
-        <span className="text-sm" style={{ color: t.fog }}>
-          3-month minimum, then monthly. All prices incl. VAT.
-        </span>
       </motion.div>
     </Section>
   );

@@ -98,14 +98,6 @@ const FormSection = () => {
       style={{ background: T.ink, color: T.bone }}
     >
       <div className="mx-auto max-w-2xl">
-        {/* Eyebrow */}
-        <p
-          className="font-mono uppercase mb-4"
-          style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-        >
-          ◎ Get in touch
-        </p>
-
         {/* Headline */}
         <h1
           className="font-semibold mb-10"

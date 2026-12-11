@@ -74,9 +74,6 @@ export function OurPrograms() {
       style={{ background: T.ink, marginBottom: homePage ? 0 : 40 }}
     >
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono uppercase mb-4" style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}>
-          ◎ Trainings
-        </p>
         <h2
           className="font-semibold mb-10"
           style={{

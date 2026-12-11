@@ -64,9 +64,6 @@ const Roster = () => {
   return (
     <section className="px-6 pb-24 pt-32 md:px-12" style={{ background: T.ink, color: T.bone }}>
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono uppercase mb-4" style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}>
-          ◎ Team coaching
-        </p>
         <h1
           className="font-semibold mb-6"
           style={{

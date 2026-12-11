@@ -137,14 +137,6 @@ const Testimonials = () => (
   >
     <div className="mx-auto max-w-6xl">
       <JsonLd data={reviewSchema} />
-      {/* Eyebrow */}
-      <p
-        className="font-mono uppercase mb-4"
-        style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.gold }}
-      >
-        ◎ Athlete stories
-      </p>
-
       {/* Headline */}
       <h1
         className="font-semibold mb-14"
