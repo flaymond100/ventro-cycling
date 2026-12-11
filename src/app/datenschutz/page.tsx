@@ -78,7 +78,7 @@ const SECTIONS = [
   },
   {
     title: "15. Kontakt für Datenschutzanfragen",
-    body: "Bei Fragen zur Erhebung, Verarbeitung oder Nutzung Ihrer personenbezogenen Daten sowie zur Ausübung Ihrer Rechte wenden Sie sich bitte an: contact@ventrocycling.com. Weitere Angaben zum Verantwortlichen finden Sie in unserem Impressum.",
+    body: "Bei Fragen zur Erhebung, Verarbeitung oder Nutzung Ihrer personenbezogenen Daten sowie zur Ausübung Ihrer Rechte wenden Sie sich bitte an: kostiantyn.garbar@prolog-cycling.com. Weitere Angaben zum Verantwortlichen finden Sie in unserem Impressum.",
   },
 ];
 
@@ -138,7 +138,7 @@ const Datenschutz = () => {
           <p className="text-sm leading-relaxed pb-2" style={{ color: T.mist }}>
             Verantwortlich für die Datenverarbeitung auf dieser Website ist
             Kostiantyn Garbar (Ventro Cycling Coaching). Kontakt:
-            contact@ventrocycling.com. Die vollständige Anschrift entnehmen Sie
+            kostiantyn.garbar@prolog-cycling.com. Die vollständige Anschrift entnehmen Sie
             bitte dem Impressum.
           </p>
         </div>

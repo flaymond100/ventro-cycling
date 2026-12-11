@@ -80,7 +80,7 @@ const schema = {
       "@type": ["SportsOrganization", "ProfessionalService"],
       "@id": ORG_ID,
       name: "Ventro Cycling Coaching",
-      email: "contact@ventrocycling.com",
+      email: "kostiantyn.garbar@prolog-cycling.com",
       url: "https://www.ventrocycling.com/",
       logo: LOGO,
       image: LOGO,

@@ -40,7 +40,7 @@ These are correctness bugs that cost you rankings right now. Almost all are triv
 | 0.12 | **`@context: "http://schema.org"`** + invalid props (`coach`, `keywords`) | `src/app/layout.tsx:51-68` | `https://schema.org`; drop `coach`/`keywords`; rename `founder`→`founders` (and add a Person node, see Phase 2) |
 | 0.13 | **NAP / social handle inconsistency** — schema says `instagram.com/ventrocoaching` + `kostiantyn.garbar@gmail.com`; footer says `instagram.com/ventro.cycling.coaching` + a Facebook page | `src/app/layout.tsx:55,67` & `src/components/footer.tsx:17-28` | Pick **one** canonical handle + one public business email; make them byte-for-byte identical everywhere |
 | 0.14 | **Missing `safari-pinned-tab.svg`** (404) + empty `name`/`short_name` in manifest | `src/app/layout.tsx:98`, `public/site.webmanifest` | Add the file or remove the `<link rel="mask-icon">`; fill in manifest name |
-| 0.15 | **Inconsistent contact email** (`info@nrc-team.com` vs `contact@ventrocycling.com`) | `src/app/terms-and-conditions/page.tsx:29,49,88` | Standardize on `contact@ventrocycling.com` |
+| 0.15 | **Inconsistent contact email** (`info@nrc-team.com` vs `kostiantyn.garbar@prolog-cycling.com`) | `src/app/terms-and-conditions/page.tsx:29,49,88` | Standardize on `kostiantyn.garbar@prolog-cycling.com` |
 | 0.16 | **No custom-domain `CNAME`** in repo (GitHub Pages can drop the domain on deploy) | `public/CNAME` | Add a `CNAME` file containing `www.ventrocycling.com` (verify www-vs-apex redirect in DNS) |
 
 **Verification after deploy:** run each page through Google's [Rich Results Test](https://search.google.com/test/rich-results) and URL Inspection in Search Console; resubmit the sitemap.

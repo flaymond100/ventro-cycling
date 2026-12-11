@@ -30,7 +30,7 @@ const TERMS = [
   },
   {
     title: "4. Termination of Contract",
-    body: "You may terminate your contract with us at any time by providing one month notice. Termination requests should be sent to contact@ventrocycling.com.",
+    body: "You may terminate your contract with us at any time by providing one month notice. Termination requests should be sent to kostiantyn.garbar@prolog-cycling.com.",
   },
   {
     title: "5. Health and Responsibility",
@@ -50,7 +50,7 @@ const TERMS = [
   },
   {
     title: "9. Contact Information",
-    body: "If you have questions about these terms or our services, contact us at contact@ventrocycling.com.",
+    body: "If you have questions about these terms or our services, contact us at kostiantyn.garbar@prolog-cycling.com.",
   },
 ];
 
@@ -89,7 +89,7 @@ const PRIVACY = [
   },
   {
     title: "9. Contact Us",
-    body: "Questions about privacy can be sent to contact@ventrocycling.com.",
+    body: "Questions about privacy can be sent to kostiantyn.garbar@prolog-cycling.com.",
   },
 ];
 

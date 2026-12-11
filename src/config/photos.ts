@@ -11,10 +11,16 @@
 export type Photo = { src: string; alt: string; position?: string };
 
 export const PHOTOS = {
+  // Wide crop for tablet and desktop (left side already fades to ink for the headline).
+  // Focal points for both hero crops are set with responsive classes in Hero (home.tsx).
   hero: {
-    src: "/image/France_Downhill_Kosta.webp",
-    alt: "Kostiantyn Garbar cornering hard on a descent during a road race",
-    position: "70% 30%",
+    src: "/image/hero-fit-wide.webp",
+    alt: "Kostiantyn Garbar taking an earlobe lactate sample from an NRC rider during a lab test",
+  },
+  // Portrait crop of the same shot, served below the md breakpoint.
+  heroMobile: {
+    src: "/image/hero-fit-portrait.webp",
+    alt: "Kostiantyn Garbar taking an earlobe lactate sample from an NRC rider during a lab test",
   },
   racing: {
     src: "/image/nrc_kosta.webp",
@@ -25,11 +31,6 @@ export const PHOTOS = {
     src: "/image/kosta-portrait.webp",
     alt: "Portrait of coach Kostiantyn Garbar in a Prolog Cycling Team sweater",
     position: "50% 15%",
-  },
-  descent: {
-    src: "/image/France_Downhill_Kosta.webp",
-    alt: "Kostiantyn Garbar descending at race pace",
-    position: "50% 40%",
   },
   testing: {
     src: "/image/inscyd-lactate-test.webp",

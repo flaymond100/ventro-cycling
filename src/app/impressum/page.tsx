@@ -121,7 +121,7 @@ const Impressum = () => {
             Kontakt
           </h2>
           <div className="text-sm leading-relaxed" style={{ color: T.mist }}>
-            E-Mail: contact@ventrocycling.com
+            E-Mail: kostiantyn.garbar@prolog-cycling.com
           </div>
         </div>
 

@@ -18,6 +18,7 @@ import { ThemedLogo } from "@/components/themed-logo";
 import { IntroCallButton } from "@/components/intro-call-button";
 import { PHOTOS, type Photo } from "@/config/photos";
 import { ATHLETES } from "@/config/athletes";
+import { APPS } from "@/config/apps";
 import { PlanCards } from "./prices";
 
 /**
@@ -60,7 +61,7 @@ const HERO = {
   h1a: "Apps adapt to your numbers.",
   h1b: "Ventro adapts to you.",
   body:
-    "Personal coaching from a sports director who still races. A plan built around your race and your week, adjusted every week by a coach who reads your rides and knows why they went the way they did.",
+    "Personal coaching from a sports director. A plan built around your life, adjusted based on the feedback. Only real person-to-person communication and training process.",
   proof: [
     { value: "50+", label: "Athletes coached since 2022" },
     { value: "Sports Director", label: "Prolog Cycling Team" },
@@ -192,7 +193,6 @@ function Section({
         variants={container}
         className="mx-auto max-w-[1200px]"
       >
-        <Eyebrow n={n} label={label} />
         <motion.h2
           variants={rise}
           className="mt-5 max-w-3xl font-semibold"
@@ -349,12 +349,17 @@ function Hero() {
       className="relative flex min-h-[92vh] flex-col justify-end overflow-hidden px-6 pb-12 pt-32 md:px-12 md:pb-16"
       style={{ background: INK, color: t.bone }}
     >
-      <motion.img
-        src={PHOTOS.hero.src}
-        alt={PHOTOS.hero.alt}
-        className="absolute inset-0 h-full w-full object-cover"
-        style={{ objectPosition: PHOTOS.hero.position, ...(reduce ? {} : { y, scale }) }}
-      />
+      {/* Portrait crop on phones, wide crop from md (768 px) up. */}
+      <picture>
+        <source media="(max-width: 767px)" srcSet={PHOTOS.heroMobile.src} />
+        <motion.img
+          src={PHOTOS.hero.src}
+          alt={PHOTOS.hero.alt}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_25%] md:object-[75%_30%]"
+          style={reduce ? undefined : { y, scale }}
+        />
+      </picture>
       {/* Warm-ink scrims: the only gradients the design system allows. */}
       <div
         aria-hidden
@@ -374,20 +379,6 @@ function Hero() {
         variants={container}
         className="relative z-10 mx-auto w-full max-w-[1200px]"
       >
-        <motion.p
-          variants={rise}
-          className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.1em]"
-          style={{ color: t.gold }}
-        >
-          <span aria-hidden className="relative flex h-2 w-2">
-            <span
-              className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60 motion-reduce:hidden"
-              style={{ background: t.gold }}
-            />
-            <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: t.gold }} />
-          </span>
-          {HERO.eyebrow}
-        </motion.p>
         <h1
           className="mt-6 max-w-5xl font-semibold"
           style={{ fontSize: "clamp(44px, 7vw, 96px)", lineHeight: 0.98, letterSpacing: "-0.015em" }}
@@ -514,7 +505,7 @@ function Coach() {
             <p>
               I still race, including the Gran Fondo World Championships and the European Championships, and I test
               every idea on myself first. By day I&apos;m a software engineer, so data is my home ground. As an
-              INSCYD-certified coach, I measure what limits you before I write a single session.
+              INSCYD-certified coach, I can perform lactate testing, interpreter results and apply it in practice.
             </p>
             <p>I keep my roster small on purpose. You work with me directly, from the first test to race day.</p>
           </motion.div>
@@ -536,7 +527,7 @@ function NotAnApp() {
       label="Why a coach"
       title={
         <>
-          A real coach is not another AI app.
+          <span style={{ color: t.gold }}>A real coach,</span> <br/> not another AI app.
         </>
       }
       intro="Zwift and TrainingPeaks plans adapt to what you did, but they don't see the bigger picture. AI apps are using basic algorithms to give you what the model was trained for. A real coaching requires multidimensional analysis of the athelte, lifestyle and goals."
@@ -627,6 +618,61 @@ function Process() {
         </div>
       </div>
     </Section>
+  );
+}
+
+// ── Works with ────────────────────────────────────────────────────────────
+// Logo wall of the apps and devices athletes already use. Monochrome until
+// hover, so a dozen brand colours don't fight the single gold accent.
+function WorksWith() {
+  return (
+    <section
+      className="px-6 py-20 md:px-12 md:py-24"
+      style={{ background: t.ink, color: t.bone, borderTop: `1px solid ${t.steel}` }}
+    >
+      <motion.div
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={container}
+        className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.4fr]"
+      >
+        <div>
+          <motion.h2
+            variants={rise}
+            className="font-semibold"
+            style={{ fontSize: "clamp(28px, 3.2vw, 40px)", lineHeight: 1.08, letterSpacing: "-0.012em" }}
+          >
+            <AccentTitle text="Your Apps, Your Devices. One Coach." />
+          </motion.h2>
+          <motion.p
+            variants={rise}
+            className="mt-5 max-w-md text-[16px] leading-[1.65] md:text-[17px]"
+            style={{ color: t.mist }}
+          >
+            Sessions are delivered in TrainingPeaks and sync to your bike computer or indoor-training app. Your rides,
+            sleep and recovery data come back to me from whatever you already use.
+          </motion.p>
+        </div>
+
+        <motion.ul variants={container} className="grid grid-cols-4 gap-4 sm:grid-cols-6 md:gap-5" aria-label="Works with">
+          {APPS.map(({ slug, name }) => (
+            <motion.li key={slug} variants={rise} className="flex justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/image/apps/${slug}.webp`}
+                alt={name}
+                loading="lazy"
+                width={64}
+                height={64}
+                className="h-14 w-14 rounded-[22%] opacity-70 grayscale transition duration-300 hover:scale-105 hover:opacity-100 hover:grayscale-0 md:h-16 md:w-16"
+                style={{ border: `1px solid ${t.steel}` }}
+              />
+            </motion.li>
+          ))}
+        </motion.ul>
+      </motion.div>
+    </section>
   );
 }
 
@@ -792,7 +838,6 @@ export function FinalCta() {
         >
           <div aria-hidden className="absolute inset-0" style={GRID} />
           <div className="relative">
-            <Eyebrow n="08" label="Next step" />
             <motion.h2
               variants={rise}
               className="mt-5 max-w-3xl font-semibold"
@@ -829,6 +874,7 @@ function Home() {
       <Coach />
       <NotAnApp />
       <Process />
+      <WorksWith />
       <Plans />
       <Athletes />
       <TeamAndRaces />

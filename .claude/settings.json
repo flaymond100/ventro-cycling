@@ -38,7 +38,8 @@
       "Bash(file *.woff2)",
       "Bash(grep -n \"<Section\\\\b\\\\|<Section$\\\\|  n=\\\\|label=\\\\\"\" src/app/home.tsx)",
       "Bash(python3 -)",
-      "Bash(grep -v \"^--$\")"
+      "Bash(grep -v \"^--$\")",
+      "Bash(sips -g pixelWidth -g pixelHeight /private/tmp/claude-501/-Users-prln255-ventro-cycling/3446a10f-61d5-48f6-9fa8-73f3c4bc56e2/images/*.jpg)"
     ]
   }
 }

@@ -35,7 +35,7 @@ const BIO = [
 const PHOTOS = [
   { label: "Racing", ...SITE_PHOTOS.racing },
   { label: "Testing", ...SITE_PHOTOS.swimTesting },
-  { label: "Descending", ...SITE_PHOTOS.descent },
+  { label: "Lab Test", ...SITE_PHOTOS.testing },
 ];
 
 const FOR = [
