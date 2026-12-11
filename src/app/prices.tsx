@@ -50,16 +50,16 @@ const TIERS: Tier[] = [
     name: "Core",
     price: formatEuro(PRICE_CORE),
     headline: "Structure that fits your week.",
-    tagline: "For committed riders who want a real plan and a coach who checks in.",
+    tagline: "For committed riders who want a real plan and a real coach who checks in.",
     features: [
       "Onboarding call and goal setting",
-      "Weekly plan, written every Friday for the week ahead",
-      "Zones from a field test or your last INSCYD PPD test",
+      "Weekly plan, written every Friday for the week or 2 weeks ahead",
+      "Zones from a FTP test or your last INSCYD test",
       "Feedback on key sessions",
       "Check-in video call every 3 months",
-      "Chat support, reply within 24 hours",
+      "What's app/Telegram support, reply within 24 hours",
       "Up to 3 target events per season, each with a 30-min race-week briefing",
-      `INSCYD PPD test at the client price (${formatEuro(INSCYD_PRICE_CORE_CLIENT)})`,
+      // `INSCYD PPD test at the client price (${formatEuro(INSCYD_PRICE_CORE_CLIENT)})`,
     ],
     cta: "Start with Core",
   },
@@ -68,16 +68,16 @@ const TIERS: Tier[] = [
     name: "Performance",
     price: formatEuro(PRICE_PERFORMANCE),
     headline: "For riders who race.",
-    tagline: "For competitive men and women with a race calendar.",
+    tagline: "For competitive men and women who are aiming for high results.",
     features: [
       "Everything in Core, plus:",
       "Plan adjusted during the week when fatigue, illness or life changes things",
       "Full season plan with unlimited target events",
       "Pacing and fuelling plan for each A-race, plus a post-race debrief",
       "1 video call per month",
-      "Chat reply within 4 hours on working days",
+      "Chat reply within 2-4 hours",
       "INSCYD PPD test every 6 months included",
-      "Strength and mobility block",
+      // "Strength and mobility block",
     ],
     cta: "Start Performance",
     featured: true,
@@ -93,10 +93,11 @@ const TIERS: Tier[] = [
     features: [
       "Everything in Performance, plus:",
       "Multisport: swim, bike, run, or cycling plus running",
+      "Possibility for a private 1-on-1 training camps",
       "Plan built around business travel, family weeks and hotel gyms, re-planned the same day",
       "Direct WhatsApp line",
-      "Monthly video call, up to 3 per month when needed",
-      "INSCYD PPD test every 4 months included",
+      "Monthly video calls, up to 3 per month when needed",
+      "INSCYD PPD test every 3 months included",
       "Pacing, fuelling and gear/position review for key races",
       "Priority scheduling for in-person testing in Leipzig",
     ],
@@ -327,12 +328,7 @@ export function Prices() {
             <PlanCards />
           </motion.div>
 
-          {/* Terms */}
-          {/* TODO: Kosta confirm VAT/Kleinunternehmer wording */}
-          <p className="mt-8 max-w-3xl text-sm leading-relaxed" style={{ color: T.dim }}>
-            3-month minimum, then cancel monthly. Pay 12 months upfront and get 1 month free. All prices in EUR
-            incl. VAT.
-          </p>
+         
         </div>
       </section>
 

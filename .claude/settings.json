@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git log *)",
+      "Bash(grep -iE \"playwright|next$\")",
+      "Read(//Users/prln255/Library/Caches/ms-playwright/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap\")",
+      "Bash(npx next *)",
+      "Bash(node probe.mjs)",
+      "Bash(node segs.mjs http://localhost:3456/ a-dl 1440 light 1800)",
+      "Bash(node segs.mjs http://localhost:3456/ a-m 390 light 2400)",
+      "Bash(node segs.mjs http://localhost:3456/ a-dd 1440 dark 1800)",
+      "Bash(xargs sed -i '' -E 's/letterSpacing: \"-0\\\\.045em\"/letterSpacing: \"-0.03em\"/g; s/letterSpacing: \"-0\\\\.04em\"/letterSpacing: \"-0.028em\"/g; s/letterSpacing: \"-0\\\\.035em\"/letterSpacing: \"-0.024em\"/g; s/letterSpacing: \"-0\\\\.03em\"/letterSpacing: \"-0.02em\"/g')",
+      "Bash(node console.mjs)",
+      "Bash(node segs.mjs http://localhost:3456/ c-dl 1440 light 1800)",
+      "Bash(node segs.mjs http://localhost:3456/ c-m 390 light 2400)",
+      "Bash(node segs.mjs http://localhost:3456/ c-dd 1440 dark 1800)",
+      "Bash(xargs sed -i '' -E 's/letterSpacing: \"-0\\\\.028em\"/letterSpacing: \"-0.015em\"/g; s/letterSpacing: \"-0\\\\.02\\(4|5\\)em\"/letterSpacing: \"-0.012em\"/g')",
+      "Bash(sed -i '' 's/letter-spacing: -0.024em;/letter-spacing: -0.012em;/' src/app/globals.css)",
+      "Bash(sed -i '' 's/fontSize: \"clamp\\(44px, 7vw, 96px\\)\", lineHeight: 0.98, letterSpacing: \"-0.02em\"/fontSize: \"clamp\\(44px, 7vw, 96px\\)\", lineHeight: 0.98, letterSpacing: \"-0.015em\"/' src/app/home.tsx)",
+      "Bash(curl -s -o /dev/null -w \"home %{http_code}\\\\n\" http://localhost:3456/)",
+      "Bash(curl -s -o /dev/null -w \"about %{http_code}\\\\n\" http://localhost:3456/about-us)",
+      "Bash(grep -v \"^\\\\s*$\")",
+      "Bash(pkill -f \"next dev -p 3456\")",
+      "Bash(ls -la /private/tmp/claude-501/-Users-prln255-ventro-cycling/2617bdb6-6323-4108-a52b-e2776e2e2530/images/ 2>&1; ls -t ~/Downloads | head -8; echo ---; grep -n \"src=\\\\|PHOTOS\\\\.\\\\|\\\\.webp\\\\|\\\\.jpg\\\\|\\\\.png\" src/app/about-us/page.tsx src/components/about-me.tsx | head -30; echo ---; grep -rn \"about-me\\\\|AboutMe\" src --include=*.tsx | grep import)",
+      "Read(//Users/prln255/Downloads/**)",
+      "Bash(git fetch *)",
+      "Bash(gh pr *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(gh run *)",
+      "Bash(grep -vE \"^\\\\s*$\")",
+      "Bash(node -p \"require\\('next/package.json'\\).version\")",
+      "Bash(curl -sf -o outfit-latin.woff2 \"https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2\")",
+      "Bash(curl -sf -o dm-sans-latin.woff2 \"https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2\")",
+      "Bash(curl -sf -o jetbrains-mono-latin.woff2 \"https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2\")",
+      "Bash(file *.woff2)"
+    ]
+  }
+}
