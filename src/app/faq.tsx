@@ -22,7 +22,7 @@ export const FAQS = [
   },
   {
     title: "Can I do the INSCYD test outside Leipzig?",
-    desc: "Yes. The remote protocol runs on your own power meter or smart trainer.",
+    desc: "Yes. The INSCYD PPD test (€179) runs remotely on your own power meter or smart trainer. Only the lactate test (€299) is in Leipzig.",
   },
   {
     title: "Do you coach triathlon?",

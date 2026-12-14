@@ -14,7 +14,7 @@ import {
   PRICE_PERFORMANCE,
   INSCYD_PRICE_CORE_CLIENT,
 } from "@/config/pricing";
-import { INSCYD_TEST, formatEuro } from "@/config/inscyd";
+import { INSCYD_TESTS, formatEuro } from "@/config/inscyd";
 import { IntroCallButton } from "@/components/intro-call-button";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
@@ -371,7 +371,7 @@ export function Prices() {
               className="font-mono uppercase"
               style={{ fontSize: 12, letterSpacing: "0.1em", color: T.gold }}
             >
-              INSCYD PPD test
+              INSCYD testing
             </motion.p>
             <motion.h2
               variants={rise as any}
@@ -381,8 +381,8 @@ export function Prices() {
               Your FTP is one number. The test shows the whole engine.
             </motion.h2>
             <motion.p variants={rise as any} className="mt-6 leading-[1.55]" style={{ color: T.mist, fontSize: 17 }}>
-              VO2max, VLamax, FatMax and your real threshold, measured in Leipzig or remotely on your own power
-              meter. You leave with precise zones and a clear answer to &ldquo;what should I train next?&rdquo;
+              VO2max, VLamax, FatMax and your real threshold, measured remotely with a power test on your own power
+              meter, or with a lactate test in Leipzig. You leave with precise zones and a clear answer to &ldquo;what should I train next?&rdquo;
             </motion.p>
           </div>
 
@@ -392,35 +392,49 @@ export function Prices() {
             style={{ background: T.ink, border: `1px solid ${T.steel}`, borderRadius: 12 }}
           >
             <div>
-              <div className="flex items-baseline gap-2">
-                <span className="font-mono" style={{ fontSize: 44, fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1 }}>
-                  {formatEuro(INSCYD_TEST.price)}
-                </span>
-                <span className="font-mono" style={{ fontSize: 13, color: T.dim }}>
-                  one-off
-                </span>
-              </div>
-              <ul className="mt-8 flex flex-col gap-3 text-[15px] leading-[1.5]" style={{ color: T.mist }}>
+              <ul className="flex flex-col gap-6">
+                {INSCYD_TESTS.map((test) => (
+                  <li key={test.name} className="flex items-end justify-between gap-4">
+                    <div>
+                      <p className="font-semibold" style={{ fontSize: 17 }}>
+                        {test.name}
+                      </p>
+                      <p className="mt-1 font-mono" style={{ fontSize: 13, color: T.dim }}>
+                        {test.short}
+                      </p>
+                    </div>
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-mono" style={{ fontSize: 40, fontWeight: 500, letterSpacing: "-0.02em", lineHeight: 1 }}>
+                        {formatEuro(test.price)}
+                      </span>
+                      <span className="font-mono" style={{ fontSize: 13, color: T.dim }}>
+                        one-off
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-10 flex flex-col gap-3 text-[15px] leading-[1.5]" style={{ color: T.mist }}>
                 <li className="flex justify-between gap-4" style={{ borderBottom: `1px solid ${T.steel}`, paddingBottom: 12 }}>
                   <span>Core clients</span>
-                  <span className="font-mono">{formatEuro(INSCYD_PRICE_CORE_CLIENT)}</span>
+                  <span className="font-mono">Lactate test {formatEuro(INSCYD_PRICE_CORE_CLIENT)}</span>
                 </li>
                 <li className="flex justify-between gap-4" style={{ borderBottom: `1px solid ${T.steel}`, paddingBottom: 12 }}>
                   <span>Performance</span>
-                  <span className="font-mono">Every 6 months, included</span>
+                  <span className="font-mono">PPD every 6 months, included</span>
                 </li>
                 <li className="flex justify-between gap-4">
                   <span>PRO</span>
-                  <span className="font-mono">Every 4 months, included</span>
+                  <span className="font-mono">PPD every 4 months, included</span>
                 </li>
               </ul>
             </div>
             <Link
-              href="/inscyd-remote-performance-test"
+              href="/inscyd-remote-performance-test#pricing"
               className="group mt-10 inline-flex h-12 items-center justify-center gap-2 self-start rounded-lg px-7 text-sm font-semibold"
               style={{ border: `1px solid ${T.steel}`, color: T.bone }}
             >
-              Book your test
+              Choose Your Test
               <ArrowRight size={16} strokeWidth={2} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>

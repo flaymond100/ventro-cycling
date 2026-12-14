@@ -42,7 +42,9 @@
       "Bash(sips -g pixelWidth -g pixelHeight /private/tmp/claude-501/-Users-prln255-ventro-cycling/3446a10f-61d5-48f6-9fa8-73f3c4bc56e2/images/*.jpg)",
       "Bash(sips -g pixelWidth -g pixelHeight public/image/kosta-portrait.webp public/image/nrc_kosta.webp)",
       "Bash(cwebp -quiet -q 80 -resize 1400 0 -metadata none /private/tmp/claude-501/-Users-prln255-ventro-cycling/60da4393-b65f-4c5d-826c-fa96d25d316c/images/1.jpg -o public/image/kosta-team-director.webp)",
-      "Bash(sips -g pixelWidth -g pixelHeight public/image/kosta-team-director.webp)"
+      "Bash(sips -g pixelWidth -g pixelHeight public/image/kosta-team-director.webp)",
+      "Bash(git check-ignore *)",
+      "Bash(npx eslint *)"
     ]
   }
 }

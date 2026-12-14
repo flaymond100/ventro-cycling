@@ -12,7 +12,7 @@ import {
   HeartPulse,
   Mountain,
 } from "lucide-react";
-import { INSCYD_CHECKOUT_HREF, INSCYD_FAQ, INSCYD_TEST, formatEuro } from "@/config/inscyd";
+import { INSCYD_FAQ, INSCYD_LACTATE_TEST, INSCYD_PPD_TEST, formatEuro } from "@/config/inscyd";
 import { INSCYD_PRICE_CORE_CLIENT } from "@/config/pricing";
 import { ThemedLogo } from "@/components/themed-logo";
 import { PHOTOS } from "@/config/photos";
@@ -38,7 +38,6 @@ const MARKERS = [
 ];
 
 const INCLUDED = [
-  "Lactate- or power-based protocol, in Leipzig or remotely on your own power meter",
   "VO2max, VLamax, FatMax and anaerobic threshold",
   "Carb and fat use in every zone, for fuelling",
   "Precise training zones, loaded straight into your plan",
@@ -53,6 +52,21 @@ const STEPS = [
     code: "04",
     title: "Get your results",
     body: "Profile, zones and fuelling guidance, plus a 45-minute debrief.",
+  },
+];
+
+const TEST_OPTIONS = [
+  {
+    test: INSCYD_PPD_TEST,
+    label: "Book PPD Test",
+    body: "Power-based protocol on your own power meter or smart trainer. Do it from anywhere.",
+    note: "Included in Performance and PRO.",
+  },
+  {
+    test: INSCYD_LACTATE_TEST,
+    label: "Book Lactate Test",
+    body: "Power plus blood-lactate samples, in person with me in Leipzig.",
+    note: `${formatEuro(INSCYD_PRICE_CORE_CLIENT)} for Core clients.`,
   },
 ];
 
@@ -187,7 +201,7 @@ export default function InscydRemotePerformanceTestPage() {
           className="max-w-3xl text-lg leading-relaxed"
           style={{ color: T.mist }}
         >
-          The INSCYD Power Performance Decoder measures your VO2max, VLamax, FatMax and real threshold, in Leipzig or remotely on your own power meter. You leave with precise zones and a clear answer to "what should I train next?"
+          INSCYD measures your VO2max, VLamax, FatMax and real threshold: remotely with a power test on your own power meter, or with a lactate test in Leipzig. You leave with precise zones and a clear answer to "what should I train next?"
         </motion.p>
 
         <motion.div
@@ -197,8 +211,8 @@ export default function InscydRemotePerformanceTestPage() {
           className="mt-8 flex flex-wrap gap-3"
         >
           <CtaLink
-            href={INSCYD_CHECKOUT_HREF}
-            label={`Book your test · ${formatEuro(INSCYD_TEST.price)}`}
+            href="#pricing"
+            label={`Book Your Test · From ${formatEuro(INSCYD_PPD_TEST.price)}`}
             primary
           />
           <CtaLink href="#how-it-works" label="How it works" />
@@ -256,63 +270,80 @@ export default function InscydRemotePerformanceTestPage() {
 
           {/* 3 — Pricing */}
           <section id="pricing" className="scroll-mt-28">
-            <SectionHeader title="One test. Clear answers." />
+            <SectionHeader title="Two Ways to Test. Clear Answers." />
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={container}
+              className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2"
+            >
+              {TEST_OPTIONS.map(({ test, label, body, note }) => (
+                <motion.div
+                  key={test.name}
+                  variants={rise as any}
+                  className="flex flex-col justify-between gap-6 p-6 md:p-10"
+                  style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 12 }}
+                >
+                  <div>
+                    <p
+                      className="font-mono uppercase"
+                      style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.dim }}
+                    >
+                      {test.short}
+                    </p>
+                    <h3
+                      className="mt-3 font-semibold"
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontSize: 22,
+                        letterSpacing: "-0.02em",
+                        color: T.bone,
+                      }}
+                    >
+                      {test.name}
+                    </h3>
+                    <p
+                      className="mt-4 font-mono"
+                      style={{ fontSize: 48, fontWeight: 500, letterSpacing: "-0.02em", color: T.gold, lineHeight: 1 }}
+                    >
+                      {formatEuro(test.price)}
+                    </p>
+                    <p className="mt-4 text-sm leading-relaxed" style={{ color: T.mist }}>
+                      {body}
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed" style={{ color: T.mist }}>
+                      {note}
+                    </p>
+                    {/* TODO: Kostiantyn confirm VAT/Kleinunternehmer wording */}
+                    <p className="mt-3 text-xs leading-relaxed" style={{ color: T.dim }}>
+                      Incl. VAT. One-off payment, no subscription.
+                    </p>
+                  </div>
+                  <CtaLink
+                    href={test.checkoutHref}
+                    label={label}
+                    primary
+                    className="w-full sm:w-auto sm:self-start"
+                  />
+                </motion.div>
+              ))}
+            </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: [0.2, 0.7, 0.2, 1] }}
-              className="mt-10 grid grid-cols-1 gap-8 p-6 md:grid-cols-2 md:p-10"
-              style={{
-                background: T.char,
-                border: `1px solid ${T.hair}`,
-                borderRadius: 12,
-              }}
+              className="mt-6 p-6 md:p-10"
+              style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 12 }}
             >
-              <div className="flex flex-col justify-between gap-6">
-                <div>
-                  <h3
-                    className="font-semibold"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: 22,
-                      letterSpacing: "-0.02em",
-                      color: T.bone,
-                    }}
-                  >
-                    {INSCYD_TEST.name}
-                  </h3>
-                  <p
-                      className="mt-4 font-mono"
-                    style={{ fontSize: 48, fontWeight: 500, letterSpacing: "-0.02em", color: T.gold, lineHeight: 1 }}
-                  >
-                    {formatEuro(INSCYD_TEST.price)}
-                  </p>
-                  <p className="mt-4 text-sm leading-relaxed" style={{ color: T.mist }}>
-                    <span className="font-mono">{formatEuro(INSCYD_PRICE_CORE_CLIENT)}</span> for Core clients.
-                    Included in Performance (every 6 months) and PRO (every 4 months).
-                  </p>
-                  {/* TODO: Kostiantyn confirm VAT/Kleinunternehmer wording */}
-                  <p className="mt-3 text-xs leading-relaxed" style={{ color: T.dim }}>
-                    Incl. VAT. One-off payment, no subscription.
-                  </p>
-                </div>
-                <CtaLink
-                  href={INSCYD_CHECKOUT_HREF}
-                  label="Book your test"
-                  primary
-                  className="w-full sm:w-auto sm:self-start"
-                />
-              </div>
-              <div>
-                <p
-                  className="mb-5 font-mono uppercase"
-                  style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.dim }}
-                >
-                  What's included
-                </p>
-                <CheckList items={INCLUDED} />
-              </div>
+              <p
+                className="mb-5 font-mono uppercase"
+                style={{ fontSize: 10.5, letterSpacing: "0.18em", color: T.dim }}
+              >
+                Included in both tests
+              </p>
+              <CheckList items={INCLUDED} />
             </motion.div>
           </section>
 
@@ -411,7 +442,7 @@ export default function InscydRemotePerformanceTestPage() {
             <p className="mt-3 max-w-2xl text-base leading-relaxed" style={{ color: T.mist }}>
               Book your first INSCYD test and get a training plan built on your physiology.
             </p>
-            <CtaLink href={INSCYD_CHECKOUT_HREF} label="Book your test" primary className="mt-6" />
+            <CtaLink href="#pricing" label="Choose Your Test" primary className="mt-6" />
           </section>
         </div>
       </div>

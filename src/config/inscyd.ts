@@ -1,28 +1,43 @@
-// Central config for the INSCYD test — single source of truth for the pricing
-// page, its JSON-LD and checkout link.
+// Central config for the INSCYD tests — single source of truth for the pricing
+// page, its JSON-LD and checkout links.
 //
-// Payment happens via a one-off Stripe Payment Link (no subscription). The link
-// URL is injected from the build environment.
+// Two tests:
+//   PPD (Power Performance Decoder) — power-based, done remotely on the
+//     athlete's own power meter or smart trainer. Included in Performance and PRO.
+//   Lactate test — blood-lactate protocol, in person in Leipzig.
 //
-// STRIPE PLACEHOLDER — Kosta: create one one-off €299 Stripe Price + Payment
-// Link for the test and set the URL in .env (NEXT_PUBLIC_STRIPE_LINK_INSCYD).
-// Core clients pay €229 (promotion code); Performance and PRO have it included. Set the Payment
-// Link's confirmation page to redirect to /contact/ so the athlete can agree a
-// date after paying.
+// Payment happens via one-off Stripe Payment Links (no subscription). The link
+// URLs are injected from the build environment.
+//
+// STRIPE PLACEHOLDER — Kosta: create one one-off Stripe Price + Payment Link
+// per test and set the URLs in .env:
+//   PPD test      €179 -> NEXT_PUBLIC_STRIPE_LINK_INSCYD_PPD
+//   Lactate test  €299 -> NEXT_PUBLIC_STRIPE_LINK_INSCYD (Core clients pay €229
+//                         via a promotion code)
+// Set each Payment Link's confirmation page to redirect to /contact/ so the
+// athlete can agree a date after paying.
 
 import { PAYMENT_FALLBACK_PATH } from "./pricing";
 
 export const INSCYD_CURRENCY = "EUR";
 
-export const INSCYD_TEST = {
+// Fall back to the contact page until a Payment Link is configured, so the
+// CTA is never a dead link.
+export const INSCYD_PPD_TEST = {
   name: "INSCYD PPD test",
-  price: 299,
+  short: "Power test, remote",
+  price: 179,
+  checkoutHref: process.env.NEXT_PUBLIC_STRIPE_LINK_INSCYD_PPD || PAYMENT_FALLBACK_PATH,
 };
 
-// Fall back to the contact page until the Payment Link is configured, so the
-// CTA is never a dead link.
-export const INSCYD_CHECKOUT_HREF =
-  process.env.NEXT_PUBLIC_STRIPE_LINK_INSCYD || PAYMENT_FALLBACK_PATH;
+export const INSCYD_LACTATE_TEST = {
+  name: "INSCYD lactate test",
+  short: "Lactate test, in Leipzig",
+  price: 299,
+  checkoutHref: process.env.NEXT_PUBLIC_STRIPE_LINK_INSCYD || PAYMENT_FALLBACK_PATH,
+};
+
+export const INSCYD_TESTS = [INSCYD_PPD_TEST, INSCYD_LACTATE_TEST];
 
 export function formatEuro(amount: number): string {
   return Number.isInteger(amount) ? `€${amount}` : `€${amount.toFixed(2)}`;
@@ -32,13 +47,18 @@ export function formatEuro(amount: number): string {
 // in the client component.
 export const INSCYD_FAQ = [
   {
+    question: "What's the difference between the two tests?",
+    answer:
+      "The PPD test is power-based: you ride a short protocol on your own power meter or smart trainer, wherever you live. The lactate test adds blood-lactate samples taken during the test, in person with me in Leipzig. Both give you your metabolic profile, training zones and a debrief.",
+  },
+  {
     question: "Do I need to be coached by you?",
     answer:
-      "No. The test is open to everyone for €299. Core clients pay €229, and it's included in Performance (every 6 months) and PRO (every 4 months).",
+      "No. Both tests are open to everyone: the PPD test is €179 and the lactate test is €299. Core clients pay €229 for the lactate test. A PPD test is included in Performance and PRO.",
   },
   {
     question: "Can I do the test outside Leipzig?",
-    answer: "Yes. The remote protocol runs on your own power meter or smart trainer.",
+    answer: "Yes. The PPD test runs remotely on your own power meter or smart trainer. Only the lactate test is in Leipzig.",
   },
   {
     question: "How often should I test?",

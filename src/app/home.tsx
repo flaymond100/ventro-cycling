@@ -122,8 +122,8 @@ const RESOURCES = [
   },
   {
     label: "Testing",
-    title: "INSCYD PPD test",
-    body: "VO2max, VLamax, FatMax and your real threshold, in Leipzig or remote.",
+    title: "INSCYD testing",
+    body: "VO2max, VLamax, FatMax and your real threshold: remote power test or lactate test in Leipzig.",
     href: "/inscyd-remote-performance-test",
   },
 ];
