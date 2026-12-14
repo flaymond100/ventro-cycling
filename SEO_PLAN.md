@@ -58,7 +58,7 @@ Every subpage title is a bare word with no brand or keyword. Fix the pattern glo
 |-------|---------------|-----------------|
 | `/` | Ventro Cycling Coaching \| Personal Online Cycling Coach & Training Plans (72) | Personal Online & Remote Cycling Coaching \| Ventro |
 | `/about-us` | About (5) | About Ventro \| Meet Coach Kostiantyn Garbar |
-| `/plans-and-pricing` | Plans and Pricing (18) | Cycling Coaching Plans & Pricing \| Ventro |
+| `/plans-and-pricing` | Plans and Pricing (18) | Coaching Plans & Pricing \| Ventro |
 | `/testimonials` | Testimonials (12) | Cyclist Reviews & FTP Gains \| Ventro Testimonials |
 | `/contact` | Contact Us (20) | Contact Ventro Cycling Coaching \| Start Today |
 | `/ftp-calculator` | FTP Calculator (13) | FTP Calculator — Cycling Power & W/kg \| Ventro |
@@ -108,7 +108,7 @@ This is where new traffic comes from. Target **winnable long-tail**, build topic
 - **Coaching hub:** home → discipline plan pages (gran fondo / TT / triathlon / Zwift / endurance) → plans-and-pricing.
 - Add 3–5 contextual in-body links per long-form page (currently links live only in nav/footer/CTAs).
 - **Surface orphaned pages** — add **Team Coaching** and **About** to the navbar/footer (`src/components/navbar.tsx:18`).
-- **Enrich anchor text** — replace generic "See Plans" with "View Coaching Packages" / "Cycling Coaching Plans".
+- **Enrich anchor text** — replace generic "See Plans" with "View Coaching Packages" / "Coaching Plans".
 
 ### Content quality / E‑E‑A‑T
 - Homepage is thin (~220 words) — add a "Why Ventro" + "How it works" section (aim 600+ words).
