@@ -98,10 +98,10 @@ const AboutUs = () => (
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={SITE_PHOTOS.portrait.src}
-          alt={SITE_PHOTOS.portrait.alt}
+          src={SITE_PHOTOS.teamDirector.src}
+          alt={SITE_PHOTOS.teamDirector.alt}
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: SITE_PHOTOS.portrait.position }}
+          style={{ objectPosition: SITE_PHOTOS.teamDirector.position }}
         />
       </motion.figure>
 
