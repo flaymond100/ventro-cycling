@@ -27,6 +27,11 @@ export const STRIPE_LINK_PERFORMANCE =
 // public price anywhere: page, meta, schema or alt text.
 export const PRO_APPLICATION_PATH = "/pro-application/";
 
+// PRO capacity, shown as a "2/4 Spots Left" label on the PRO card.
+// Update PRO_SPOTS_LEFT by hand when an athlete joins or leaves.
+export const PRO_SPOTS_TOTAL = 4;
+export const PRO_SPOTS_LEFT = 2;
+
 // Fallback used until a Payment Link is configured, so the CTA is never a dead
 // link. Once the env vars are set, the Stripe checkout takes over.
 export const PAYMENT_FALLBACK_PATH = "/contact/";

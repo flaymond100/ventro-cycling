@@ -7,6 +7,8 @@ import {
   STRIPE_LINK_CORE,
   STRIPE_LINK_PERFORMANCE,
   PRO_APPLICATION_PATH,
+  PRO_SPOTS_LEFT,
+  PRO_SPOTS_TOTAL,
   PAYMENT_FALLBACK_PATH,
   PRICE_CORE,
   PRICE_PERFORMANCE,
@@ -23,6 +25,7 @@ const T = {
   bone: "var(--fg)",
   mist: "var(--fg-2)",
   gold: "var(--accent)",
+  alert: "var(--alert)",
   dim: "var(--muted)",
   hair: "var(--line)",
 };
@@ -42,6 +45,7 @@ type Tier = {
   cta: string;
   featured?: boolean;
   badge?: string;
+  badgeTone?: "accent" | "alert"; // default accent (gold)
 };
 
 const TIERS: Tier[] = [
@@ -89,7 +93,7 @@ const TIERS: Tier[] = [
     price: null,
     priceLabel: "By application",
     headline: "Your coach, on call.",
-    tagline: "For athletes with a business, a family and big goals. Max 4 athletes.",
+    tagline: `For athletes with a business, a family and big goals. Max ${PRO_SPOTS_TOTAL} athletes.`,
     features: [
       "Everything in Performance, plus:",
       "Possibility for a private 1-on-1 training camps",
@@ -101,6 +105,8 @@ const TIERS: Tier[] = [
       "Pacing, fuelling and gear/position review for key races",
     ],
     cta: "Apply for PRO",
+    badge: PRO_SPOTS_LEFT > 0 ? `${PRO_SPOTS_LEFT}/${PRO_SPOTS_TOTAL} Spots Left` : "Waiting List",
+    badgeTone: "alert",
   },
 ];
 
@@ -174,7 +180,7 @@ function TierCta({ id, featured, label }: { id: Tier["id"]; featured?: boolean; 
 }
 
 function TierCard({ tier }: { tier: Tier }) {
-  const { name, price, priceLabel, headline, tagline, features, cta, featured, badge } = tier;
+  const { name, price, priceLabel, headline, tagline, features, cta, featured, badge, badgeTone } = tier;
 
   return (
     <motion.div
@@ -189,14 +195,33 @@ function TierCard({ tier }: { tier: Tier }) {
         <h3 className="font-semibold" style={{ fontSize: 22, letterSpacing: "-0.02em", color: T.bone }}>
           {name}
         </h3>
-        {badge && (
+        {badge && badgeTone === "alert" ? (
+          // Scarcity pill: the PRO selling point, so it gets a red tint, border and a live dot.
           <span
-            className="font-mono uppercase"
-            style={{ fontSize: 12, letterSpacing: "0.1em", color: T.gold }}
+            className="inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 font-mono uppercase"
+            style={{
+              fontSize: 14,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              color: T.alert,
+              background: `color-mix(in srgb, ${T.alert} 12%, transparent)`,
+              border: `1px solid color-mix(in srgb, ${T.alert} 45%, transparent)`,
+            }}
           >
+            <span aria-hidden className="relative flex h-2 w-2">
+              <span
+                className="absolute inline-flex h-full w-full rounded-full opacity-75 motion-safe:animate-ping"
+                style={{ background: T.alert }}
+              />
+              <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: T.alert }} />
+            </span>
             {badge}
           </span>
-        )}
+        ) : badge ? (
+          <span className="font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.gold }}>
+            {badge}
+          </span>
+        ) : null}
       </div>
 
       {/* Price — PRO never shows a number */}

@@ -17,6 +17,7 @@
   --fg-2: #44413B;        /* body copy */
   --accent: #8A6A0E;      /* gold-deep: accent text and primary buttons */
   --on-accent: #FFFFFF;
+  --alert: #C0362C;       /* red: scarcity and urgency labels only */
   color-scheme: light;
 }
 
@@ -29,6 +30,7 @@
   --fg-2: #E4E4DE;
   --accent: #ECD06F;
   --on-accent: #12110E;
+  --alert: #FF6B5B;
   color-scheme: dark;
 }
 
