@@ -44,7 +44,8 @@
       "Bash(cwebp -quiet -q 80 -resize 1400 0 -metadata none /private/tmp/claude-501/-Users-prln255-ventro-cycling/60da4393-b65f-4c5d-826c-fa96d25d316c/images/1.jpg -o public/image/kosta-team-director.webp)",
       "Bash(sips -g pixelWidth -g pixelHeight public/image/kosta-team-director.webp)",
       "Bash(git check-ignore *)",
-      "Bash(npx eslint *)"
+      "Bash(npx eslint *)",
+      "Bash(sips -g pixelWidth -g pixelHeight public/image/kosta-team-director.webp public/image/kosta-portrait.webp)"
     ]
   }
 }

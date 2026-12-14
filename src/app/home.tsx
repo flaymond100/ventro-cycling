@@ -475,9 +475,9 @@ function Ticker() {
 // ── 01 The coach ──────────────────────────────────────────────────────────
 function Coach() {
   return (
-    <Section n="01" label="The coach" title="Kostiantyn Garbar. Coach, sports director, racer." bg={t.graphite}>
+    <Section n="01" label="The coach" title="Kostiantyn Garbar. Perfomance coach, sports director." bg={t.graphite}>
       <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
-        <Figure photo={PHOTOS.portrait} className="mx-auto aspect-[4/5] w-full max-w-[440px] lg:mx-0" />
+        <Figure photo={PHOTOS.teamDirector} className="mx-auto aspect-[4/5] w-full max-w-[440px] lg:mx-0" />
 
         <div>
           <motion.ul variants={rise} className="flex flex-wrap gap-2">
@@ -740,7 +740,7 @@ function TeamAndRaces() {
       intro="Planning a women's team's season and making race-day calls is the same work I do for every athlete I coach: the right block, the right race, the right decision on the day."
     >
       <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <Figure photo={PHOTOS.teamDirector}className="aspect-[4/3] lg:aspect-auto lg:min-h-[480px]" />
+        <Figure photo={PHOTOS.portrait} className="aspect-[4/3] lg:aspect-auto lg:min-h-[480px]" />
         <div className="flex flex-col gap-6">
           <Card>
             <ThemedLogo name="prolog" height={56} />
