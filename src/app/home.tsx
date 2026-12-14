@@ -740,7 +740,7 @@ function TeamAndRaces() {
       intro="Planning a women's team's season and making race-day calls is the same work I do for every athlete I coach: the right block, the right race, the right decision on the day."
     >
       <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <Figure photo={PHOTOS.racing} className="aspect-[4/3] lg:aspect-auto lg:min-h-[480px]" />
+        <Figure photo={PHOTOS.teamDirector}className="aspect-[4/3] lg:aspect-auto lg:min-h-[480px]" />
         <div className="flex flex-col gap-6">
           <Card>
             <ThemedLogo name="prolog" height={56} />
