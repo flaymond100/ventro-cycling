@@ -25,7 +25,7 @@ const T = {
 // ── Copy ──────────────────────────────────────────────────────────────────
 // First-person throughout, in Kostiantyn's own voice.
 const BIO = [
-  "I'm not a retired pro, and I'm not an algorithm. I'm an engineer with a normal job, a father and a cyclist who still races. I've ridden the Gran Fondo World Championships and finished in the top 10 several times at big international races. I founded NRC International Team, and I'm sports director of Prolog Cycling Team in Leipzig.",
+  "I'm not a retired pro with an old-school coaching approach. I'm an engineer with a normal job, a father and a cyclist who still races. I've ridden the Gran Fondo World Championships and finished in the top 10 several times at big international races. I founded NRC International Team, and I'm sports director of Prolog Cycling Team in Leipzig.",
   "I coach the way I train. I'm an INSCYD-certified coach, so I build every plan on your own data: power, metabolic profile and recovery. I also plan around something most plans ignore: you have a job and a life. So my job is to get the most out of every hour you can give to the bike.",
   "At Prolog I run the whole season of a women's road team: race programme, training camps and decisions on race day. It taught me that the best plan is the one you can really do, week after week, next to everything else in your life. So that's what I build for every rider I coach.",
   "I keep my roster small on purpose. With fewer athletes I have more time for each one, and the results are better.",
