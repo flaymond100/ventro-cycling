@@ -2,6 +2,7 @@ import "../globals.css";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { FTP_FAQ } from "@/config/ftp";
+import { SHARE_IMAGE } from "@/config/share-image";
 
 const TITLE = "FTP Calculator: W/kg & Power Zones";
 const DESCRIPTION =
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${TITLE} | Ventro Cycling`,
     description: DESCRIPTION,
+    images: [SHARE_IMAGE],
   },
   alternates: {
     canonical: `https://www.ventrocycling.com/ftp-calculator/`,
