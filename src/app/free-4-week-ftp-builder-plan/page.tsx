@@ -304,14 +304,26 @@ const Free4WeekPlan = () => {
           </form>
         </div>
 
-        {/* Upsell to paid coaching */}
-        <div className="mt-16 pt-8" style={{ borderTop: `1px solid ${T.hair}` }}>
+        {/* Coaching CTA. Not gold: the form button is the gold one on this page. */}
+        <div
+          className="mt-20 p-6 md:p-10"
+          style={{ background: T.char, border: `1px solid ${T.hair}`, borderRadius: 12 }}
+        >
+          <h2
+            className="font-semibold"
+            style={{ fontSize: "clamp(26px, 3vw, 38px)", lineHeight: 1.1, color: T.bone }}
+          >
+            Want a plan made just for you?
+          </h2>
+          <p className="mt-4 max-w-xl text-base leading-relaxed" style={{ color: T.mist }}>
+            The free plan is a good start, but it&apos;s the same for everyone. In 1:1 coaching I write your plan for the 1–2 weeks ahead, look at your rides and your feedback, and change it when life gets in the way.
+          </p>
           <Link
             href="/plans-and-pricing"
-            className="group inline-flex items-center gap-2 font-semibold"
-            style={{ color: T.gold }}
+            className="group mt-8 inline-flex h-12 items-center gap-2 rounded-lg px-7 text-sm font-semibold"
+            style={{ background: T.bone, color: T.ink }}
           >
-            Want a coach as well? See plans
+            See coaching plans
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
