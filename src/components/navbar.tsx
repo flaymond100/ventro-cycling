@@ -56,7 +56,7 @@ export function Navbar() {
       data-theme="dark"
       className="fixed inset-x-0 top-0 z-50"
       style={{
-        background: "rgba(18,17,14,0.88)",
+        background: "rgba(18,17,14,0.998)",
         backdropFilter: "saturate(140%) blur(20px)",
         WebkitBackdropFilter: "saturate(140%) blur(20px)",
         borderBottom: "1px solid rgba(255,255,255,0.07)",
