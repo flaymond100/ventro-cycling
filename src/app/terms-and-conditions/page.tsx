@@ -88,7 +88,7 @@ const PRIVACY = [
     body: "We may update this privacy policy for legal, operational, or service reasons. Material changes will be communicated via email or website notice.",
   },
   {
-    title: "9. Contact Us",
+    title: "9. Contact",
     body: "Questions about privacy can be sent to kostiantyn.garbar@prolog-cycling.com.",
   },
 ];
