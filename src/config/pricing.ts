@@ -17,7 +17,7 @@
 
 export const PRICE_CORE = 175;
 export const PRICE_PERFORMANCE = 250;
-export const INSCYD_PRICE_CORE_CLIENT = 229;
+export const INSCYD_PRICE_CORE_CLIENT = 250;
 
 export const STRIPE_LINK_CORE = process.env.NEXT_PUBLIC_STRIPE_LINK_CORE ?? "";
 export const STRIPE_LINK_PERFORMANCE =
