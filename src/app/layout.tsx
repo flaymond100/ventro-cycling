@@ -61,8 +61,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LOGO =
-  "https://firebasestorage.googleapis.com/v0/b/nrc-team.appspot.com/o/files%2Fventro-coaching%2F3.png?alt=media&token=bb7dcbb4-5fb5-4c8a-947d-4f8a7eda6f1e";
+const LOGO = "https://www.ventrocycling.com/android-chrome-512x512.png";
 
 const ORG_ID = "https://www.ventrocycling.com/#organization";
 const COACH_ID = "https://www.ventrocycling.com/#coach";
