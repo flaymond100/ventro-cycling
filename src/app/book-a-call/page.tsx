@@ -13,7 +13,7 @@ const T = {
 };
 
 const EXPECT = [
-  { k: "20 min", v: "Video call, free and with no obligation" },
+  { k: "30 min", v: "Video call, free and with no obligation" },
   { k: "Your goals", v: "Events, current fitness and the time you have to train" },
   { k: "Next steps", v: "Which coaching option fits you, and how we would start" },
 ];

@@ -392,7 +392,7 @@ function Hero() {
           <TextLink href="/plans-and-pricing">See plans</TextLink>
         </motion.div>
         <motion.p variants={rise} className="mt-4 text-sm" style={{ color: t.fog }}>
-          20 minutes, free, no obligation.
+          30 minutes, free, no obligation.
         </motion.p>
 
         {/* Proof strip: frosted panel over the photo. */}
@@ -835,12 +835,12 @@ export function FinalCta() {
               className="mt-6 max-w-xl text-[17px] leading-[1.55]"
               style={{ color: t.mist }}
             >
-              Tell me about your goals and your week. After 20 minutes we will know if we are a good fit.
+              Tell me about your goals and your week. After 30 minutes we will know if we are a good fit.
             </motion.p>
             <motion.div variants={rise} className="mt-10 flex flex-wrap items-center gap-4">
               <IntroCallButton />
               <span className="text-sm" style={{ color: t.fog }}>
-                20 minutes, free, no obligation.
+                30 minutes, free, no obligation.
               </span>
             </motion.div>
           </div>
