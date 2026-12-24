@@ -27,9 +27,9 @@ function TeamCoachingIntro() {
               color: T.bone,
             }}
           >
-            Team Cycling{" "}
+            Team Coaching{" "}
             <span style={{ color: T.gold }}>
-              Coaching.
+              &amp; Consulting.
             </span>
           </h1>
           <p className="max-w-2xl text-base leading-relaxed" style={{ color: T.mist }}>
