@@ -86,7 +86,14 @@ const schema = {
       image: LOGO,
       founder: { "@id": COACH_ID },
       sport: "Cycling",
-      areaServed: "Worldwide",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Leipzig",
+        addressRegion: "Saxony",
+        addressCountry: "DE",
+      },
+      // In person in Leipzig, online everywhere else.
+      areaServed: [{ "@type": "City", name: "Leipzig" }, "Worldwide"],
       slogan:
         "Data-Driven Cycling Coaching to Increase FTP, Endurance, and Race Performance.",
       description:

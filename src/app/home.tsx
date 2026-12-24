@@ -461,7 +461,7 @@ function Ticker() {
 // ── 01 The coach ──────────────────────────────────────────────────────────
 function Coach() {
   return (
-    <Section n="01" label="The coach" title="Kostiantyn Garbar. Perfomance coach, sports director." bg={t.graphite}>
+    <Section n="01" label="The coach" title="Kostiantyn Garbar. Performance coach, sports director." bg={t.graphite}>
       <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
         <Figure photo={PHOTOS.teamDirector} className="mx-auto aspect-[4/5] w-full max-w-[440px] lg:mx-0" />
 
