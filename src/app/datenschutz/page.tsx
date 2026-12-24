@@ -19,8 +19,8 @@ const T = {
   (src/components/consent.tsx) — GA is not loaded until the visitor accepts,
   matching Section 9 below (Art. 6(1)(a) DSGVO + § 25 TDDDG). Consent can be
   revoked via the footer "Cookie settings" link.
-  Note: Stripe (js.stripe.com) and Firebase-Storage assets are treated as
-  service-necessary and still load on the pages that use them (see §7 / §11).
+  Note: Stripe (js.stripe.com) is treated as service-necessary and still loads
+  on the pages that use it (see §7).
 */
 
 const SECTIONS = [
@@ -37,8 +37,8 @@ const SECTIONS = [
     body: "Diese Website nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte eine SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://“ und dem Schloss-Symbol in Ihrer Browserzeile.",
   },
   {
-    title: "5. Kontaktaufnahme und Kontaktformular (EmailJS, Firebase)",
-    body: "Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren, verarbeiten wir Ihre Angaben (z. B. Name, E-Mail-Adresse und Ihre Nachricht) zur Bearbeitung Ihrer Anfrage. Der Versand der Formularnachrichten erfolgt über den Dienst EmailJS (EmailJS, USA); zur Verwaltung von Anfragen bzw. Lead-Daten kann Google Firebase (Google Ireland Ltd. / Google LLC, USA) eingesetzt werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bearbeitung von Anfragen). Die Daten werden gelöscht, sobald sie für die Zweckerreichung nicht mehr erforderlich sind.",
+    title: "5. Kontaktaufnahme und Kontaktformular (EmailJS)",
+    body: "Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren, verarbeiten wir Ihre Angaben (z. B. Name, E-Mail-Adresse und Ihre Nachricht) zur Bearbeitung Ihrer Anfrage. Der Versand der Formularnachrichten erfolgt über den Dienst EmailJS (EmailJS, USA). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bearbeitung von Anfragen). Die Daten werden gelöscht, sobald sie für die Zweckerreichung nicht mehr erforderlich sind.",
   },
   {
     title: "6. Terminbuchung (Calendly)",
@@ -61,23 +61,19 @@ const SECTIONS = [
     body: "Zur einheitlichen Darstellung von Schriftarten nutzt diese Website Web Fonts, die über die Funktion „next/font“ beim Erstellen der Website lokal eingebunden und von unserem Server ausgeliefert werden. Eine Verbindung zu Servern von Google findet beim Aufruf der Website hierdurch nicht statt.",
   },
   {
-    title: "11. Eingebundene Inhalte und Assets (Firebase Storage)",
-    body: "Einzelne Bilder und Assets dieser Website werden über Google Firebase Storage (firebasestorage.googleapis.com; Google Ireland Ltd. / Google LLC, USA) ausgeliefert. Beim Laden dieser Inhalte wird Ihre IP-Adresse an Google übermittelt, da dies technisch für die Auslieferung erforderlich ist. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer performanten Auslieferung der Inhalte).",
-  },
-  {
-    title: "12. Cookies",
+    title: "11. Cookies",
     body: "Diese Website verwendet technisch notwendige Cookies sowie – im Zusammenhang mit Webanalyse und Zahlungsabwicklung – Cookies von Drittanbietern (Google, Stripe). Nicht notwendige Cookies werden nur auf Grundlage Ihrer Einwilligung gesetzt. Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden, Cookies nur im Einzelfall erlauben, generell ausschließen sowie das automatische Löschen von Cookies beim Schließen des Browsers aktivieren.",
   },
   {
-    title: "13. Speicherdauer",
+    title: "12. Speicherdauer",
     body: "Personenbezogene Daten werden nur so lange gespeichert, wie es für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungsfristen (z. B. handels- und steuerrechtliche Fristen) dies vorschreiben. Nach Wegfall des jeweiligen Zwecks und Ablauf etwaiger Fristen werden die Daten routinemäßig gelöscht.",
   },
   {
-    title: "14. Änderungen dieser Datenschutzerklärung",
+    title: "13. Änderungen dieser Datenschutzerklärung",
     body: "Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen umzusetzen. Für Ihren erneuten Besuch gilt dann die neue Datenschutzerklärung.",
   },
   {
-    title: "15. Kontakt für Datenschutzanfragen",
+    title: "14. Kontakt für Datenschutzanfragen",
     body: "Bei Fragen zur Erhebung, Verarbeitung oder Nutzung Ihrer personenbezogenen Daten sowie zur Ausübung Ihrer Rechte wenden Sie sich bitte an: kostiantyn.garbar@prolog-cycling.com. Weitere Angaben zum Verantwortlichen finden Sie in unserem Impressum.",
   },
 ];
@@ -126,7 +122,7 @@ const Datenschutz = () => {
           className="font-mono uppercase mb-12"
           style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}
         >
-          Stand: Juli 2026
+          Stand: Dezember 2026
         </p>
 
         {/* Controller block */}
