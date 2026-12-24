@@ -155,20 +155,6 @@ const TILES: React.CSSProperties = {
 };
 
 // ── Shared bits ───────────────────────────────────────────────────────────
-function Eyebrow({ n, label }: { n: string; label: string }) {
-  return (
-    <motion.p
-      variants={rise}
-      className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em]"
-      style={{ color: t.fog }}
-    >
-      <span>{n}</span>
-      <span aria-hidden className="h-px w-8" style={{ background: t.steel }} />
-      <span>{label}</span>
-    </motion.p>
-  );
-}
-
 function Section({
   n,
   label,
