@@ -61,7 +61,7 @@ const HERO = {
   h1a: "Apps adapt to your numbers.",
   h1b: "Ventro adapts to you.",
   body:
-    "Personal coaching from a sports director. A plan built around your life, adjusted based on the feedback. Only real person-to-person communication and training process.",
+    "Personal coaching from a sports director. I build your plan around your life and adjust it based on your feedback. You always talk to a real person.",
   proof: [
     { value: "50+", label: "Athletes coached since 2022" },
     { value: "Sports Director", label: "Prolog Cycling Team" },
@@ -95,15 +95,15 @@ const PROCESS = [
   },
   {
     title: "Goals & calendar",
-    body: "Your race calendar, training history, work, family and recovery. Everything that decides what load you can actually absorb.",
+    body: "Your races, training history, work, family and recovery. I ask about all of it, because it decides how much load you can really absorb.",
   },
   {
     title: "Weekly plan",
-    body: "Written every Friday for the week ahead and delivered in TrainingPeaks. Every session has a purpose and a target.",
+    body: "I write it for the 1–2 weeks ahead, and you get it in TrainingPeaks. Every session has a target and a reason.",
   },
   {
     title: "Adjust every week",
-    body: "I read your rides and your feedback, and change the plan when fatigue, illness or life gets in the way.",
+    body: "I read your rides and your feedback. If you are tired, sick or life gets in the way, I change the plan.",
   },
 ];
 
@@ -111,19 +111,19 @@ const RESOURCES = [
   {
     label: "Free plan",
     title: "4-week FTP builder",
-    body: "A structured block to raise your threshold, free.",
+    body: "A structured block to raise your threshold. It's free.",
     href: "/free-4-week-ftp-builder-plan",
   },
   {
     label: "Tool",
     title: "FTP calculator",
-    body: "See where your W/kg puts you, and what to train next.",
+    body: "Check where your W/kg puts you and what to train next.",
     href: "/ftp-calculator",
   },
   {
     label: "Testing",
     title: "INSCYD testing",
-    body: "VO2max, VLamax, FatMax and your real threshold: remote power test or lactate test in Leipzig.",
+    body: "VO2max, VLamax, FatMax and your real threshold. Do a power test remotely, or a lactate test in Leipzig.",
     href: "/inscyd-remote-performance-test",
   },
 ];
@@ -461,7 +461,7 @@ function Ticker() {
 // ── 01 The coach ──────────────────────────────────────────────────────────
 function Coach() {
   return (
-    <Section n="01" label="The coach" title="Kostiantyn Garbar. Perfomance coach, sports director." bg={t.graphite}>
+    <Section n="01" label="The coach" title="Kostiantyn Garbar. Performance coach, sports director." bg={t.graphite}>
       <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
         <Figure photo={PHOTOS.teamDirector} className="mx-auto aspect-[4/5] w-full max-w-[440px] lg:mx-0" />
 
@@ -484,14 +484,10 @@ function Coach() {
             style={{ color: t.mist }}
           >
             <p>
-              As co-founder and sports director of Prolog Cycling Team, a women&apos;s road team in Leipzig, I plan a
-              whole squad&apos;s season: race programme, training camps and the calls on race day. Before that I founded
-              NRC International Team and grew it from a multisport community into a dedicated cycling team.
+              I&apos;m co-founder and sports director of Prolog Cycling Team, a women&apos;s road team in Leipzig. I plan the season for the whole squad: race programme, training camps and the calls on race day. Before that I founded NRC International Team and grew it from a multisport community into a dedicated cycling team.
             </p>
             <p>
-              I still race, including the Gran Fondo World Championships and the European Championships, and I test
-              every idea on myself first. By day I&apos;m a software engineer, so data is my home ground. As an
-              INSCYD-certified coach, I can perform lactate testing, interpreter results and apply it in practice.
+              I still race, including the Gran Fondo World Championships and the European Championships, and I test every idea on myself first. During the day I&apos;m a software engineer, so I feel at home with data. As an INSCYD-certified coach I do lactate tests, read the results and use them in your training.
             </p>
             <p>I keep my roster small on purpose. You work with me directly, from the first test to race day.</p>
           </motion.div>
@@ -516,7 +512,7 @@ function NotAnApp() {
           <span style={{ color: t.gold }}>A real coach,</span> <br/> not another AI app.
         </>
       }
-      intro="Zwift and TrainingPeaks plans adapt to what you did, but they don't see the bigger picture. AI apps are using basic algorithms to give you what the model was trained for. A real coaching requires multidimensional analysis of the athelte, lifestyle and goals."
+      intro="Zwift and TrainingPeaks plans adapt to what you did, but they don't see the bigger picture. AI apps use basic algorithms and give you what the model was trained for. I look at you as an athlete, at your lifestyle and at your goals, and plan from there."
     >
       <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden md:grid-cols-2" style={TILES}>
         <Card tile>
@@ -526,9 +522,9 @@ function NotAnApp() {
           <ul className="mt-6 flex flex-col gap-4 text-[16px] leading-[1.55]" style={{ color: t.mist }}>
             {[
               "You race, or want to: road races, crits, gran fondos, long-course triathlon.",
-              "You have 6–15 hours a week, a job and a life.",
-              "You train with a power meter or smart trainer and want the numbers to mean something.",
-              "You want to have a support from the real coach."
+              "You have 6–12 hours a week, a job and a life.",
+              "You train with a power meter or smart trainer and want to know what the numbers mean.",
+              "You want support from a real coach."
             ].map((x) => (
               <li key={x} className="flex gap-3">
                 <span
@@ -549,8 +545,8 @@ function NotAnApp() {
           <ul className="mt-6 flex flex-col gap-4 text-[16px] leading-[1.55]" style={{ color: t.fog }}>
             {[
               "You want the cheapest generic plan on the internet.",
-              "You want motivation, not structure. I'll hold you accountable; I won't chase you.",
-              "You're looking for unrealistic results",
+              "You only want motivation, without structure. I will hold you accountable, but I won't chase you.",
+              "You expect unrealistic results.",
             ].map((x) => (
               <li key={x} className="flex gap-3">
                 <span aria-hidden className="mt-[11px] h-px w-3 shrink-0" style={{ background: t.fog }} />
@@ -567,7 +563,7 @@ function NotAnApp() {
 // ── 03 Process ────────────────────────────────────────────────────────────
 function Process() {
   return (
-    <Section n="03" label="The process" title="The whole training system is built around you." bg={t.graphite}>
+    <Section n="03" label="The process" title="How we will work together." bg={t.graphite}>
       {/* Testing on the bike and in the pool. */}
       <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
         <Figure photo={PHOTOS.testing} className="aspect-[4/3]">
@@ -629,15 +625,14 @@ function WorksWith() {
             className="font-semibold"
             style={{ fontSize: "clamp(28px, 3.2vw, 40px)", lineHeight: 1.08, letterSpacing: "-0.012em" }}
           >
-            <AccentTitle text="Your Apps, Your Devices. One Coach." />
+            <AccentTitle text="Keep the apps and devices you have." />
           </motion.h2>
           <motion.p
             variants={rise}
             className="mt-5 max-w-md text-[16px] leading-[1.65] md:text-[17px]"
             style={{ color: t.mist }}
           >
-            Sessions are delivered in TrainingPeaks and sync to your bike computer or indoor-training app. Your rides,
-            sleep and recovery data come back to me from whatever you already use.
+            You get your sessions in TrainingPeaks, and they sync to your bike computer or indoor training app. Your rides, sleep and recovery data come back to me from what you already use.
           </motion.p>
         </div>
 
@@ -668,8 +663,8 @@ function Plans() {
     <Section
       n="04"
       label="Plans"
-      title="Three plans. One standard."
-      intro="Every plan gets the same coach and the same science. The difference is how much of my time you get, and how often we test."
+      title="Three plans, one coach."
+      intro="Every plan comes with the same coach and the same science. The difference is how much of my time you get and how often we test."
     >
       {/* Same full cards as /plans-and-pricing, from one source. */}
       <PlanCards className="mt-14" />
@@ -683,7 +678,7 @@ function Plans() {
 // ── 05 Athletes ───────────────────────────────────────────────────────────
 function Athletes() {
   return (
-    <Section n="05" label="Athletes" title="Real riders. Real numbers." bg={t.graphite}>
+    <Section n="05" label="Athletes" title="What my athletes say." bg={t.graphite}>
       <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden md:grid-cols-2" style={TILES}>
         {ATHLETES.map((a) => (
           <Card key={a.name} tile className="flex flex-col">
@@ -722,8 +717,8 @@ function TeamAndRaces() {
     <Section
       n="06"
       label="Team & races"
-      title="The coach who runs a team."
-      intro="Planning a women's team's season and making race-day calls is the same work I do for every athlete I coach: the right block, the right race, the right decision on the day."
+      title="I also run a team."
+      intro="I plan the season for a women's team and make the calls on race day. It's the same work I do for you: choose the right training block, pick the right race and decide on the day."
     >
       <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
         <Figure photo={PHOTOS.portrait} className="aspect-[4/3] lg:aspect-auto lg:min-h-[480px]" />
@@ -737,7 +732,7 @@ function TeamAndRaces() {
               Prolog Cycling Team
             </h3>
             <p className="mt-3 text-[15px] leading-[1.55]" style={{ color: t.mist }}>
-              Co-founder of a new women&apos;s road team in Leipzig. Race programme, camps and race-day tactics.
+              I co-founded this new women&apos;s road team in Leipzig. I look after the race programme, camps and race-day tactics.
             </p>
           </Card>
           <Card>
@@ -752,7 +747,7 @@ function TeamAndRaces() {
               NRC International Team
             </h3>
             <p className="mt-3 text-[15px] leading-[1.55]" style={{ color: t.mist }}>
-              Started as a community for triathlon, running and cycling, now a dedicated cycling team in Leipzig.
+              It started as a community for triathlon, running and cycling. Now it&apos;s a dedicated cycling team in Leipzig.
             </p>
           </Card>
         </div>
@@ -764,7 +759,7 @@ function TeamAndRaces() {
 // ── 07 From the coach ─────────────────────────────────────────────────────
 function FromTheCoach() {
   return (
-    <Section n="07" label="From the coach" title="Start training smarter today." bg={t.graphite}>
+    <Section n="07" label="From the coach" title="Not ready for coaching yet? Start here." bg={t.graphite}>
       <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden md:grid-cols-3" style={TILES}>
         {RESOURCES.map((r) => (
           <motion.div key={r.href} variants={rise}>
@@ -792,7 +787,7 @@ function FromTheCoach() {
         ))}
       </div>
       <motion.p variants={rise} className="mt-10 text-[15px]" style={{ color: t.fog }}>
-        Training notes, race days and team life on Instagram:{" "}
+        I post training notes, race days and team life on Instagram:{" "}
         <a
           href="https://www.instagram.com/garbar.kos/"
           target="_blank"
@@ -829,14 +824,14 @@ export function FinalCta() {
               className="mt-5 max-w-3xl font-semibold"
               style={{ fontSize: "clamp(36px, 5vw, 64px)", lineHeight: 1.0, letterSpacing: "-0.015em" }}
             >
-              Ready to race your plan?
+              Not sure yet? Let&apos;s talk.
             </motion.h2>
             <motion.p
               variants={rise}
               className="mt-6 max-w-xl text-[17px] leading-[1.55]"
               style={{ color: t.mist }}
             >
-              Tell me about your goals and your week. In 20 minutes we&apos;ll know if Ventro is the right fit.
+              Tell me about your goals and your week. After 20 minutes we will know if we are a good fit.
             </motion.p>
             <motion.div variants={rise} className="mt-10 flex flex-wrap items-center gap-4">
               <IntroCallButton />

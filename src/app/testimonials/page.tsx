@@ -148,9 +148,9 @@ const Testimonials = () => (
           color: T.bone,
         }}
       >
-        Real riders.{" "}
+        What my{" "}
         <span style={{ color: T.gold }}>
-          Real results.
+          athletes say.
         </span>
       </h1>
 
@@ -169,7 +169,7 @@ const Testimonials = () => (
       {/* Bottom CTA */}
       <div className="mt-16 flex flex-col items-start gap-4" style={{ borderTop: `1px solid ${T.hair}`, paddingTop: "2.5rem" }}>
         <p className="text-base" style={{ color: T.mist }}>
-          Ready to start your own journey?
+          Want to train with me as well?
         </p>
         <div className="flex flex-wrap gap-3">
           <Link href="/plans-and-pricing">

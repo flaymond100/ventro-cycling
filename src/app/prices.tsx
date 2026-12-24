@@ -57,11 +57,11 @@ const TIERS: Tier[] = [
     tagline: "For committed riders who want a real plan and a real coach who checks in.",
     features: [
       "Onboarding call and goal setting",
-      "Weekly plan, written every Friday for the week or 2 weeks ahead",
-      "Zones from a FTP test or your last INSCYD test",
+      "Weekly plan, written every Friday for the next week or 2 weeks",
+      "Zones from an FTP test or your last INSCYD test",
       "Feedback on key sessions",
       "Check-in video call every 3 months",
-      "What's app/Telegram support, reply within 24 hours",
+      "WhatsApp/Telegram support, reply within 24 hours",
       "Up to 3 target events per season, each with a 30-min race-week briefing",
       // `INSCYD PPD test at the client price (${formatEuro(INSCYD_PRICE_CORE_CLIENT)})`,
     ],
@@ -72,16 +72,16 @@ const TIERS: Tier[] = [
     name: "Performance",
     price: formatEuro(PRICE_PERFORMANCE),
     headline: "For riders who race.",
-    tagline: "For competitive men and women who are aiming for high results.",
+    tagline: "For competitive men and women with high goals.",
     features: [
       "Everything in Core, plus:",
-      "Plan adjusted during the week when fatigue, illness or life changes things",
+      "Plan changes during the week when you are tired, sick or life gets in the way",
       "Multisport: cycling, running, or triathlon",
       "Full season plan with unlimited target events",
       "Pacing and fuelling plan for each A-race, plus a post-race debrief",
       "1 video call per month",
       "Chat reply within 2-4 hours",
-      "INSCYD PPD (power-test) test every 6 months included",
+      "INSCYD PPD test (power test) every 6 months included",
     ],
     cta: "Start Performance",
     featured: true,
@@ -96,11 +96,11 @@ const TIERS: Tier[] = [
     tagline: `For athletes with a business, a family and big goals. Max ${PRO_SPOTS_TOTAL} athletes.`,
     features: [
       "Everything in Performance, plus:",
-      "Possibility for a private 1-on-1 training camps",
-      "Plan built around business travel, family weeks and hotel gyms, re-planned the same day",
-      "Direct WhatsApp/Phone line",
+      "Option for private 1-on-1 training camps",
+      "Plan built around business travel, family weeks and hotel gyms, changed the same day when needed",
+      "Direct WhatsApp/phone line",
       "Monthly video calls, up to 3 per month when needed",
-      "INSCYD PPD (power-test) test every 3 months included",
+      "INSCYD PPD test (power test) every 3–4 months included",
       "Priority scheduling for in-person testing in Leipzig",
       "Pacing, fuelling and gear/position review for key races",
     ],
@@ -123,17 +123,17 @@ const STEPS = [
   {
     code: "01",
     title: "Book a free intro call",
-    body: "20 minutes to talk about your goals, your week and your race calendar, so you pick the right plan.",
+    body: "20 minutes to talk about your goals, your week and your race calendar. After that it's easier to pick the right plan.",
   },
   {
     code: "02",
     title: "Sign up and kick off",
-    body: "Pick your plan and fill in a short questionnaire. In the onboarding call we go through your training history, current level and life outside the bike.",
+    body: "Pick your plan and fill in a short questionnaire. In the onboarding call we go through your training history, your current level and your life outside the bike.",
   },
   {
     code: "03",
     title: "Start training",
-    body: "Your plan lands in TrainingPeaks every Friday for the week ahead, and changes when your week does.",
+    body: "You get your plan in TrainingPeaks for the 1–2 weeks ahead. If your week changes, the plan changes as well.",
   },
 ];
 
@@ -331,8 +331,7 @@ export function Prices() {
               className="mt-8 max-w-2xl leading-[1.55]"
               style={{ color: T.mist, fontSize: 19 }}
             >
-              Apps give you a plan. Ventro gives you an INSCYD-certified coach who reads your numbers, knows your
-              week and adjusts when life happens.
+              Apps give you a plan. I&apos;m an INSCYD-certified coach: I read your numbers, I know your week and I adjust the plan when life happens.
             </motion.p>
 
             <motion.div variants={rise as any} className="mt-10 flex flex-wrap items-center gap-3">
@@ -381,8 +380,7 @@ export function Prices() {
               Your FTP is one number. The test shows the whole engine.
             </motion.h2>
             <motion.p variants={rise as any} className="mt-6 leading-[1.55]" style={{ color: T.mist, fontSize: 17 }}>
-              VO2max, VLamax, FatMax and your real threshold, measured remotely with a power test on your own power
-              meter, or with a lactate test in Leipzig. You leave with precise zones and a clear answer to &ldquo;what should I train next?&rdquo;
+              We measure your VO2max, VLamax, FatMax and real threshold. You can do it remotely with a power test on your own power meter, or with a lactate test in Leipzig. After that you have precise zones and know what to train next.
             </motion.p>
           </div>
 
@@ -425,7 +423,7 @@ export function Prices() {
                 </li>
                 <li className="flex justify-between gap-4">
                   <span>PRO</span>
-                  <span className="font-mono">PPD every 4 months, included</span>
+                  <span className="font-mono">PPD every 3–4 months, included</span>
                 </li>
               </ul>
             </div>
@@ -434,7 +432,7 @@ export function Prices() {
               className="group mt-10 inline-flex h-12 items-center justify-center gap-2 self-start rounded-lg px-7 text-sm font-semibold"
               style={{ border: `1px solid ${T.steel}`, color: T.bone }}
             >
-              Choose Your Test
+              Choose your test
               <ArrowRight size={16} strokeWidth={2} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </motion.div>

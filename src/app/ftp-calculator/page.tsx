@@ -4,6 +4,8 @@ import { Footer } from "@/components";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { FTP_FROM_20_MIN, Gender, levelFor, LevelKey } from "@/config/ftp";
+import { FtpReference } from "./sections";
 import { ArrowRight, CheckCircle } from "lucide-react";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
@@ -29,46 +31,29 @@ interface FitnessLevel {
   zwiftCategory?: string;
 }
 
-const FITNESS_LEVELS: { male: { [k: string]: FitnessLevel }; female: { [k: string]: FitnessLevel } } = {
+const FITNESS_LEVELS: Record<Gender, Record<LevelKey, FitnessLevel>> = {
   male: {
-    worldClass: { name: "World Class", description: "The best of the best — potential to win Grand Tours like the Tour de France. Extraordinary physical and mental endurance." },
+    worldClass: { name: "World Class", description: "The very best riders, who can win Grand Tours like the Tour de France. Extraordinary physical and mental endurance." },
     exceptional: { name: "Exceptional", description: "Professional athletes who can win Pro-continental races. The best Under 23 category cyclists also belong here." },
-    excellent: { name: "Excellent — A Grade / Cat 1", description: "Very competitive amateur who races Cat 1/2. Can win age group in regional triathlons and gran fondos. Front of the pack on weekly group rides.", weeklyRides: "5+", weeklyDistance: "260km+", oneDayDistance: "170km+", averageSpeed: "28–36 km/h" },
-    veryGood: { name: "Very Good — B Grade / Cat 2", description: "Competitive amateurs who regularly podium in local triathlons or gran fondos.", weeklyRides: "4", weeklyDistance: "200km", oneDayDistance: "150km", averageSpeed: "25–29 km/h", zwiftCategory: "A" },
-    good: { name: "Good — C Grade / Cat 3", description: "Competitive at amateur level, participating in Cat 2/3 races.", weeklyRides: "3-4", weeklyDistance: "180km", averageSpeed: "24–28 km/h", zwiftCategory: "B and A" },
-    moderate: { name: "Moderate — D Grade / Cat 4", description: "Casual amateur athletes who participate in occasional bike races or triathlons.", weeklyRides: "3", weeklyDistance: "160km", oneDayDistance: "160km", averageSpeed: "23–27 km/h", zwiftCategory: "C" },
+    excellent: { name: "Excellent, A Grade / Cat 1", description: "Very competitive amateur who races Cat 1/2. Can win age group in regional triathlons and gran fondos. Front of the pack on weekly group rides.", weeklyRides: "5+", weeklyDistance: "260km+", oneDayDistance: "170km+", averageSpeed: "28–36 km/h" },
+    veryGood: { name: "Very Good, B Grade / Cat 2", description: "Competitive amateurs who regularly podium in local triathlons or gran fondos.", weeklyRides: "4", weeklyDistance: "200km", oneDayDistance: "150km", averageSpeed: "25–29 km/h", zwiftCategory: "A" },
+    good: { name: "Good, C Grade / Cat 3", description: "Competitive at amateur level, participating in Cat 2/3 races.", weeklyRides: "3-4", weeklyDistance: "180km", averageSpeed: "24–28 km/h", zwiftCategory: "B and A" },
+    moderate: { name: "Moderate, D Grade / Cat 4", description: "Casual amateur athletes who participate in occasional bike races or triathlons.", weeklyRides: "3", weeklyDistance: "160km", oneDayDistance: "160km", averageSpeed: "23–27 km/h", zwiftCategory: "C" },
     fair: { name: "Fair", description: "Cyclists who ride primarily for fitness and enjoyment.", weeklyRides: "1", weeklyDistance: "35km", oneDayDistance: "70km", averageSpeed: "16–25 km/h", zwiftCategory: "D" },
     novice2: { name: "Novice 2", description: "Leisurely riders who enjoy sightseeing and are most comfortable on bike paths." },
     novice1: { name: "Novice 1", description: "Beginners who are new to cycling or ride occasionally. Early stages of developing cycling skills." },
   },
   female: {
-    worldClass: { name: "World Class", description: "The best of the best — potential to win Grand Tours and Classics. Extraordinary physical and mental endurance." },
+    worldClass: { name: "World Class", description: "The very best riders, who can win Grand Tours and Classics. Extraordinary physical and mental endurance." },
     exceptional: { name: "Exceptional", description: "Professional athletes who can win Pro-continental races." },
-    excellent: { name: "Excellent — A Grade / Cat 1", description: "Very competitive amateur who races Cat 1/2 and can win age groups in regional triathlons.", weeklyRides: "5+", weeklyDistance: "260km+", oneDayDistance: "170km+", averageSpeed: "28–36 km/h" },
-    veryGood: { name: "Very Good — B Grade / Cat 2", description: "Competitive amateurs who regularly podium in local events.", weeklyRides: "4", weeklyDistance: "200km", oneDayDistance: "150km", averageSpeed: "25–29 km/h", zwiftCategory: "A" },
-    good: { name: "Good — C Grade / Cat 3", description: "Competitive at amateur level, riding 3-4 times per week.", weeklyRides: "3-4", weeklyDistance: "180km", averageSpeed: "24–28 km/h", zwiftCategory: "B and A" },
-    moderate: { name: "Moderate — D Grade / Cat 4", description: "Casual amateur athletes who participate in occasional bike races.", weeklyRides: "3", weeklyDistance: "160km", oneDayDistance: "160km", averageSpeed: "23–27 km/h", zwiftCategory: "C" },
+    excellent: { name: "Excellent, A Grade / Cat 1", description: "Very competitive amateur who races Cat 1/2 and can win age groups in regional triathlons.", weeklyRides: "5+", weeklyDistance: "260km+", oneDayDistance: "170km+", averageSpeed: "28–36 km/h" },
+    veryGood: { name: "Very Good, B Grade / Cat 2", description: "Competitive amateurs who regularly podium in local events.", weeklyRides: "4", weeklyDistance: "200km", oneDayDistance: "150km", averageSpeed: "25–29 km/h", zwiftCategory: "A" },
+    good: { name: "Good, C Grade / Cat 3", description: "Competitive at amateur level, riding 3-4 times per week.", weeklyRides: "3-4", weeklyDistance: "180km", averageSpeed: "24–28 km/h", zwiftCategory: "B and A" },
+    moderate: { name: "Moderate, D Grade / Cat 4", description: "Casual amateur athletes who participate in occasional bike races.", weeklyRides: "3", weeklyDistance: "160km", oneDayDistance: "160km", averageSpeed: "23–27 km/h", zwiftCategory: "C" },
     fair: { name: "Fair", description: "Cyclists who ride primarily for fitness and enjoyment.", weeklyRides: "1", weeklyDistance: "35km", oneDayDistance: "70km", averageSpeed: "16–25 km/h", zwiftCategory: "D" },
     novice2: { name: "Novice 2", description: "Leisurely riders who enjoy sightseeing on bike paths." },
     novice1: { name: "Novice 1", description: "Beginners who are new to cycling or ride occasionally." },
   },
-};
-
-const classifyRider = (wkg: number, gender: "male" | "female"): { level: string; data: FitnessLevel } => {
-  const t = {
-    male: { worldClass: 5.8, exceptional: 5.3, excellent: 4.7, veryGood: 4.1, good: 3.5, moderate: 2.9, fair: 2.3, novice2: 1.7 },
-    female: { worldClass: 5.1, exceptional: 4.6, excellent: 4.1, veryGood: 3.5, good: 3.0, moderate: 2.8, fair: 2.5, novice2: 1.9 },
-  }[gender];
-  const levels = FITNESS_LEVELS[gender];
-  if (wkg >= t.worldClass) return { level: "worldClass", data: levels.worldClass };
-  if (wkg >= t.exceptional) return { level: "exceptional", data: levels.exceptional };
-  if (wkg >= t.excellent) return { level: "excellent", data: levels.excellent };
-  if (wkg >= t.veryGood) return { level: "veryGood", data: levels.veryGood };
-  if (wkg >= t.good) return { level: "good", data: levels.good };
-  if (wkg >= t.moderate) return { level: "moderate", data: levels.moderate };
-  if (wkg >= t.fair) return { level: "fair", data: levels.fair };
-  if (wkg >= t.novice2) return { level: "novice2", data: levels.novice2 };
-  return { level: "novice1", data: levels.novice1 };
 };
 
 // ── Shared styles ─────────────────────────────────────────────────────────
@@ -80,29 +65,36 @@ const inputStyle = {
 };
 const inputClass = "w-full rounded-xl px-4 py-3 text-sm outline-none transition";
 
+type Mode = "test" | "ftp";
+const MODES: { key: Mode; label: string; field: string }[] = [
+  { key: "test", label: "20-min test", field: "Best 20-min average power" },
+  { key: "ftp", label: "I know my FTP", field: "Your FTP" },
+];
+
 // ── Component ─────────────────────────────────────────────────────────────
 const FTPCalculator = () => {
-  const [gender, setGender] = useState<"male" | "female" | "">("");
-  const [power20min, setPower20min] = useState("");
+  const [mode, setMode] = useState<Mode>("test");
+  const [gender, setGender] = useState<Gender | "">("");
+  const [power, setPower] = useState("");
   const [weight, setWeight] = useState("");
-  const [ftp, setFtp] = useState<number | null>(null);
-  const [wkg, setWkg] = useState<number | null>(null);
-  const [category, setCategory] = useState<{ level: string; data: FitnessLevel } | null>(null);
+  const [result, setResult] = useState<{ ftp: number; wkg: number } | null>(null);
+
+  const ftp = result?.ftp ?? null;
+  const wkg = result?.wkg ?? null;
+  const category = result && gender ? FITNESS_LEVELS[gender][levelFor(result.wkg, gender)] : null;
+  const valid = parseFloat(power) > 0 && parseFloat(weight) > 0;
+
+  const switchMode = (next: Mode) => {
+    if (next === mode) return;
+    setMode(next);
+    setPower("");
+    setResult(null);
+  };
 
   const handleCalculate = () => {
-    const p20 = parseFloat(power20min);
-    const w = parseFloat(weight);
-    if (p20 > 0 && w > 0 && gender) {
-      const ftpCalc = p20 * 0.95;
-      const ftpWkg = ftpCalc / w;
-      setFtp(ftpCalc);
-      setWkg(ftpWkg);
-      setCategory(classifyRider(ftpWkg, gender));
-    } else {
-      setFtp(null);
-      setWkg(null);
-      setCategory(null);
-    }
+    if (!valid) return;
+    const watts = parseFloat(power) * (mode === "test" ? FTP_FROM_20_MIN : 1);
+    setResult({ ftp: Math.round(watts), wkg: watts / parseFloat(weight) });
   };
 
   return (
@@ -138,8 +130,8 @@ const FTPCalculator = () => {
           className="mb-14 max-w-xl text-lg leading-relaxed"
           style={{ color: T.mist }}
         >
-          Enter your best 20-minute average power and weight. Get your estimated
-          FTP, W/kg, and cycling fitness level.
+          Enter your 20-minute power, or an FTP you already know. Get your W/kg,
+          power zones and fitness level.
         </motion.p>
 
         {/* Grid: calculator + explanation */}
@@ -152,19 +144,48 @@ const FTPCalculator = () => {
             className="p-8 space-y-6"
             style={{ background: T.char, border: `1px solid ${T.hair}` }}
           >
+            {/* Mode */}
+            <div>
+              <p
+                className="font-mono uppercase mb-3"
+                style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}
+              >
+                Start from
+              </p>
+              <div className="flex gap-3">
+                {MODES.map(({ key, label }) => (
+                  <button
+                    key={key}
+                    type="button"
+                    aria-pressed={mode === key}
+                    onClick={() => switchMode(key)}
+                    className="flex-1 px-2 py-3 font-mono uppercase text-[11px] tracking-[0.1em] transition"
+                    style={{
+                      background: "transparent",
+                      color: mode === key ? T.bone : T.dim,
+                      border: `1px solid ${mode === key ? T.bone : T.hair}`,
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Gender */}
             <div>
               <p
                 className="font-mono uppercase mb-3"
                 style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}
               >
-                Gender
+                Gender (for your fitness level)
               </p>
               <div className="flex gap-3">
                 {(["male", "female"] as const).map((g) => (
                   <button
                     key={g}
                     type="button"
+                    aria-pressed={gender === g}
                     onClick={() => setGender(g)}
                     className="flex-1 px-4 py-3 font-mono uppercase text-[11px] tracking-[0.14em] transition"
                     style={{
@@ -182,6 +203,7 @@ const FTPCalculator = () => {
             {/* Weight */}
             <div>
               <label
+                htmlFor="weight"
                 className="block font-mono uppercase mb-2"
                 style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}
               >
@@ -189,6 +211,7 @@ const FTPCalculator = () => {
               </label>
               <div className="relative">
                 <input
+                  id="weight"
                   type="number"
                   value={weight}
                   onChange={(e) => setWeight(e.target.value)}
@@ -202,19 +225,21 @@ const FTPCalculator = () => {
               </div>
             </div>
 
-            {/* 20-min power */}
+            {/* Power */}
             <div>
               <label
+                htmlFor="power"
                 className="block font-mono uppercase mb-2"
                 style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}
               >
-                Best 20-min Average Power
+                {MODES.find((m) => m.key === mode)!.field}
               </label>
               <div className="relative">
                 <input
+                  id="power"
                   type="number"
-                  value={power20min}
-                  onChange={(e) => setPower20min(e.target.value)}
+                  value={power}
+                  onChange={(e) => setPower(e.target.value)}
                   className={inputClass}
                   style={inputStyle}
                   placeholder="e.g. 250"
@@ -228,7 +253,7 @@ const FTPCalculator = () => {
             {/* Calculate button */}
             <button
               onClick={handleCalculate}
-              disabled={!gender || !weight || !power20min}
+              disabled={!valid}
               className="group w-full inline-flex items-center justify-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm disabled:opacity-40"
               style={{ background: T.gold, color: T.ink }}
             >
@@ -238,7 +263,7 @@ const FTPCalculator = () => {
 
             {/* Result */}
             <AnimatePresence>
-              {ftp !== null && wkg !== null && category && (
+              {ftp !== null && wkg !== null && (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -249,17 +274,17 @@ const FTPCalculator = () => {
                 >
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <p className="font-mono uppercase mb-1" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}>Estimated FTP</p>
-                      <p className="font-bold" style={{ fontSize: "clamp(24px, 3vw, 36px)", letterSpacing: "-0.02em", color: T.bone }}>{ftp.toFixed(0)} W</p>
+                      <p className="font-mono uppercase mb-1" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}>{mode === "test" ? "Estimated FTP" : "Your FTP"}</p>
+                      <p className="font-bold" style={{ fontSize: "clamp(24px, 3vw, 36px)", letterSpacing: "-0.02em", color: T.bone }}>{ftp} W</p>
                     </div>
                     <div>
-                      <p className="font-mono uppercase mb-1" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}>FTP / kg</p>
+                      <p className="font-mono uppercase mb-1" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}>W/kg</p>
                       <p className="font-bold" style={{ fontSize: "clamp(24px, 3vw, 36px)", letterSpacing: "-0.02em", color: T.bone }}>{wkg.toFixed(2)}</p>
                     </div>
                   </div>
                   <div>
                     <p className="font-mono uppercase mb-1" style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.dim }}>Fitness Level</p>
-                    <p className="font-semibold text-base" style={{ color: T.gold }}>{category.data.name}</p>
+                    <p className="font-semibold text-base" style={{ color: category ? T.gold : T.mist }}>{category ? category.name : "Choose a gender to see your level"}</p>
                   </div>
 
                   {/* Free plan CTA */}
@@ -300,20 +325,20 @@ const FTPCalculator = () => {
                     color: T.bone,
                   }}
                 >
-                  {category.data.name}
+                  {category.name}
                 </h3>
                 <p className="text-sm leading-relaxed mb-6" style={{ color: T.mist }}>
-                  {category.data.description}
+                  {category.description}
                 </p>
 
-                {(category.data.weeklyRides || category.data.weeklyDistance || category.data.oneDayDistance || category.data.averageSpeed || category.data.zwiftCategory) && (
+                {(category.weeklyRides || category.weeklyDistance || category.oneDayDistance || category.averageSpeed || category.zwiftCategory) && (
                   <div className="space-y-3 pt-4" style={{ borderTop: `1px solid ${T.hair}` }}>
                     {[
-                      { label: "Weekly rides", val: category.data.weeklyRides },
-                      { label: "Weekly distance", val: category.data.weeklyDistance },
-                      { label: "Max one-day distance", val: category.data.oneDayDistance },
-                      { label: "Average speed", val: category.data.averageSpeed },
-                      { label: "Zwift category", val: category.data.zwiftCategory },
+                      { label: "Weekly rides", val: category.weeklyRides },
+                      { label: "Weekly distance", val: category.weeklyDistance },
+                      { label: "Max one-day distance", val: category.oneDayDistance },
+                      { label: "Average speed", val: category.averageSpeed },
+                      { label: "Zwift category", val: category.zwiftCategory },
                     ].filter((r) => r.val).map(({ label, val }) => (
                       <div key={label} className="flex justify-between items-baseline">
                         <span className="font-mono uppercase text-[10.5px] tracking-[0.12em]" style={{ color: T.dim }}>{label}</span>
@@ -325,7 +350,7 @@ const FTPCalculator = () => {
 
                 {/* Upsell */}
                 <div className="pt-6 space-y-3" style={{ borderTop: `1px solid ${T.hair}` }}>
-                  <p className="font-semibold text-sm" style={{ color: T.bone }}>Ready to improve?</p>
+                  <p className="font-semibold text-sm" style={{ color: T.bone }}>Want to improve it?</p>
                   {["Structured workouts", "TrainingPeaks compatible", "100% free"].map((item) => (
                     <div key={item} className="flex items-center gap-2">
                       <CheckCircle size={14} style={{ color: T.gold }} />
@@ -367,7 +392,7 @@ const FTPCalculator = () => {
                 <div className="space-y-5">
                   {[
                     { code: "01", title: "Warm-Up (15–20 min)", body: "Easy riding with a few 1-minute high-cadence efforts to prime your legs." },
-                    { code: "02", title: "20-minute Test", body: "Ride at your absolute best sustainable effort. Don't start too hard — aim for even pacing. Record your average power for the full 20 minutes." },
+                    { code: "02", title: "20-minute Test", body: "Ride as hard as you can hold until the end. Don't start too hard, keep the pace even. Then write down your average power for the full 20 minutes." },
                     { code: "03", title: "Cool-Down (10–15 min)", body: "Easy riding to bring heart rate down and aid recovery." },
                   ].map(({ code, title, body }) => (
                     <div key={code} className="flex gap-4">
@@ -380,12 +405,14 @@ const FTPCalculator = () => {
                   ))}
                 </div>
                 <p className="text-xs italic" style={{ color: T.dim }}>
-                  Your FTP is typically 95% of your 20-minute average power. Enter your number into the calculator to get your full result.
+                  Your FTP is usually about 95% of your 20-minute average power. Put your number into the calculator to see the full result.
                 </p>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
+
+        <FtpReference ftp={ftp} wkg={wkg} gender={gender} />
       </div>
     </section>
   );
