@@ -19,20 +19,21 @@ const T = {
 const SERVICES = [
   {
     title: "Consulting",
-    body: "For teams and clubs that want a second opinion. I look at what you have now, we talk it through, and you know what to do next.",
+    body: "For teams and clubs that already have a plan or a coach, but want another pair of eyes. We look at what you have now, and I tell you honestly what I would change and why.",
     points: [
       "Season planning and race calendar",
       "Testing: what to test, when, and how to use the numbers",
-      "Team set-up, training camps and race-day tactics",
+      "Team set-up and training camps",
+      "Race-day tactics",
     ],
   },
   {
     title: "Talks & workshops",
-    body: "For clubs, team kick-offs, bike shops and companies. I explain training in simple words, and there is always time for questions.",
+    body: "For clubs, team kick-offs, bike shops and companies. I explain training in simple words, and we keep enough time for your questions.",
     points: [
       "In person in and around Leipzig, or online",
-      "A talk with questions, or a workshop where people work on their own plan",
-      "I choose the examples for your group, from beginners to racers",
+      "Just a talk, or a workshop where everyone works on their own plan",
+      "I adjust the examples to your group, so beginners are welcome as well",
     ],
   },
 ];
@@ -40,15 +41,15 @@ const SERVICES = [
 const TOPICS = [
   {
     title: "Why most of your training should be easy",
-    body: "What easy really means, and why riding a bit too hard every day holds you back.",
+    body: "What easy really means, and why you stop improving if every ride is a bit too hard.",
   },
   {
     title: "How to fuel a long ride",
-    body: "How many carbs you need per hour, and how to practise it before your race.",
+    body: "How many carbs you need per hour, and why you should practise it before your race.",
   },
   {
     title: "Training with a full-time job",
-    body: "I'm a software engineer and I still race. How to plan your week when time is short.",
+    body: "I'm a software engineer and I still race, so I know this one well. We look at how to plan your week when you don't have much time.",
   },
   {
     title: "How to start a race team",
@@ -172,7 +173,7 @@ function Topics() {
             ))}
           </ul>
           <p className="mt-6 text-[16px] leading-[1.6]" style={{ color: T.mist }}>
-            You have another topic in mind? Just ask me.
+            Do you have another topic in mind? Just let me know.
           </p>
         </div>
       </div>
@@ -188,7 +189,7 @@ function Cta() {
           What do you have <span style={{ color: T.gold }}>in mind?</span>
         </h2>
         <p className="mt-6 max-w-xl text-lg leading-relaxed" style={{ color: T.mist }}>
-          Write me who it&apos;s for, what you need and roughly when. Or book a call and we will go through it together.
+          Just tell me who it&apos;s for, what you need and roughly when. If it&apos;s easier to talk, book a free call and we will go through it together.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <ContactButton />
