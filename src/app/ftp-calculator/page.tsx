@@ -33,23 +33,23 @@ interface FitnessLevel {
 
 const FITNESS_LEVELS: Record<Gender, Record<LevelKey, FitnessLevel>> = {
   male: {
-    worldClass: { name: "World Class", description: "The best of the best — potential to win Grand Tours like the Tour de France. Extraordinary physical and mental endurance." },
+    worldClass: { name: "World Class", description: "The very best riders, who can win Grand Tours like the Tour de France. Extraordinary physical and mental endurance." },
     exceptional: { name: "Exceptional", description: "Professional athletes who can win Pro-continental races. The best Under 23 category cyclists also belong here." },
-    excellent: { name: "Excellent — A Grade / Cat 1", description: "Very competitive amateur who races Cat 1/2. Can win age group in regional triathlons and gran fondos. Front of the pack on weekly group rides.", weeklyRides: "5+", weeklyDistance: "260km+", oneDayDistance: "170km+", averageSpeed: "28–36 km/h" },
-    veryGood: { name: "Very Good — B Grade / Cat 2", description: "Competitive amateurs who regularly podium in local triathlons or gran fondos.", weeklyRides: "4", weeklyDistance: "200km", oneDayDistance: "150km", averageSpeed: "25–29 km/h", zwiftCategory: "A" },
-    good: { name: "Good — C Grade / Cat 3", description: "Competitive at amateur level, participating in Cat 2/3 races.", weeklyRides: "3-4", weeklyDistance: "180km", averageSpeed: "24–28 km/h", zwiftCategory: "B and A" },
-    moderate: { name: "Moderate — D Grade / Cat 4", description: "Casual amateur athletes who participate in occasional bike races or triathlons.", weeklyRides: "3", weeklyDistance: "160km", oneDayDistance: "160km", averageSpeed: "23–27 km/h", zwiftCategory: "C" },
+    excellent: { name: "Excellent, A Grade / Cat 1", description: "Very competitive amateur who races Cat 1/2. Can win age group in regional triathlons and gran fondos. Front of the pack on weekly group rides.", weeklyRides: "5+", weeklyDistance: "260km+", oneDayDistance: "170km+", averageSpeed: "28–36 km/h" },
+    veryGood: { name: "Very Good, B Grade / Cat 2", description: "Competitive amateurs who regularly podium in local triathlons or gran fondos.", weeklyRides: "4", weeklyDistance: "200km", oneDayDistance: "150km", averageSpeed: "25–29 km/h", zwiftCategory: "A" },
+    good: { name: "Good, C Grade / Cat 3", description: "Competitive at amateur level, participating in Cat 2/3 races.", weeklyRides: "3-4", weeklyDistance: "180km", averageSpeed: "24–28 km/h", zwiftCategory: "B and A" },
+    moderate: { name: "Moderate, D Grade / Cat 4", description: "Casual amateur athletes who participate in occasional bike races or triathlons.", weeklyRides: "3", weeklyDistance: "160km", oneDayDistance: "160km", averageSpeed: "23–27 km/h", zwiftCategory: "C" },
     fair: { name: "Fair", description: "Cyclists who ride primarily for fitness and enjoyment.", weeklyRides: "1", weeklyDistance: "35km", oneDayDistance: "70km", averageSpeed: "16–25 km/h", zwiftCategory: "D" },
     novice2: { name: "Novice 2", description: "Leisurely riders who enjoy sightseeing and are most comfortable on bike paths." },
     novice1: { name: "Novice 1", description: "Beginners who are new to cycling or ride occasionally. Early stages of developing cycling skills." },
   },
   female: {
-    worldClass: { name: "World Class", description: "The best of the best — potential to win Grand Tours and Classics. Extraordinary physical and mental endurance." },
+    worldClass: { name: "World Class", description: "The very best riders, who can win Grand Tours and Classics. Extraordinary physical and mental endurance." },
     exceptional: { name: "Exceptional", description: "Professional athletes who can win Pro-continental races." },
-    excellent: { name: "Excellent — A Grade / Cat 1", description: "Very competitive amateur who races Cat 1/2 and can win age groups in regional triathlons.", weeklyRides: "5+", weeklyDistance: "260km+", oneDayDistance: "170km+", averageSpeed: "28–36 km/h" },
-    veryGood: { name: "Very Good — B Grade / Cat 2", description: "Competitive amateurs who regularly podium in local events.", weeklyRides: "4", weeklyDistance: "200km", oneDayDistance: "150km", averageSpeed: "25–29 km/h", zwiftCategory: "A" },
-    good: { name: "Good — C Grade / Cat 3", description: "Competitive at amateur level, riding 3-4 times per week.", weeklyRides: "3-4", weeklyDistance: "180km", averageSpeed: "24–28 km/h", zwiftCategory: "B and A" },
-    moderate: { name: "Moderate — D Grade / Cat 4", description: "Casual amateur athletes who participate in occasional bike races.", weeklyRides: "3", weeklyDistance: "160km", oneDayDistance: "160km", averageSpeed: "23–27 km/h", zwiftCategory: "C" },
+    excellent: { name: "Excellent, A Grade / Cat 1", description: "Very competitive amateur who races Cat 1/2 and can win age groups in regional triathlons.", weeklyRides: "5+", weeklyDistance: "260km+", oneDayDistance: "170km+", averageSpeed: "28–36 km/h" },
+    veryGood: { name: "Very Good, B Grade / Cat 2", description: "Competitive amateurs who regularly podium in local events.", weeklyRides: "4", weeklyDistance: "200km", oneDayDistance: "150km", averageSpeed: "25–29 km/h", zwiftCategory: "A" },
+    good: { name: "Good, C Grade / Cat 3", description: "Competitive at amateur level, riding 3-4 times per week.", weeklyRides: "3-4", weeklyDistance: "180km", averageSpeed: "24–28 km/h", zwiftCategory: "B and A" },
+    moderate: { name: "Moderate, D Grade / Cat 4", description: "Casual amateur athletes who participate in occasional bike races.", weeklyRides: "3", weeklyDistance: "160km", oneDayDistance: "160km", averageSpeed: "23–27 km/h", zwiftCategory: "C" },
     fair: { name: "Fair", description: "Cyclists who ride primarily for fitness and enjoyment.", weeklyRides: "1", weeklyDistance: "35km", oneDayDistance: "70km", averageSpeed: "16–25 km/h", zwiftCategory: "D" },
     novice2: { name: "Novice 2", description: "Leisurely riders who enjoy sightseeing on bike paths." },
     novice1: { name: "Novice 1", description: "Beginners who are new to cycling or ride occasionally." },
@@ -350,7 +350,7 @@ const FTPCalculator = () => {
 
                 {/* Upsell */}
                 <div className="pt-6 space-y-3" style={{ borderTop: `1px solid ${T.hair}` }}>
-                  <p className="font-semibold text-sm" style={{ color: T.bone }}>Ready to improve?</p>
+                  <p className="font-semibold text-sm" style={{ color: T.bone }}>Want to improve it?</p>
                   {["Structured workouts", "TrainingPeaks compatible", "100% free"].map((item) => (
                     <div key={item} className="flex items-center gap-2">
                       <CheckCircle size={14} style={{ color: T.gold }} />
@@ -392,7 +392,7 @@ const FTPCalculator = () => {
                 <div className="space-y-5">
                   {[
                     { code: "01", title: "Warm-Up (15–20 min)", body: "Easy riding with a few 1-minute high-cadence efforts to prime your legs." },
-                    { code: "02", title: "20-minute Test", body: "Ride at your absolute best sustainable effort. Don't start too hard — aim for even pacing. Record your average power for the full 20 minutes." },
+                    { code: "02", title: "20-minute Test", body: "Ride as hard as you can hold until the end. Don't start too hard, keep the pace even. Then write down your average power for the full 20 minutes." },
                     { code: "03", title: "Cool-Down (10–15 min)", body: "Easy riding to bring heart rate down and aid recovery." },
                   ].map(({ code, title, body }) => (
                     <div key={code} className="flex gap-4">
@@ -405,7 +405,7 @@ const FTPCalculator = () => {
                   ))}
                 </div>
                 <p className="text-xs italic" style={{ color: T.dim }}>
-                  Your FTP is typically 95% of your 20-minute average power. Enter your number into the calculator to get your full result.
+                  Your FTP is usually about 95% of your 20-minute average power. Put your number into the calculator to see the full result.
                 </p>
               </motion.div>
             )}

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "1:1 coaching from an INSCYD-certified coach. Core €175/month, Performance €250/month with an INSCYD PPD test every 6 months, PRO by application.",
   openGraph: {
-    title: " Coaching Plans & Pricing | Ventro Cycling",
+    title: "Coaching Plans & Pricing | Ventro Cycling",
     description:
       "1:1 coaching from an INSCYD-certified coach. Core €175/month, Performance €250/month with an INSCYD PPD test every 6 months, PRO by application.",
   },

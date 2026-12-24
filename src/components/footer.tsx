@@ -99,7 +99,7 @@ export function Footer() {
                     className="font-mono uppercase text-[11px] tracking-[0.14em] transition-colors hover:text-[var(--fg)]"
                     style={{ color: T.dim }}
                   >
-                    {label} — {handle}
+                    {label}: {handle}
                   </a>
                 </li>
               ))}

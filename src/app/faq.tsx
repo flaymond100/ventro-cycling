@@ -18,59 +18,59 @@ const T = {
 export const FAQS = [
   {
     title: "Why not Zwift or a TrainingPeaks plan?",
-    desc: "Plans are written for an average rider. Ventro adjusts every week to your fatigue, schedule and test data. When you get sick or travel, your plan changes. A PDF doesn't.",
+    desc: "Those plans are written for an average rider. I adjust yours every week to your fatigue, schedule and test data. If you get sick or travel, your plan changes. A PDF can't do that.",
   },
   {
     title: "Can I do the INSCYD test outside Leipzig?",
-    desc: "Yes. The INSCYD PPD test (€179) runs remotely on your own power meter or smart trainer. Only the lactate test (€299) is in Leipzig.",
+    desc: "Yes. You can do the INSCYD PPD test (€179) remotely on your own power meter or smart trainer. Only the lactate test (€299) is in Leipzig.",
   },
   {
     title: "Do you coach triathlon?",
-    desc: "Yes. Road cycling is the focus, and PRO includes full multisport coaching.",
+    desc: "Yes. Road cycling is my main focus, and PRO includes full multisport coaching.",
   },
   {
     title: "Are your training plans suitable for beginner cyclists?",
-    desc: "Beginners are welcome — but only if you're committed to training with structure and data. This isn't a casual get-fit program: you'll need a power meter or smart trainer and the willingness to follow a plan consistently. If that's you, we'll build a solid base and progress you the right way. If you're after a generic, low-effort plan, we're not the right fit.",
+    desc: "Beginners are welcome, if you really want to train with structure and data. You need a power meter or smart trainer, and you need to follow the plan consistently. Then we build a solid base first and go step by step. If you want something casual or a generic plan, I'm probably not the right coach for you.",
   },
   {
     title: "I want to race at a high level, can your coaching help me get there?",
-    desc: "Definitely. We work with competitive cyclists targeting podiums, race wins, and category upgrades. You'll get structured periodisation, detailed data analysis, and racing-specific training blocks tailored to your peak events.",
+    desc: "Yes, for sure. I work with competitive cyclists who want podiums, race wins or a higher category. You get structured periodisation, detailed data analysis and race-specific training blocks before your main events.",
   },
   {
     title: "How do you track performance progress for serious athletes?",
-    desc: "We monitor key metrics like power curves, training load (CTL/ATL), fatigue management, and FTP. We use this data to fine-tune your workouts and ensure you're peaking at the right time without overtraining.",
+    desc: "I look at your power curve, training load (CTL/ATL), fatigue and FTP. Then I adjust your workouts, so you are in your best shape at the right time and don't overtrain.",
   },
   {
     title: "How often are the training plans updated?",
-    desc: "We update your plan on a weekly basis based on your progress, feedback, and data. This ensures the training remains effective, aligned with your goals, and adapts to changes in your performance or schedule.",
+    desc: "Every week. I look at your progress, feedback and data, and check that the training still fits your goals. If your form or your schedule changes, the plan changes as well.",
   },
   {
     title: "How long does it take to see improvements in cycling performance?",
-    desc: "Many cyclists notice improvements in endurance, power, or speed within the first 3–4 weeks. More significant results typically come after consistent training over 2–3 months.",
+    desc: "Many cyclists feel a difference in endurance, power or speed in the first 3–4 weeks. Bigger results usually need 2–3 months of consistent training.",
   },
   {
     title: "What makes your cycling coaching different?",
-    desc: "We focus on data-driven and personalized coaching. Your plan is built around your power or heart rate zones, goals, available time, and event schedule. It's not a one-size-fits-all program.",
+    desc: "It's personal and based on data. I build your plan around your power or heart rate zones, your goals, the time you have and your races. It's made for you, so it won't look like someone else's plan.",
   },
   {
     title: "How do I know if I'm ready for a more advanced plan?",
-    desc: "If you've been riding regularly and want to target specific performance metrics or race goals, you're likely ready. Our coach can assess your data and tailor the plan to challenge you appropriately.",
+    desc: "If you ride regularly and have a clear goal, like a power number or a race, you are probably ready. I can check your data and make the plan hard enough for you, but not too hard.",
   },
   {
     title: "Can I switch goals during the training period?",
-    desc: "Yes. If your objectives change—like shifting focus from a gran fondo to criterium racing—we'll adjust your plan accordingly. Flexibility is part of our coaching philosophy.",
+    desc: "Yes. If your goal changes, for example from a gran fondo to criterium racing, I adjust your plan. That's a normal part of coaching.",
   },
   {
     title: "What equipment do I need for your cycling plans?",
-    desc: "At minimum, you'll need a road bike and a cycling computer. A power meter or heart rate monitor is highly recommended for more precise training and analysis. We can help you choose the right setup for your goals and budget.",
+    desc: "At minimum, a road bike and a cycling computer. I really recommend a power meter or heart rate monitor as well, because then we can train and analyse more precisely. If you are not sure what to buy, I can help you find the right setup for your goals and budget.",
   },
   {
     title: "What if I miss a ride or need to change my schedule?",
-    desc: "No problem. Life happens. Your coach will adjust your plan based on changes in availability or missed sessions, so you stay on track without unnecessary stress.",
+    desc: "All good, life happens. Just tell me, and I will adjust your plan to the time you have. You stay on track without extra stress.",
   },
   {
     title: "Do I need a specific fitness level to start?",
-    desc: "You don't need to be fast yet, but you do need to be serious. We work best with committed amateur racers and long-course athletes who train with power or heart rate and want real structure. Your current numbers just set a realistic starting point — the willingness to train with data is what matters.",
+    desc: "You don't need to be fast yet, but you need to be serious about it. I work best with amateur racers and long-course athletes who train with power or heart rate and want real structure. Your current numbers only show us where to start. It's more important that you want to train with data.",
   },
 ];
 

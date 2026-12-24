@@ -15,7 +15,7 @@ const T = {
 const EXPECT = [
   { k: "20 min", v: "Video call, free and with no obligation" },
   { k: "Your goals", v: "Events, current fitness and the time you have to train" },
-  { k: "Next steps", v: "Which coaching option fits, and how we would start" },
+  { k: "Next steps", v: "Which coaching option fits you, and how we would start" },
 ];
 
 function BookCallIntro() {
@@ -35,8 +35,7 @@ function BookCallIntro() {
           Book a Free <span style={{ color: T.gold }}>Intro Call.</span>
         </h1>
         <p className="max-w-2xl text-base leading-relaxed" style={{ color: T.mist }}>
-          Pick a time that suits you. We&apos;ll talk through where you are now, where you want to be, and whether
-          coaching with Ventro is the right fit.
+          Pick a time that works for you. We will talk about where you are now, where you want to be and if coaching with me is a good fit.
         </p>
 
         <dl className="mt-10 grid gap-px sm:grid-cols-3" style={{ background: T.hair, border: `1px solid ${T.hair}` }}>

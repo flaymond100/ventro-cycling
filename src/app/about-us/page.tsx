@@ -23,12 +23,12 @@ const T = {
 };
 
 // ── Copy ──────────────────────────────────────────────────────────────────
-// First-person throughout. Bio verbatim per positioning brief.
+// First-person throughout, in Kostiantyn's own voice.
 const BIO = [
-  "I'm not a retired pro selling nostalgia, and I'm not an algorithm. I'm a working engineer, a father and a competitive cyclist: Gran Fondo World Championship rider, multiple top-10 finisher at big international races, founder of NRC International Team and sports director of Prolog Cycling Team in Leipzig.",
-  "I coach the way I train. As an INSCYD-certified coach, I build every plan on your actual data (power, metabolic profile, recovery) and on the honest constraint most plans ignore: you have a job and a life. My job is to make sure every hour you can give the bike returns the maximum.",
-  "As sports director of Prolog Cycling Team, I run a women's road team's whole season: race programme, training camps and race-day decisions. Managing a squad taught me that the best plan is the one an athlete can actually execute, week after week, around a real life. That's what I build for every rider I coach.",
-  "I keep my roster small on purpose. Fewer athletes, more attention, better results.",
+  "I'm not a retired pro, and I'm not an algorithm. I'm an engineer with a normal job, a father and a cyclist who still races. I've ridden the Gran Fondo World Championships and finished in the top 10 several times at big international races. I founded NRC International Team, and I'm sports director of Prolog Cycling Team in Leipzig.",
+  "I coach the way I train. I'm an INSCYD-certified coach, so I build every plan on your own data: power, metabolic profile and recovery. I also plan around something most plans ignore: you have a job and a life. So my job is to get the most out of every hour you can give to the bike.",
+  "At Prolog I run the whole season of a women's road team: race programme, training camps and decisions on race day. It taught me that the best plan is the one you can really do, week after week, next to everything else in your life. So that's what I build for every rider I coach.",
+  "I keep my roster small on purpose. With fewer athletes I have more time for each one, and the results are better.",
 ];
 
 // Real photos of Kosta. Swap files in src/config/photos.ts.
@@ -39,15 +39,15 @@ const PHOTOS = [
 ];
 
 const FOR = [
-  "You're training for a gran fondo, a road race, or a long-course triathlon — and you have a job, a family, and maybe 6–12 hours a week.",
-  "You own a power meter (or a smart trainer) and you want your numbers to actually mean something.",
-  "You want a coach who adapts the plan when life happens, not a PDF that expires.",
+  "You are training for a gran fondo, a road race or a long-course triathlon, and you also have a job, a family and maybe 6–12 hours a week.",
+  "You have a power meter (or a smart trainer) and you want to know what your numbers mean.",
+  "You want a coach who changes the plan when life happens. A PDF can't do that.",
 ];
 
 const NOT_FOR = [
-  "You're looking for the cheapest generic plan on the internet.",
-  "You want motivation, not structure. I'll hold you accountable — I won't chase you.",
-  "You're not willing to train with data.",
+  "You want the cheapest generic plan on the internet.",
+  "You only want motivation, without structure. I will hold you accountable, but I won't chase you.",
+  "You don't want to train with data.",
 ];
 
 // ── Motion ────────────────────────────────────────────────────────────────

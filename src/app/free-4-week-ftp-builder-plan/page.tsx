@@ -27,17 +27,17 @@ const STEPS = [
   {
     code: "01",
     title: "Click 'Plan Description'",
-    body: "Review the full 4-Week FTP Builder plan on TrainingPeaks before you claim it.",
+    body: "Have a look at the full 4-Week FTP Builder plan on TrainingPeaks first.",
   },
   {
     code: "02",
-    title: "Submit your email below",
-    body: "Fill in your name and email. We'll send you your free plan access within 24 hours.",
+    title: "Leave your email below",
+    body: "Fill in your name and email. I'll send you access to the free plan within 24 hours.",
   },
   {
     code: "03",
     title: "Start training",
-    body: "Load the plan in TrainingPeaks and begin your first structured training block.",
+    body: "Open the plan in TrainingPeaks and start your first structured training block.",
   },
 ];
 
@@ -101,12 +101,12 @@ const Free4WeekPlan = () => {
         .then(
           () => {
             toast.success(
-              "You're all set! We'll email you within 24 hours, so keep an eye on your inbox.",
+              "Thanks! I'll email you within 24 hours, so please keep an eye on your inbox.",
               { style: { color: "white", background: "#1C1A16" }, duration: 40000 }
             );
             resetForm();
           },
-          () => toast.error("Error happened, please try again!")
+          () => toast.error("Something went wrong, please try again.")
         )
         .finally(() => setDisabled(false));
     },
@@ -154,9 +154,7 @@ const Free4WeekPlan = () => {
           className="mb-8 max-w-xl text-lg leading-relaxed"
           style={{ color: T.mist }}
         >
-          We understand you might not be ready to commit to a paid plan yet.
-          That's why we're offering a completely free 4-Week FTP Builder Plan
-          to get you started.
+          Maybe you are not ready for a paid plan yet, all good. Start with my 4-Week FTP Builder Plan, it&apos;s completely free.
         </motion.p>
 
         {/* External plan CTA */}
@@ -313,7 +311,7 @@ const Free4WeekPlan = () => {
             className="group inline-flex items-center gap-2 font-semibold"
             style={{ color: T.gold }}
           >
-            Ready for real coaching? See plans
+            Want a coach as well? See plans
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

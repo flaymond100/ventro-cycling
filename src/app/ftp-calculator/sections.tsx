@@ -115,8 +115,7 @@ export function FtpReference({ ftp, wkg, gender }: { ftp: number | null; wkg: nu
         intro={
           <>
             <p>
-              The table shows the lowest W/kg for each level. Men and women have separate scales. Treat it as a guide,
-              not a verdict.
+              The table shows the lowest W/kg for each level. Men and women have separate scales. It&apos;s only a guide, so don&apos;t take it too seriously.
             </p>
             <p>
               Age is not part of the formula: 3.5 W/kg is 3.5 W/kg at 25 or 55. Aerobic power tends to fall with age, and
