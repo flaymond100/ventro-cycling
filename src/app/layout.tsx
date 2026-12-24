@@ -104,7 +104,7 @@ const schema = {
       jobTitle: "Founder & Head Cycling Coach",
       worksFor: { "@id": ORG_ID },
       url: "https://www.ventrocycling.com/about-us/",
-      image: "https://www.ventrocycling.com/image/Kostiantyn-coach.webp",
+      image: "https://www.ventrocycling.com/image/kosta-coach.webp",
       sameAs: ["https://www.instagram.com/ventro.cycling.coaching/"],
     },
   ],
