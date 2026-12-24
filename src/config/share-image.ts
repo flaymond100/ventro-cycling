@@ -1,7 +1,7 @@
 // Pictures shown when a page is shared (WhatsApp, Facebook, LinkedIn, X).
 // A page that sets its own `openGraph` replaces the one in the root layout
 // completely, so each page has to list its image itself.
-// Made from the home hero and the team coaching photo: 1200x630 JPEG.
+// Made from the home hero and the consulting and talks photo: 1200x630 JPEG.
 export const SHARE_IMAGE = {
   url: "https://www.ventrocycling.com/image/share.jpg",
   width: 1200,
