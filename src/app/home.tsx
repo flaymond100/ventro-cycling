@@ -753,6 +753,9 @@ function TeamAndRaces() {
           </Card>
         </div>
       </div>
+      <motion.div variants={rise} className="mt-10">
+        <TextLink href="/consulting-and-talks">Consulting and talks for teams and clubs</TextLink>
+      </motion.div>
     </Section>
   );
 }

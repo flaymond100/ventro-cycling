@@ -15,6 +15,7 @@ export const NAV_MENU = [
   { name: "Free 4-Week Plan", href: "/free-4-week-ftp-builder-plan" },
   { name: "FTP Calculator", href: "/ftp-calculator" },
   { name: "Testimonials", href: "/testimonials" },
+  { name: "Consulting & Talks", href: "/consulting-and-talks" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -25,6 +26,7 @@ const BAR_LINKS = [
   { name: "Free plan", href: "/free-4-week-ftp-builder-plan" },
   { name: "FTP calculator", href: "/ftp-calculator" },
   { name: "Athletes", href: "/testimonials" },
+  { name: "Consulting & talks", href: "/consulting-and-talks" },
   { name: "About", href: "/about-us" },
 ];
 
