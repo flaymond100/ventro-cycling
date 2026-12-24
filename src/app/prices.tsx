@@ -133,7 +133,7 @@ const STEPS = [
   {
     code: "03",
     title: "Start training",
-    body: "You get your plan in TrainingPeaks every Friday for the week ahead. If your week changes, the plan changes as well.",
+    body: "You get your plan in TrainingPeaks for the 1–2 weeks ahead. If your week changes, the plan changes as well.",
   },
 ];
 
