@@ -100,7 +100,7 @@ const TIERS: Tier[] = [
       "Plan built around business travel, family weeks and hotel gyms, changed the same day when needed",
       "Direct WhatsApp/phone line",
       "Monthly video calls, up to 3 per month when needed",
-      "INSCYD PPD test (power test) every 3 months included",
+      "INSCYD PPD test (power test) every 3–4 months included",
       "Priority scheduling for in-person testing in Leipzig",
       "Pacing, fuelling and gear/position review for key races",
     ],
@@ -423,7 +423,7 @@ export function Prices() {
                 </li>
                 <li className="flex justify-between gap-4">
                   <span>PRO</span>
-                  <span className="font-mono">PPD every 4 months, included</span>
+                  <span className="font-mono">PPD every 3–4 months, included</span>
                 </li>
               </ul>
             </div>

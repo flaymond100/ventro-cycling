@@ -522,7 +522,7 @@ function NotAnApp() {
           <ul className="mt-6 flex flex-col gap-4 text-[16px] leading-[1.55]" style={{ color: t.mist }}>
             {[
               "You race, or want to: road races, crits, gran fondos, long-course triathlon.",
-              "You have 6–15 hours a week, a job and a life.",
+              "You have 6–12 hours a week, a job and a life.",
               "You train with a power meter or smart trainer and want to know what the numbers mean.",
               "You want support from a real coach."
             ].map((x) => (

@@ -26,7 +26,7 @@ export const FAQS = [
   },
   {
     title: "Do you coach triathlon?",
-    desc: "Yes. Road cycling is my main focus, and PRO includes full multisport coaching.",
+    desc: "Yes. Road cycling is my main focus, but triathlon and running are included in Performance and PRO as well.",
   },
   {
     title: "Are your training plans suitable for beginner cyclists?",
