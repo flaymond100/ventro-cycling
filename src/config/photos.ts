@@ -34,11 +34,24 @@ export const PHOTOS = {
     alt: "Kostiantyn Garbar, Prolog Cycling Team sports director, in a team sweater with Ventro and Prolog logos",
     position: "50% 38%",
   },
+  // Prolog team kick-off, Leipzig, 12 Dec 2026. The audience is only seen from behind.
   // Home "Team & races" section (landscape frame).
-  portrait: {
-    src: "/image/kosta-portrait.webp",
-    alt: "Portrait of coach Kostiantyn Garbar in a Prolog Cycling Team sweater",
-    position: "50% 15%",
+  teamKickoff: {
+    src: "/image/kosta-team-kickoff.webp",
+    alt: "Kostiantyn Garbar presenting to the riders and staff of Prolog Cycling Team at the 2027 season kick-off in Leipzig",
+    position: "25% 50%",
+  },
+  // About page photo row (4:5 frame).
+  teamTalk: {
+    src: "/image/kosta-team-talk.webp",
+    alt: "Kostiantyn Garbar standing at a laptop and talking to the Prolog Cycling Team",
+    position: "40% 30%",
+  },
+  // Team coaching page intro (4:5 frame).
+  teamBriefing: {
+    src: "/image/kosta-team-briefing.webp",
+    alt: "Kostiantyn Garbar explaining a point with both hands in front of the Prolog Cycling Team",
+    position: "50% 18%",
   },
   testing: {
     src: "/image/inscyd-lactate-test.webp",
