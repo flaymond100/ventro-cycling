@@ -1,40 +1,23 @@
 // Central config for the INSCYD tests — single source of truth for the pricing
-// page, its JSON-LD and checkout links.
+// page and its JSON-LD.
 //
 // Two tests:
 //   PPD (Power Performance Decoder) — power-based, done remotely on the
 //     athlete's own power meter or smart trainer. Included in Performance and PRO.
 //   Lactate test — blood-lactate protocol, in person in Leipzig.
-//
-// Payment happens via one-off Stripe Payment Links (no subscription). The link
-// URLs are injected from the build environment.
-//
-// STRIPE PLACEHOLDER — Kosta: create one one-off Stripe Price + Payment Link
-// per test and set the URLs in .env:
-//   PPD test      €179 -> NEXT_PUBLIC_STRIPE_LINK_INSCYD_PPD
-//   Lactate test  €299 -> NEXT_PUBLIC_STRIPE_LINK_INSCYD (Core clients pay €250
-//                         via a promotion code)
-// Set each Payment Link's confirmation page to redirect to /contact/ so the
-// athlete can agree a date after paying.
-
-import { PAYMENT_FALLBACK_PATH } from "./pricing";
 
 export const INSCYD_CURRENCY = "EUR";
 
-// Fall back to the contact page until a Payment Link is configured, so the
-// CTA is never a dead link.
 export const INSCYD_PPD_TEST = {
   name: "INSCYD PPD test",
   short: "Power test, remote",
   price: 179,
-  checkoutHref: process.env.NEXT_PUBLIC_STRIPE_LINK_INSCYD_PPD || PAYMENT_FALLBACK_PATH,
 };
 
 export const INSCYD_LACTATE_TEST = {
   name: "INSCYD lactate test",
   short: "Lactate test, in Leipzig",
   price: 299,
-  checkoutHref: process.env.NEXT_PUBLIC_STRIPE_LINK_INSCYD || PAYMENT_FALLBACK_PATH,
 };
 
 export const INSCYD_TESTS = [INSCYD_PPD_TEST, INSCYD_LACTATE_TEST];

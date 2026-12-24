@@ -12,7 +12,7 @@ const T = {
 };
 
 // TODO: Kostiantyn / legal review — payment terms below were updated to reflect the
-// new Stripe monthly-subscription model (previously listed Lite/Premium/Deluxe
+// new monthly-subscription model (previously listed Lite/Premium/Deluxe
 // EUR 100/150/300 packages paid by bank transfer). Please confirm the trial,
 // payment, refund (14-day) and termination wording matches the new tiers.
 const TERMS = [
@@ -26,7 +26,7 @@ const TERMS = [
   },
   {
     title: "3. Payment",
-    body: "Paid coaching tiers are billed as recurring monthly subscriptions through our payment provider, Stripe. Payment details are entered securely at checkout, and the subscription renews monthly until cancelled.",
+    body: "Paid coaching tiers are billed as recurring monthly subscriptions. The subscription renews monthly until cancelled.",
   },
   {
     title: "4. Termination of Contract",
