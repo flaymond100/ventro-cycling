@@ -14,13 +14,13 @@ export const PHOTOS = {
   // Wide crop for tablet and desktop (left side already fades to ink for the headline).
   // Focal points for both hero crops are set with responsive classes in Hero (home.tsx).
   hero: {
-    src: "/image/hero-fit-wide.webp",
-    alt: "Kostiantyn Garbar taking an earlobe lactate sample from an NRC rider during a lab test",
+    src: "/image/hero-outdoor-wide.webp",
+    alt: "Kostiantyn Garbar taking an earlobe lactate sample from a rider at the roadside during a training camp",
   },
   // Portrait crop of the same shot, served below the md breakpoint.
   heroMobile: {
-    src: "/image/hero-fit-portrait.webp",
-    alt: "Kostiantyn Garbar taking an earlobe lactate sample from an NRC rider during a lab test",
+    src: "/image/hero-outdoor-portrait.webp",
+    alt: "Kostiantyn Garbar taking an earlobe lactate sample from a rider at the roadside during a training camp",
   },
   racing: {
     src: "/image/nrc_kosta.webp",
