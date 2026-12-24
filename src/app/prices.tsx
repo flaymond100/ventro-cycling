@@ -4,12 +4,10 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import {
-  STRIPE_LINK_CORE,
-  STRIPE_LINK_PERFORMANCE,
   PRO_APPLICATION_PATH,
   PRO_SPOTS_LEFT,
   PRO_SPOTS_TOTAL,
-  PAYMENT_FALLBACK_PATH,
+  CONTACT_PATH,
   PRICE_CORE,
   PRICE_PERFORMANCE,
   INSCYD_PRICE_CORE_CLIENT,
@@ -110,20 +108,12 @@ const TIERS: Tier[] = [
   },
 ];
 
-function tierHref(id: Tier["id"]): string {
-  if (id === "pro") return PRO_APPLICATION_PATH;
-  const link = id === "core" ? STRIPE_LINK_CORE : STRIPE_LINK_PERFORMANCE;
-  // STRIPE PLACEHOLDER: empty until Kosta pastes the Payment Link into .env.
-  // Falls back to the contact page so the CTA is never a dead link.
-  return link || PAYMENT_FALLBACK_PATH;
-}
-
 // ── Copy ──────────────────────────────────────────────────────────────────
 const STEPS = [
   {
     code: "01",
     title: "Book a free intro call",
-    body: "20 minutes to talk about your goals, your week and your race calendar. After that it's easier to pick the right plan.",
+    body: "30 minutes to talk about your goals, your week and your race calendar. After that it's easier to pick the right plan.",
   },
   {
     code: "02",
@@ -149,8 +139,7 @@ const rise = {
 
 // ── Tier card ───────────────────────────────────────────────────────────────
 function TierCta({ id, featured, label }: { id: Tier["id"]; featured?: boolean; label: string }) {
-  const href = tierHref(id);
-  const external = href.startsWith("http");
+  const href = id === "pro" ? PRO_APPLICATION_PATH : CONTACT_PATH;
   const className =
     "group mt-10 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg px-7 text-sm font-semibold";
   // One gold button per screen: only the recommended plan gets the gold fill.
@@ -158,23 +147,10 @@ function TierCta({ id, featured, label }: { id: Tier["id"]; featured?: boolean; 
     ? { background: T.gold, color: T.ink }
     : { background: "transparent", color: T.bone, border: `1px solid ${T.steel}` };
 
-  const inner = (
-    <>
-      {label}
-      <ArrowRight size={16} strokeWidth={2} className="transition-transform group-hover:translate-x-1" />
-    </>
-  );
-
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={className} style={style}>
-        {inner}
-      </a>
-    );
-  }
   return (
     <Link href={href} className={className} style={style}>
-      {inner}
+      {label}
+      <ArrowRight size={16} strokeWidth={2} className="transition-transform group-hover:translate-x-1" />
     </Link>
   );
 }

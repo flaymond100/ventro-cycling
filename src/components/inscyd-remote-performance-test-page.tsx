@@ -13,7 +13,7 @@ import {
   Mountain,
 } from "lucide-react";
 import { INSCYD_FAQ, INSCYD_LACTATE_TEST, INSCYD_PPD_TEST, formatEuro } from "@/config/inscyd";
-import { INSCYD_PRICE_CORE_CLIENT } from "@/config/pricing";
+import { CONTACT_PATH, INSCYD_PRICE_CORE_CLIENT } from "@/config/pricing";
 import { ThemedLogo } from "@/components/themed-logo";
 import { PHOTOS } from "@/config/photos";
 
@@ -45,7 +45,7 @@ const INCLUDED = [
 ];
 
 const STEPS = [
-  { code: "01", title: "Book your test", body: "You pay online, one time." },
+  { code: "01", title: "Book your test", body: "Send me a message with the test you want." },
   { code: "02", title: "Agree a date", body: "We agree on a date and I send you the protocol." },
   { code: "03", title: "Do the test", body: "Remotely on your own power meter, or with me in Leipzig." },
   {
@@ -115,29 +115,15 @@ function CtaLink({
   primary?: boolean;
   className?: string;
 }) {
-  const external = href.startsWith("http");
   const classes = `group inline-flex items-center justify-center gap-2 h-12 rounded-lg px-7 font-semibold text-sm ${className}`;
   const style = primary
     ? { background: T.gold, color: T.ink }
     : { background: "transparent", color: T.bone, border: `1px solid ${T.hair}` };
 
-  const inner = (
-    <>
-      {label}
-      <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-    </>
-  );
-
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} style={style}>
-        {inner}
-      </a>
-    );
-  }
   return (
     <Link href={href} className={classes} style={style}>
-      {inner}
+      {label}
+      <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
     </Link>
   );
 }
@@ -321,7 +307,7 @@ export default function InscydRemotePerformanceTestPage() {
                     </p>
                   </div>
                   <CtaLink
-                    href={test.checkoutHref}
+                    href={CONTACT_PATH}
                     label={label}
                     primary
                     className="w-full sm:w-auto sm:self-start"

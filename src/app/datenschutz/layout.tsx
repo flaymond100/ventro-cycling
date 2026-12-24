@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Datenschutzerklärung",
   description:
-    "Datenschutzerklärung von Ventro Cycling Coaching: Hosting, Kontaktformular, Zahlungen (Stripe), TrainingPeaks, Webanalyse und Cookies.",
+    "Datenschutzerklärung von Ventro Cycling Coaching: Hosting, Kontaktformular, TrainingPeaks, Webanalyse und Cookies.",
   openGraph: {
     title: "Datenschutzerklärung | Ventro Cycling",
     description:
-      "Datenschutzerklärung von Ventro Cycling Coaching: Hosting, Kontaktformular, Zahlungen (Stripe), TrainingPeaks, Webanalyse und Cookies.",
+      "Datenschutzerklärung von Ventro Cycling Coaching: Hosting, Kontaktformular, TrainingPeaks, Webanalyse und Cookies.",
   },
   robots: { index: false, follow: true },
   alternates: {

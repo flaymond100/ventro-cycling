@@ -17,10 +17,8 @@ const T = {
 
   Consent: Google Analytics is gated behind an opt-in consent banner
   (src/components/consent.tsx) — GA is not loaded until the visitor accepts,
-  matching Section 9 below (Art. 6(1)(a) DSGVO + § 25 TDDDG). Consent can be
+  matching Section 8 below (Art. 6(1)(a) DSGVO + § 25 TDDDG). Consent can be
   revoked via the footer "Cookie settings" link.
-  Note: Stripe (js.stripe.com) is treated as service-necessary and still loads
-  on the pages that use it (see §7).
 */
 
 const SECTIONS = [
@@ -45,35 +43,31 @@ const SECTIONS = [
     body: "Für die Buchung von Beratungs- und Kennenlerngesprächen nutzen wir den Dienst Calendly (Calendly, LLC, USA). Wenn Sie einen Termin buchen, verarbeitet Calendly die von Ihnen angegebenen Daten (z. B. Name, E-Mail-Adresse, Terminwunsch) in unserem Auftrag. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Es gelten zusätzlich die Datenschutzhinweise von Calendly.",
   },
   {
-    title: "7. Zahlungsabwicklung (Stripe)",
-    body: "Für die Buchung kostenpflichtiger Coaching-Pakete setzen wir den Zahlungsdienstleister Stripe ein (Stripe Payments Europe, Ltd., Irland; ggf. Stripe, Inc., USA). Auf der Seite „Plans & Pricing“ wird hierzu eine Stripe-Komponente eingebunden, die beim Laden Skripte von js.stripe.com nachlädt; dabei wird Ihre IP-Adresse an Stripe übermittelt und Stripe kann Cookies zur Betrugsprävention setzen. Ihre Zahlungs- und Rechnungsdaten geben Sie direkt bei Stripe ein und werden dort verarbeitet; vollständige Zahlungsdaten (z. B. Kreditkartennummern) erhalten wir nicht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) sowie Art. 6 Abs. 1 lit. f DSGVO (Betrugsprävention). Weitere Informationen finden Sie in der Datenschutzerklärung von Stripe.",
-  },
-  {
-    title: "8. Trainingsplattform (TrainingPeaks)",
+    title: "7. Trainingsplattform (TrainingPeaks)",
     body: "Die Coaching-Leistung wird über die Plattform TrainingPeaks (Peaksware, LLC, USA) erbracht. Für die Erstellung und laufende Anpassung Ihres Trainingsplans werden dort Trainingsdaten verarbeitet, insbesondere Leistungs-/Wattdaten, Herzfrequenz, Trainingsverlauf und Feedback sowie ggf. gesundheits- und leistungsbezogene Angaben. Für die Nutzung ist ein eigenes TrainingPeaks-Konto erforderlich; es gelten zusätzlich die Datenschutzbestimmungen von TrainingPeaks. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO; soweit Gesundheitsdaten verarbeitet werden, erfolgt dies auf Grundlage Ihrer ausdrücklichen Einwilligung nach Art. 9 Abs. 2 lit. a DSGVO.",
   },
   {
-    title: "9. Webanalyse (Google Analytics)",
+    title: "8. Webanalyse (Google Analytics)",
     body: "Diese Website nutzt Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google Analytics verwendet Cookies und ähnliche Technologien und verarbeitet Nutzungsdaten (z. B. gekürzte IP-Adresse, Geräte- und Browserinformationen, aufgerufene Seiten und Interaktionen), um die Nutzung der Website auszuwerten. Dabei können Daten auch an Server von Google in den USA übermittelt werden. Rechtsgrundlage ist Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO in Verbindung mit § 25 Abs. 1 TDDDG. Die Einwilligung ist freiwillig und jederzeit mit Wirkung für die Zukunft widerrufbar. Sie können die Erfassung durch Google Analytics zudem mit dem Browser-Add-on zur Deaktivierung von Google Analytics unterbinden.",
   },
   {
-    title: "10. Schriftarten (lokal gehostet)",
+    title: "9. Schriftarten (lokal gehostet)",
     body: "Zur einheitlichen Darstellung von Schriftarten nutzt diese Website Web Fonts, die über die Funktion „next/font“ beim Erstellen der Website lokal eingebunden und von unserem Server ausgeliefert werden. Eine Verbindung zu Servern von Google findet beim Aufruf der Website hierdurch nicht statt.",
   },
   {
-    title: "11. Cookies",
-    body: "Diese Website verwendet technisch notwendige Cookies sowie – im Zusammenhang mit Webanalyse und Zahlungsabwicklung – Cookies von Drittanbietern (Google, Stripe). Nicht notwendige Cookies werden nur auf Grundlage Ihrer Einwilligung gesetzt. Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden, Cookies nur im Einzelfall erlauben, generell ausschließen sowie das automatische Löschen von Cookies beim Schließen des Browsers aktivieren.",
+    title: "10. Cookies",
+    body: "Diese Website verwendet technisch notwendige Cookies sowie – im Zusammenhang mit Webanalyse – Cookies von Drittanbietern (Google). Nicht notwendige Cookies werden nur auf Grundlage Ihrer Einwilligung gesetzt. Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden, Cookies nur im Einzelfall erlauben, generell ausschließen sowie das automatische Löschen von Cookies beim Schließen des Browsers aktivieren.",
   },
   {
-    title: "12. Speicherdauer",
+    title: "11. Speicherdauer",
     body: "Personenbezogene Daten werden nur so lange gespeichert, wie es für die jeweiligen Zwecke erforderlich ist oder gesetzliche Aufbewahrungsfristen (z. B. handels- und steuerrechtliche Fristen) dies vorschreiben. Nach Wegfall des jeweiligen Zwecks und Ablauf etwaiger Fristen werden die Daten routinemäßig gelöscht.",
   },
   {
-    title: "13. Änderungen dieser Datenschutzerklärung",
+    title: "12. Änderungen dieser Datenschutzerklärung",
     body: "Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen umzusetzen. Für Ihren erneuten Besuch gilt dann die neue Datenschutzerklärung.",
   },
   {
-    title: "14. Kontakt für Datenschutzanfragen",
+    title: "13. Kontakt für Datenschutzanfragen",
     body: "Bei Fragen zur Erhebung, Verarbeitung oder Nutzung Ihrer personenbezogenen Daten sowie zur Ausübung Ihrer Rechte wenden Sie sich bitte an: kostiantyn.garbar@prolog-cycling.com. Weitere Angaben zum Verantwortlichen finden Sie in unserem Impressum.",
   },
 ];
