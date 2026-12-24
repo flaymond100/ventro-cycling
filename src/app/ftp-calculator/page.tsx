@@ -1,6 +1,6 @@
 "use client";
 
-import { Navbar, Footer } from "@/components";
+import { Footer } from "@/components";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
@@ -394,7 +394,6 @@ const FTPCalculator = () => {
 export default function FTPCalculatorPage() {
   return (
     <>
-      <Navbar />
       <FTPCalculator />
       <Footer />
     </>

@@ -1,5 +1,5 @@
 "use client";
-import { Footer, Navbar } from "@/components";
+import { Footer } from "@/components";
 
 const T = {
   ink: "var(--bg)",
@@ -14,7 +14,6 @@ const T = {
 export default function RosterPage() {
   return (
     <>
-      <Navbar />
       <Roster />
       <Footer />
     </>

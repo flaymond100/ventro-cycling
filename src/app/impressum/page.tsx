@@ -1,4 +1,4 @@
-import { Navbar, Footer } from "@/components";
+import { Footer } from "@/components";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
@@ -45,7 +45,6 @@ const LIABILITY = [
 export default function ImpressumPage() {
   return (
     <>
-      <Navbar />
       <Impressum />
       <Footer />
     </>

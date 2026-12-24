@@ -1,5 +1,5 @@
 "use client";
-import { Footer, Navbar } from "@/components";
+import { Footer } from "@/components";
 import Faq from "../faq";
 import { CalendlyWidget } from "@/components/widget";
 
@@ -40,7 +40,6 @@ function TeamCoachingIntro() {
 export default function PricingPage() {
   return (
     <>
-      <Navbar />
       <TeamCoachingIntro />
       <CalendlyWidget />
       <Faq />

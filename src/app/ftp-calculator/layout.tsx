@@ -1,6 +1,5 @@
 import "../globals.css";
 import type { Metadata } from "next";
-import { Layout } from "@/components";
 import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = {
@@ -36,9 +35,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Layout>
+    <>
       <JsonLd data={appSchema} />
       {children}
-    </Layout>
+    </>
   );
 }

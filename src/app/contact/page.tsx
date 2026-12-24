@@ -1,6 +1,6 @@
 "use client";
 
-import { Navbar, Footer, Loader } from "@/components";
+import { Footer, Loader } from "@/components";
 import emailjs from "@emailjs/browser";
 import Faq from "../faq";
 import React from "react";
@@ -243,7 +243,6 @@ const FormSection = () => {
 export default function ContactUs() {
   return (
     <>
-      <Navbar />
       <FormSection />
       <AboutMe />
       <Faq />

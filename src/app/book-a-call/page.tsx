@@ -1,5 +1,5 @@
 "use client";
-import { Footer, Navbar } from "@/components";
+import { Footer } from "@/components";
 import { CalendlyWidget } from "@/components/widget";
 import { INTRO_CALL_URL } from "@/config/pricing";
 
@@ -59,7 +59,6 @@ function BookCallIntro() {
 export default function BookCallPage() {
   return (
     <>
-      <Navbar />
       <BookCallIntro />
       <section className="px-6 pb-20 md:px-12" style={{ background: T.ink }}>
         <div className="mx-auto max-w-5xl">
