@@ -12,7 +12,7 @@
 // STRIPE PLACEHOLDER — Kosta: create one one-off Stripe Price + Payment Link
 // per test and set the URLs in .env:
 //   PPD test      €179 -> NEXT_PUBLIC_STRIPE_LINK_INSCYD_PPD
-//   Lactate test  €299 -> NEXT_PUBLIC_STRIPE_LINK_INSCYD (Core clients pay €229
+//   Lactate test  €299 -> NEXT_PUBLIC_STRIPE_LINK_INSCYD (Core clients pay €250
 //                         via a promotion code)
 // Set each Payment Link's confirmation page to redirect to /contact/ so the
 // athlete can agree a date after paying.
@@ -54,7 +54,7 @@ export const INSCYD_FAQ = [
   {
     question: "Do I need to be coached by you?",
     answer:
-      "No, both tests are open to everyone. The PPD test is €179 and the lactate test is €299. Core clients pay €229 for the lactate test. A PPD test is included in Performance and PRO.",
+      "No, both tests are open to everyone. The PPD test is €179 and the lactate test is €299. Core clients pay €250 for the lactate test. A PPD test is included in Performance and PRO.",
   },
   {
     question: "Can I do the test outside Leipzig?",
