@@ -38,8 +38,8 @@ export const PHOTOS = {
   // Home "Team & races" section (landscape frame).
   teamKickoff: {
     src: "/image/kosta-team-kickoff.webp",
-    alt: "Kostiantyn Garbar pointing at a slide that reads 'Questions? Let's race.' at the Prolog Cycling Team season kick-off in Leipzig",
-    position: "50% 40%",
+    alt: "Kostiantyn Garbar speaking in front of the Kick-off 2027 slide at the Prolog Cycling Team season kick-off in Leipzig",
+    position: "50% 15%",
   },
   // About page photo row (4:5 frame).
   teamTalk: {
