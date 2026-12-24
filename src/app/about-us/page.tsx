@@ -130,13 +130,16 @@ const AboutUs = () => (
           style={{ borderTop: `1px solid ${T.hair}`, borderBottom: `1px solid ${T.hair}` }}
         >
           <div>
-            <ThemedLogo name="prolog" height={48} />
+            {/* Logos are centered on one line; -3px offsets the blank edge in the Prolog file. */}
+            <div className="flex items-center" style={{ height: 48, marginLeft: -3 }}>
+              <ThemedLogo name="prolog" height={48} />
+            </div>
             <p className="mt-3 font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.dim }}>
               Sports Director
             </p>
           </div>
           <div>
-            <div className="flex items-end" style={{ height: 48 }}>
+            <div className="flex items-center" style={{ height: 48 }}>
               <ThemedLogo name="nrc" height={38} />
             </div>
             <p className="mt-3 font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.dim }}>
@@ -144,8 +147,8 @@ const AboutUs = () => (
             </p>
           </div>
           <div>
-            <div className="flex items-end" style={{ height: 48 }}>
-              <ThemedLogo name="inscyd" height={24} style={{ marginBottom: 6 }} />
+            <div className="flex items-center" style={{ height: 48 }}>
+              <ThemedLogo name="inscyd" height={24} />
             </div>
             <p className="mt-3 font-mono uppercase" style={{ fontSize: 12, letterSpacing: "0.1em", color: T.dim }}>
               Certified coach
