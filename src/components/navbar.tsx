@@ -66,7 +66,7 @@ export function Navbar() {
         {/* Logo */}
         <Link href="/" aria-label="Ventro home" className="flex shrink-0 items-center">
           <Image
-            src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/white-logo-narrow.png`}
+            src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/white-logo-narrow.webp`}
             alt="Ventro Cycling Coaching"
             width={120}
             height={32}

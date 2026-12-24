@@ -47,7 +47,7 @@ const PLATFORMS = [
   {
     label: "TrainingPeaks",
     alt: "TrainingPeaks logo",
-    src: "/tp.png",
+    src: "/tp.webp",
   },
 ];
 

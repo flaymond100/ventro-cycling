@@ -9,13 +9,13 @@ const LOGOS = {
   },
   nrc: {
     alt: "NRC International Team",
-    light: "/image/logos/nrc-purple.png",
-    dark: "/image/logos/nrc-white.png",
+    light: "/image/logos/nrc-purple.webp",
+    dark: "/image/logos/nrc-white.webp",
   },
   inscyd: {
     alt: "INSCYD",
-    light: "/image/logos/inscyd-dark.png",
-    dark: "/image/logos/inscyd-white.png",
+    light: "/image/logos/inscyd-dark.webp",
+    dark: "/image/logos/inscyd-white.webp",
   },
 };
 

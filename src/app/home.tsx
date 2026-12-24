@@ -52,7 +52,7 @@ const GRID: React.CSSProperties = {
 
 // ── Copy ──────────────────────────────────────────────────────────────────
 const LOGOS = {
-  inscyd: { src: "/image/logos/inscyd-white.png", alt: "INSCYD" },
+  inscyd: { src: "/image/logos/inscyd-white.webp", alt: "INSCYD" },
   prolog: { src: "/image/logos/prolog-horizontal-white.svg", alt: "Prolog Audare Cycling Team" },
 };
 
