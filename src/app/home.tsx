@@ -99,7 +99,7 @@ const PROCESS = [
   },
   {
     title: "Weekly plan",
-    body: "I write it every Friday for the week ahead, and you get it in TrainingPeaks. Every session has a target and a reason.",
+    body: "I write it for the 1–2 weeks ahead, and you get it in TrainingPeaks. Every session has a target and a reason.",
   },
   {
     title: "Adjust every week",
