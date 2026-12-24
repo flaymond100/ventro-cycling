@@ -1,6 +1,7 @@
 import "../globals.css";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
+import { SHARE_IMAGE } from "@/config/share-image";
 
 export const metadata: Metadata = {
   title: "Coaching Plans & Pricing",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
     title: "Coaching Plans & Pricing | Ventro Cycling",
     description:
       "1:1 coaching from an INSCYD-certified coach. Core €175/month, Performance €250/month with an INSCYD PPD test every 6 months, PRO by application.",
+    images: [SHARE_IMAGE],
   },
   alternates: {
     canonical: `https://www.ventrocycling.com/plans-and-pricing/`,

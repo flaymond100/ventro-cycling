@@ -5,6 +5,7 @@ import { Layout } from "@/components";
 import { Toaster } from "react-hot-toast";
 import Scroll from "@/components/scroll";
 import { Consent } from "@/components/consent";
+import { SHARE_IMAGE } from "@/config/share-image";
 
 // Outfit (display), DM Sans (body), JetBrains Mono (data and labels).
 // Self-hosted (Latin subset, variable weight, OFL licence) so the build never
@@ -44,14 +45,7 @@ export const metadata: Metadata = {
     title: "Personal Online Cycling Coach & Training Plans | Ventro Cycling",
     description:
       "Work 1:1 with an online cycling coach. Power-based plans for cyclists, triathletes and endurance athletes to raise FTP, build endurance and race faster.",
-    images: [
-      {
-        url: "https://firebasestorage.googleapis.com/v0/b/nrc-team.appspot.com/o/files%2Fventro-coaching%2F3.png?alt=media&token=bb7dcbb4-5fb5-4c8a-947d-4f8a7eda6f1e",
-        width: 800,
-        height: 600,
-        alt: "Ventro Cycling Coaching",
-      },
-    ],
+    images: [SHARE_IMAGE],
     type: "website",
     locale: "en_US",
     siteName: "Ventro Cycling Coaching",
