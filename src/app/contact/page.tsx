@@ -1,6 +1,6 @@
 "use client";
 
-import { Navbar, Footer, Loader } from "@/components";
+import { Footer, Loader } from "@/components";
 import emailjs from "@emailjs/browser";
 import Faq from "../faq";
 import React from "react";
@@ -71,13 +71,13 @@ const FormSection = () => {
         .then(
           () => {
             toast.success(
-              "You're all set! We'll email you within 24 hours, so keep an eye on your inbox.",
+              "Thanks for your message! I'll email you within 24 hours, so please keep an eye on your inbox.",
               { style: { color: "white", background: "#1C1A16" }, duration: 40000 }
             );
             resetForm();
           },
           () => {
-            toast.error("Error happened, please try again!");
+            toast.error("Something went wrong, please try again.");
           }
         )
         .finally(() => setDisabled(false));
@@ -116,7 +116,7 @@ const FormSection = () => {
         </h1>
 
         <p className="mb-10 text-base leading-relaxed" style={{ color: T.mist }}>
-          Leave a request and we will contact you back shortly.
+          Write me a message and I will get back to you soon.
         </p>
 
         {/* Form */}
@@ -204,7 +204,7 @@ const FormSection = () => {
               id="textarea"
               name="textarea"
               disabled={disabled}
-              placeholder="Leave your message here"
+              placeholder="Write your message here"
               rows={6}
               value={formik.values.textarea ?? ""}
               onChange={formik.handleChange}
@@ -243,7 +243,6 @@ const FormSection = () => {
 export default function ContactUs() {
   return (
     <>
-      <Navbar />
       <FormSection />
       <AboutMe />
       <Faq />

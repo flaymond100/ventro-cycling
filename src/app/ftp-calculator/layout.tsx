@@ -1,16 +1,18 @@
 import "../globals.css";
 import type { Metadata } from "next";
-import { Layout } from "@/components";
 import { JsonLd } from "@/components/json-ld";
+import { FTP_FAQ } from "@/config/ftp";
+
+const TITLE = "FTP Calculator: W/kg & Power Zones";
+const DESCRIPTION =
+  "Free cycling FTP calculator. Convert FTP to W/kg, estimate FTP from a 20-minute test and get your power zones and level for men and women.";
 
 export const metadata: Metadata = {
-  title: "FTP Calculator — Power & W/kg",
-  description:
-    "Free FTP calculator for cyclists. Enter your best 20-minute power and weight to get your Functional Threshold Power, watts per kilogram and training zones.",
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
-    title: "FTP Calculator — Power & W/kg | Ventro Cycling",
-    description:
-      "Free FTP calculator for cyclists. Enter your best 20-minute power and weight to get your Functional Threshold Power, watts per kilogram and training zones.",
+    title: `${TITLE} | Ventro Cycling`,
+    description: DESCRIPTION,
   },
   alternates: {
     canonical: `https://www.ventrocycling.com/ftp-calculator/`,
@@ -25,9 +27,19 @@ const appSchema = {
   applicationCategory: "SportsApplication",
   operatingSystem: "Any",
   description:
-    "Free FTP calculator for cyclists: estimate your Functional Threshold Power, watts per kilogram (W/kg) and training zones from a 20-minute power test.",
+    "Free FTP calculator for cyclists: estimate your Functional Threshold Power, watts per kilogram (W/kg) and training zones from a 20-minute power test, or convert a known FTP to W/kg.",
   provider: { "@id": "https://www.ventrocycling.com/#organization" },
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FTP_FAQ.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
 };
 
 export default function RootLayout({
@@ -36,9 +48,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Layout>
+    <>
       <JsonLd data={appSchema} />
+      <JsonLd data={faqSchema} />
       {children}
-    </Layout>
+    </>
   );
 }

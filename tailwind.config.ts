@@ -1,16 +1,21 @@
 import type { Config } from "tailwindcss";
-const withMT = require("@material-tailwind/react/utils/withMT");
 
-const config: Config = withMT({
+const config: Config = {
+  darkMode: "class",
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    // The layout is built on these breakpoints, not Tailwind's defaults.
+    screens: {
+      sm: "540px",
+      md: "720px",
+      lg: "960px",
+      xl: "1140px",
+      "2xl": "1320px",
+    },
     container: {
-      width: "100%",
-      minWidth: "100% !important",
-      maxWidth: "100% !important",
       screens: {
         "2xl": "1320px",
       },
@@ -22,6 +27,9 @@ const config: Config = withMT({
         mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
       },
       colors: {
+        // gray 200 and 400 are also Tailwind's default border and placeholder.
+        gray: { 200: "#eeeeee", 400: "#bdbdbd", 600: "#757575" },
+        blue: { 600: "#1e88e5" },
         // Ventro design system (warm ink + gold). Lime and old ink are retired.
         ventro: {
           ink: "var(--bg)",
@@ -53,6 +61,6 @@ const config: Config = withMT({
   },
 
   plugins: [require("tailwindcss-animate")],
-});
+};
 
 export default config;

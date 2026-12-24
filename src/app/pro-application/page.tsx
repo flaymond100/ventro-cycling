@@ -1,6 +1,6 @@
 "use client";
 
-import { Navbar, Footer, Loader } from "@/components";
+import { Footer, Loader } from "@/components";
 import React from "react";
 import toast from "react-hot-toast";
 import { useFormik } from "formik";
@@ -27,8 +27,8 @@ const YES_NO = ["Yes", "No"];
 const validationSchema = Yup.object().shape({
   firstName: Yup.string().required("Please enter your name"),
   email: Yup.string().email("Invalid email").required("Please enter your email"),
-  goals: Yup.string().required("Please tell us your main goal event(s)"),
-  whyPro: Yup.string().required("Please tell us why PRO"),
+  goals: Yup.string().required("Please tell me your main goal event(s)"),
+  whyPro: Yup.string().required("Please tell me why PRO"),
 });
 
 // ── Shared styles ─────────────────────────────────────────────────────────
@@ -102,7 +102,7 @@ const ProApplication = () => {
         )
         .then(
           () => setSubmitted(true),
-          () => toast.error("Error happened, please try again!")
+          () => toast.error("Something went wrong, please try again.")
         )
         .finally(() => setDisabled(false));
     },
@@ -149,19 +149,19 @@ const ProApplication = () => {
           >
             <Check size={28} style={{ color: T.gold }} />
             <p className="mt-4 text-lg leading-relaxed" style={{ color: T.bone }}>
-              Application received. If there&apos;s an open PRO slot and we&apos;re a fit, Kostiantyn will reply within 48 hours with next steps and pricing.
+              Thanks, I got your application! If there is an open PRO spot and we are a good fit, I will reply within 48 hours with the next steps and the price.
             </p>
           </motion.div>
         ) : (
           <>
             <p className="mb-3 text-base leading-relaxed" style={{ color: T.mist }}>
-              PRO is full-season, engineered coaching for athletes whose season is worth building around. Tell us about you and we&apos;ll be in touch if it&apos;s a fit.
+              PRO is coaching for the full season, for athletes who want to plan the whole year around their big goals. Tell me about you, and I will get in touch if it&apos;s a good fit.
             </p>
             <p
               className="mb-10 font-mono uppercase"
               style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.gold }}
             >
-              Currently limited to 4 PRO athletes.
+              I take max 4 PRO athletes at the moment.
             </p>
 
             <form onSubmit={formik.handleSubmit} noValidate>
@@ -299,7 +299,7 @@ const ProApplication = () => {
                   name="whyPro"
                   rows={4}
                   disabled={disabled}
-                  placeholder="What makes this season worth engineering?"
+                  placeholder="What is special about this season for you?"
                   value={formik.values.whyPro}
                   onChange={formik.handleChange}
                   className={inputClass + " resize-none"}
@@ -338,7 +338,6 @@ const ProApplication = () => {
 export default function ProApplicationPage() {
   return (
     <>
-      <Navbar />
       <ProApplication />
       <Footer />
     </>

@@ -39,19 +39,19 @@ const MARKERS = [
 
 const INCLUDED = [
   "VO2max, VLamax, FatMax and anaerobic threshold",
-  "Carb and fat use in every zone, for fuelling",
-  "Precise training zones, loaded straight into your plan",
+  "Carb and fat use in every zone, so you know how to fuel",
+  "Precise training zones, put straight into your plan",
   "45-minute debrief: what limits you and what to train next",
 ];
 
 const STEPS = [
-  { code: "01", title: "Book your test", body: "Pay online, one-off." },
-  { code: "02", title: "Agree a date", body: "We fix a date and I send you the protocol." },
-  { code: "03", title: "Do the test", body: "Remotely on your power meter, or with me in Leipzig." },
+  { code: "01", title: "Book your test", body: "You pay online, one time." },
+  { code: "02", title: "Agree a date", body: "We agree on a date and I send you the protocol." },
+  { code: "03", title: "Do the test", body: "Remotely on your own power meter, or with me in Leipzig." },
   {
     code: "04",
     title: "Get your results",
-    body: "Profile, zones and fuelling guidance, plus a 45-minute debrief.",
+    body: "You get your profile, zones and fuelling guidance, and we go through it in a 45-minute debrief.",
   },
 ];
 
@@ -59,13 +59,13 @@ const TEST_OPTIONS = [
   {
     test: INSCYD_PPD_TEST,
     label: "Book PPD Test",
-    body: "Power-based protocol on your own power meter or smart trainer. Do it from anywhere.",
+    body: "A power-based protocol on your own power meter or smart trainer. You can do it from anywhere.",
     note: "Included in Performance and PRO.",
   },
   {
     test: INSCYD_LACTATE_TEST,
     label: "Book Lactate Test",
-    body: "Power plus blood-lactate samples, in person with me in Leipzig.",
+    body: "Power plus blood-lactate samples. We do it together, in person in Leipzig.",
     note: `${formatEuro(INSCYD_PRICE_CORE_CLIENT)} for Core clients.`,
   },
 ];
@@ -201,7 +201,7 @@ export default function InscydRemotePerformanceTestPage() {
           className="max-w-3xl text-lg leading-relaxed"
           style={{ color: T.mist }}
         >
-          INSCYD measures your VO2max, VLamax, FatMax and real threshold: remotely with a power test on your own power meter, or with a lactate test in Leipzig. You leave with precise zones and a clear answer to "what should I train next?"
+          INSCYD measures your VO2max, VLamax, FatMax and real threshold. You can do it remotely with a power test on your own power meter, or with a lactate test in Leipzig. After that you have precise zones and know what to train next.
         </motion.p>
 
         <motion.div
@@ -239,7 +239,7 @@ export default function InscydRemotePerformanceTestPage() {
           <section>
             <SectionHeader
               title="What INSCYD shows you"
-              intro="INSCYD builds a full metabolic profile from a short, structured test. It shows how your aerobic and anaerobic systems work together, what limits your performance and how to train to improve it. Your results translate directly into personal training zones and fuelling guidance. Available for cycling and running."
+              intro="INSCYD builds a full metabolic profile from a short, structured test. You see how your aerobic and anaerobic systems work together, what limits you right now and how to train it. From the results you get your own training zones and fuelling guidance. It works for cycling and running."
             />
             <motion.div
               initial="hidden"
@@ -270,7 +270,7 @@ export default function InscydRemotePerformanceTestPage() {
 
           {/* 3 — Pricing */}
           <section id="pricing" className="scroll-mt-28">
-            <SectionHeader title="Two Ways to Test. Clear Answers." />
+            <SectionHeader title="Two ways to test" />
             <motion.div
               initial="hidden"
               whileInView="show"
@@ -437,12 +437,12 @@ export default function InscydRemotePerformanceTestPage() {
                 color: T.bone,
               }}
             >
-              Stop guessing your zones
+              Want to know your real zones?
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed" style={{ color: T.mist }}>
-              Book your first INSCYD test and get a training plan built on your physiology.
+              Book your first INSCYD test and get a training plan built on your own physiology.
             </p>
-            <CtaLink href="#pricing" label="Choose Your Test" primary className="mt-6" />
+            <CtaLink href="#pricing" label="Choose your test" primary className="mt-6" />
           </section>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { Navbar, Footer } from "@/components";
+import { Footer } from "@/components";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
@@ -85,7 +85,6 @@ const SECTIONS = [
 export default function DatenschutzPage() {
   return (
     <>
-      <Navbar />
       <Datenschutz />
       <Footer />
     </>

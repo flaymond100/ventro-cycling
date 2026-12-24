@@ -45,7 +45,7 @@ export const AboutMe = () => (
           width={480}
           height={600}
           src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/image/kosta-portrait.webp`}
-          alt="Kostiantyn — Ventro head coach"
+          alt="Kostiantyn, Ventro head coach"
           className="w-full object-cover"
           style={{ filter: "grayscale(20%)" }}
         />
@@ -72,14 +72,10 @@ export const AboutMe = () => (
           Founder &amp; Head Coach
         </p>
         <p className="text-base leading-relaxed mb-4" style={{ color: T.mist }}>
-          With over a decade of experience in high-performance endurance sports,
-          I help cyclists unlock their full potential through structured,
-          data-driven, and fully personalised coaching.
+          I have more than ten years of experience in high-performance endurance sports. I help cyclists get better with coaching that is structured, based on data and fully personal.
         </p>
         <p className="text-base leading-relaxed" style={{ color: T.mist }}>
-          At Ventro we aim to understand the needs of the athlete, set your
-          goals, adapt training to your life, and build a partnership based on
-          trust, communication, and real progress.
+          First I want to understand what you need. Then we set your goals and fit the training to your life. We talk a lot along the way, because that&apos;s how we build trust and make real progress.
         </p>
       </motion.div>
     </motion.div>

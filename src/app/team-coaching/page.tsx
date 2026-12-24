@@ -1,5 +1,5 @@
 "use client";
-import { Footer, Navbar } from "@/components";
+import { Footer } from "@/components";
 import Faq from "../faq";
 import { CalendlyWidget } from "@/components/widget";
 import { PHOTOS } from "@/config/photos";
@@ -33,7 +33,7 @@ function TeamCoachingIntro() {
             </span>
           </h1>
           <p className="max-w-2xl text-base leading-relaxed" style={{ color: T.mist }}>
-            Book a consultation to discuss team structure, coaching workflow, race strategy, and custom support plans.
+            Let&apos;s talk about your team: the structure, how the coaching would work, race strategy and what support you need. Just book a consultation and we will go through it.
           </p>
         </div>
         <figure
@@ -56,7 +56,6 @@ function TeamCoachingIntro() {
 export default function PricingPage() {
   return (
     <>
-      <Navbar />
       <TeamCoachingIntro />
       <CalendlyWidget />
       <Faq />
