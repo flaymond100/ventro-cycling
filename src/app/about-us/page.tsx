@@ -34,6 +34,7 @@ const BIO = [
 // Real photos of Kosta. Swap files in src/config/photos.ts.
 const PHOTOS = [
   { label: "Racing", ...SITE_PHOTOS.racing },
+  { label: "Team", ...SITE_PHOTOS.teamTalk },
   { label: "Testing", ...SITE_PHOTOS.swimTesting },
   { label: "Lab Test", ...SITE_PHOTOS.testing },
 ];
@@ -171,7 +172,7 @@ const AboutUs = () => (
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
         variants={container}
-        className="grid grid-cols-1 gap-4 sm:grid-cols-3 mb-20"
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-20"
       >
         {PHOTOS.map(({ label, alt, src, position }, i) => (
           <motion.figure

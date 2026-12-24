@@ -332,17 +332,18 @@ function Hero() {
   return (
     <section
       data-theme="dark"
-      className="relative flex min-h-[92vh] flex-col justify-end overflow-hidden px-6 pb-12 pt-32 md:px-12 md:pb-16"
+      className="relative flex min-h-[92vh] flex-col justify-end overflow-hidden px-6 pb-12 pt-[56vw] md:px-12 md:pb-16 md:pt-32"
       style={{ background: INK, color: t.bone }}
     >
-      {/* Portrait crop on phones, wide crop from md (768 px) up. */}
+      {/* Portrait crop on phones, wide crop from md (768 px) up. On phones the photo sits at
+          the top at its own height and fades into ink, so the headline starts below the faces. */}
       <picture>
         <source media="(max-width: 767px)" srcSet={PHOTOS.heroMobile.src} />
         <motion.img
           src={PHOTOS.hero.src}
           alt={PHOTOS.hero.alt}
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_25%] md:object-[75%_30%]"
+          className="absolute inset-x-0 top-0 h-auto w-full md:h-full md:object-cover md:object-[92%_30%] lg:object-[75%_30%]"
           style={reduce ? undefined : { y, scale }}
         />
       </picture>
@@ -721,7 +722,7 @@ function TeamAndRaces() {
       intro="I plan the season for a women's team and make the calls on race day. It's the same work I do for you: choose the right training block, pick the right race and decide on the day."
     >
       <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <Figure photo={PHOTOS.portrait} className="aspect-[4/3] lg:aspect-auto lg:min-h-[480px]" />
+        <Figure photo={PHOTOS.teamKickoff} className="aspect-[4/3] lg:aspect-auto lg:min-h-[480px]" />
         <div className="flex flex-col gap-6">
           <Card>
             <ThemedLogo name="prolog" height={56} />

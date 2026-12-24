@@ -2,13 +2,13 @@ import "../globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Team Cycling Coaching Programs",
+  title: "Cycling Team Coaching & Consulting",
   description:
-    "Team cycling coaching for clubs and competitive squads. Custom race strategy, group training plans and data-driven feedback from Ventro Cycling Coaching.",
+    "Cycling team coaching and consulting for clubs and competitive squads. Custom race strategy, group training plans and data-driven feedback from Ventro Cycling Coaching.",
   openGraph: {
-    title: "Team Cycling Coaching Programs | Ventro Cycling",
+    title: "Cycling Team Coaching & Consulting | Ventro Cycling",
     description:
-      "Team cycling coaching for clubs and competitive squads. Custom race strategy, group training plans and data-driven feedback from Ventro Cycling Coaching.",
+      "Cycling team coaching and consulting for clubs and competitive squads. Custom race strategy, group training plans and data-driven feedback from Ventro Cycling Coaching.",
   },
   alternates: {
     canonical: `https://www.ventrocycling.com/team-coaching/`,

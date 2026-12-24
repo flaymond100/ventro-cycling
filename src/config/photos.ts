@@ -14,13 +14,13 @@ export const PHOTOS = {
   // Wide crop for tablet and desktop (left side already fades to ink for the headline).
   // Focal points for both hero crops are set with responsive classes in Hero (home.tsx).
   hero: {
-    src: "/image/hero-fit-wide.webp",
-    alt: "Kostiantyn Garbar taking an earlobe lactate sample from an NRC rider during a lab test",
+    src: "/image/hero-outdoor-wide.webp",
+    alt: "Kostiantyn Garbar taking an earlobe lactate sample from a rider at the roadside during a training camp",
   },
   // Portrait crop of the same shot, served below the md breakpoint.
   heroMobile: {
-    src: "/image/hero-fit-portrait.webp",
-    alt: "Kostiantyn Garbar taking an earlobe lactate sample from an NRC rider during a lab test",
+    src: "/image/hero-outdoor-portrait.webp",
+    alt: "Kostiantyn Garbar taking an earlobe lactate sample from a rider at the roadside during a training camp",
   },
   racing: {
     src: "/image/nrc_kosta.webp",
@@ -34,11 +34,24 @@ export const PHOTOS = {
     alt: "Kostiantyn Garbar, Prolog Cycling Team sports director, in a team sweater with Ventro and Prolog logos",
     position: "50% 38%",
   },
+  // Prolog team kick-off, Leipzig, 12 Dec 2026. The audience is only seen from behind.
   // Home "Team & races" section (landscape frame).
-  portrait: {
-    src: "/image/kosta-portrait.webp",
-    alt: "Portrait of coach Kostiantyn Garbar in a Prolog Cycling Team sweater",
+  teamKickoff: {
+    src: "/image/kosta-team-kickoff.webp",
+    alt: "Kostiantyn Garbar speaking in front of the Kick-off 2027 slide at the Prolog Cycling Team season kick-off in Leipzig",
     position: "50% 15%",
+  },
+  // About page photo row (4:5 frame).
+  teamTalk: {
+    src: "/image/kosta-team-talk.webp",
+    alt: "Kostiantyn Garbar standing at a laptop and talking to the Prolog Cycling Team",
+    position: "40% 30%",
+  },
+  // Team coaching page intro (4:5 frame).
+  teamBriefing: {
+    src: "/image/kosta-team-briefing.webp",
+    alt: "Kostiantyn Garbar explaining a point with both hands in front of the Prolog Cycling Team",
+    position: "50% 18%",
   },
   testing: {
     src: "/image/inscyd-lactate-test.webp",
