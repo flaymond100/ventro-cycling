@@ -1,6 +1,6 @@
 "use client";
 
-import { Navbar, Footer } from "@/components";
+import { Footer } from "@/components";
 import Faq from "../faq";
 import { CalendlyWidget } from "@/components/widget";
 import { ThemedLogo } from "@/components/themed-logo";
@@ -289,7 +289,6 @@ const AboutUs = () => (
 export default function AboutUsPage() {
   return (
     <>
-      <Navbar />
       <AboutUs />
       <CalendlyWidget />
       <Faq />

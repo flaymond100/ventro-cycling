@@ -1,6 +1,5 @@
 import "../globals.css";
 import type { Metadata } from "next";
-import { Layout } from "@/components";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
@@ -21,5 +20,5 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <Layout>{children}</Layout>;
+  return children;
 }

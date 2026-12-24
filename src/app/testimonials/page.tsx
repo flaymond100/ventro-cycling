@@ -1,6 +1,6 @@
 "use client";
 
-import { Navbar, Footer } from "@/components";
+import { Footer } from "@/components";
 import Faq from "../faq";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -198,7 +198,6 @@ const Testimonials = () => (
 export default function TestimonialsPage() {
   return (
     <>
-      <Navbar />
       <Testimonials />
       <AboutMe />
       <Faq />

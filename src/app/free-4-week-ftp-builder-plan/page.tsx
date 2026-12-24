@@ -1,6 +1,6 @@
 "use client";
 
-import { Navbar, Footer, Loader } from "@/components";
+import { Footer, Loader } from "@/components";
 import Faq from "../faq";
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
@@ -325,7 +325,6 @@ const Free4WeekPlan = () => {
 export default function PricingPage() {
   return (
     <>
-      <Navbar />
       <Free4WeekPlan />
       <Faq />
       <Footer />

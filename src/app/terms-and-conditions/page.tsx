@@ -1,4 +1,4 @@
-import { Navbar, Footer } from "@/components";
+import { Footer } from "@/components";
 import Faq from "../faq";
 
 const T = {
@@ -96,7 +96,6 @@ const PRIVACY = [
 export default function TermsAndConditionsPage() {
   return (
     <>
-      <Navbar />
       <TermsAndConditions />
       <Faq />
       <Footer />

@@ -1,6 +1,6 @@
 "use client";
 
-import { Navbar, Footer, Loader } from "@/components";
+import { Footer, Loader } from "@/components";
 import React from "react";
 import toast from "react-hot-toast";
 import { useFormik } from "formik";
@@ -338,7 +338,6 @@ const ProApplication = () => {
 export default function ProApplicationPage() {
   return (
     <>
-      <Navbar />
       <ProApplication />
       <Footer />
     </>
