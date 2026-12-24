@@ -91,7 +91,7 @@ const ROLE_TAGS = [
 const PROCESS = [
   {
     title: "Test",
-    body: "We start with an INSCYD PPD test or a structured field test. Then your zones come from your own physiology, not from a formula.",
+    body: "We start with an INSCYD PPD test or a structured field test, so your zones come from your physiology, not a formula.",
   },
   {
     title: "Goals & calendar",
