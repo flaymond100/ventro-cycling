@@ -47,11 +47,11 @@ export const PHOTOS = {
     alt: "Kostiantyn Garbar standing at a laptop and talking to the Prolog Cycling Team",
     position: "40% 30%",
   },
-  // Consulting and talks page, topics section (4:3 frame).
+  // Consulting and talks page, topics section (2:1 frame, 4:3 on phones).
   letsRace: {
     src: "/image/kosta-lets-race.webp",
     alt: "Kostiantyn Garbar pointing at a slide that reads 'Questions? Let's race.' during a talk in Leipzig",
-    position: "50% 40%",
+    position: "50% 30%",
   },
   // Consulting and talks page intro (4:5 frame).
   teamBriefing: {

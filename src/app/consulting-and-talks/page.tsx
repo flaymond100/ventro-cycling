@@ -152,30 +152,26 @@ function Services() {
 function Topics() {
   return (
     <section className="px-6 py-20 md:px-12 md:py-28" style={{ background: T.ink, color: T.bone }}>
-      <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-        <div>
-          <h2 className="mb-8 font-semibold" style={headline("clamp(32px, 4vw, 48px)")}>
-            What I can <span style={{ color: T.gold }}>talk about.</span>
-          </h2>
-          <Picture photo={PHOTOS.letsRace} className="aspect-[4/3]" />
-        </div>
-        <div>
-          <ul style={{ borderTop: `1px solid ${T.hair}` }}>
-            {TOPICS.map(({ title, body }) => (
-              <li key={title} className="py-6" style={{ borderBottom: `1px solid ${T.hair}` }}>
-                <h3 className="text-[20px] font-semibold" style={{ letterSpacing: "-0.02em" }}>
-                  {title}
-                </h3>
-                <p className="mt-2 text-[16px] leading-[1.6]" style={{ color: T.mist }}>
-                  {body}
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-[16px] leading-[1.6]" style={{ color: T.mist }}>
-            Do you have another topic in mind? Just let me know.
-          </p>
-        </div>
+      <div className="mx-auto max-w-5xl">
+        <h2 className="mb-8 font-semibold md:mb-10" style={headline("clamp(32px, 4vw, 48px)")}>
+          What I can <span style={{ color: T.gold }}>talk about.</span>
+        </h2>
+        <Picture photo={PHOTOS.letsRace} className="aspect-[4/3] md:aspect-[2/1]" />
+        <ul className="mt-10 grid grid-cols-1 md:mt-12 md:grid-cols-2 md:gap-x-12">
+          {TOPICS.map(({ title, body }) => (
+            <li key={title} className="py-6 md:py-7" style={{ borderTop: `1px solid ${T.hair}` }}>
+              <h3 className="text-[20px] font-semibold" style={{ letterSpacing: "-0.02em" }}>
+                {title}
+              </h3>
+              <p className="mt-2 text-[16px] leading-[1.6]" style={{ color: T.mist }}>
+                {body}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="pt-6 text-[16px] leading-[1.6]" style={{ color: T.mist, borderTop: `1px solid ${T.hair}` }}>
+          Do you have another topic in mind? Just let me know.
+        </p>
       </div>
     </section>
   );
