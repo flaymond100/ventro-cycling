@@ -106,13 +106,10 @@ const FormSection = () => {
             fontSize: "clamp(40px, 6vw, 80px)",
             lineHeight: 0.92,
             letterSpacing: "-0.015em",
-            color: T.bone,
+            color: T.gold,
           }}
         >
-          Contact{" "}
-          <span style={{ color: T.gold }}>
-            us.
-          </span>
+          Contact
         </h1>
 
         <p className="mb-10 text-base leading-relaxed" style={{ color: T.mist }}>
@@ -240,7 +237,7 @@ const FormSection = () => {
   );
 };
 
-export default function ContactUs() {
+export default function ContactPage() {
   return (
     <>
       <FormSection />
