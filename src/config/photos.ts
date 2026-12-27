@@ -27,8 +27,9 @@ export const PHOTOS = {
     alt: "Kostiantyn Garbar racing through a city street in the NRC International Team kit",
     position: "50% 35%",
   },
-  // Home "The coach" section and About page portrait (both 4:5 frames). The
-  // position keeps the face and the Prolog and Ventro logos in view.
+  // Home "The coach" section, About page portrait and the AboutMe block on the
+  // Athletes and Contact pages (all 4:5 frames). The position keeps the face
+  // and the Prolog and Ventro logos in view.
   teamDirector: {
     src: "/image/kosta-team-director.webp",
     alt: "Kostiantyn Garbar, Prolog Cycling Team sports director, in a team sweater with Ventro and Prolog logos",
