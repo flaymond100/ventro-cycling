@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { PHOTOS } from "@/config/photos";
 
 // ── Tokens ────────────────────────────────────────────────────────────────
 const T = {
@@ -44,10 +45,10 @@ export const AboutMe = () => (
         <Image
           width={480}
           height={600}
-          src={`${process.env.NEXT_PUBLIC_BASE_URL ?? ""}/image/kosta-portrait.webp`}
-          alt="Kostiantyn, Ventro head coach"
-          className="w-full object-cover"
-          style={{ filter: "grayscale(20%)" }}
+          src={PHOTOS.teamDirector.src}
+          alt={PHOTOS.teamDirector.alt}
+          className="aspect-[4/5] w-full object-cover"
+          style={{ objectPosition: PHOTOS.teamDirector.position }}
         />
       </motion.div>
 
