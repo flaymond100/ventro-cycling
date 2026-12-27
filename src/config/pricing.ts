@@ -9,9 +9,9 @@ export const INSCYD_PRICE_CORE_CLIENT = 250;
 // public price anywhere: page, meta, schema or alt text.
 export const PRO_APPLICATION_PATH = "/pro-application/";
 
-// PRO capacity, shown as a "2/4 Spots Left" label on the PRO card.
+// PRO capacity, shown as a "2/3 Spots Left" label on the PRO card.
 // Update PRO_SPOTS_LEFT by hand when an athlete joins or leaves.
-export const PRO_SPOTS_TOTAL = 4;
+export const PRO_SPOTS_TOTAL = 3;
 export const PRO_SPOTS_LEFT = 2;
 
 // Where the "Start" and test booking buttons go.

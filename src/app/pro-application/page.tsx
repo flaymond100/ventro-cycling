@@ -161,7 +161,7 @@ const ProApplication = () => {
               className="mb-10 font-mono uppercase"
               style={{ fontSize: 10.5, letterSpacing: "0.14em", color: T.gold }}
             >
-              I take max 4 PRO athletes at the moment.
+              I take max 3 PRO athletes at the moment.
             </p>
 
             <form onSubmit={formik.handleSubmit} noValidate>
