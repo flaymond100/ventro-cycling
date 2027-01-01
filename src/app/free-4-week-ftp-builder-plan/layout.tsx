@@ -27,7 +27,8 @@ const productSchema = {
   url: "https://www.ventrocycling.com/free-4-week-ftp-builder-plan/",
   // Required by Google for Product data (Merchant listings).
   image: SHARE_IMAGE.url,
-  brand: { "@id": "https://www.ventrocycling.com/#organization" },
+  // Google accepts only a Brand here, not a link to our organization data.
+  brand: { "@type": "Brand", name: "Ventro Cycling Coaching" },
   offers: {
     "@type": "Offer",
     price: "0",
