@@ -25,6 +25,8 @@ const productSchema = {
   description:
     "A free 4-week structured, power-based cycling training plan to raise your Functional Threshold Power (FTP) and build endurance.",
   url: "https://www.ventrocycling.com/free-4-week-ftp-builder-plan/",
+  // Required by Google for Product data (Merchant listings).
+  image: SHARE_IMAGE.url,
   brand: { "@id": "https://www.ventrocycling.com/#organization" },
   offers: {
     "@type": "Offer",
